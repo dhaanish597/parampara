@@ -3,7 +3,7 @@
  */
 
 import type { Calibration, PartProfile, ZoneCalibration } from "@parampara/contracts";
-import { circlePixelFraction, rectPixelFraction, type FrameBuffer } from "./colour.js";
+import { circlePixelFraction, rectPixelFraction, type FrameBuffer } from "./colour";
 
 export interface HandLandmark {
   readonly x: number;

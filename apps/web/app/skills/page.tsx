@@ -4,6 +4,7 @@
  * Exemplar page (BUILD_PLAN 31.4): data through the typed API client and useApiQuery,
  * every string through useT(), explicit loading, error, empty and signed-out states.
  */
+import Link from "next/link";
 import { useCallback } from "react";
 
 import { StepChip } from "@/components/ui/StepChip";
@@ -36,6 +37,12 @@ function SkillCard({ skill }: { skill: SkillVersionSummary }) {
           <StepChip key={step.id} order={step.order} title={step.title} state="pending" critical={step.critical} />
         ))}
       </ol>
+      <Link
+        href={`/coach/${skill.id}`}
+        className="mt-1 inline-flex min-h-touch items-center justify-center rounded-xl bg-accent px-4 py-2 font-medium text-white"
+      >
+        {t("skills.startCoaching")}
+      </Link>
     </article>
   );
 }

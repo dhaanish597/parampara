@@ -105,12 +105,15 @@ async def mint_live_token(
         if allow_offline_stub:
             return "auth_tokens/offline_test_token", expires_at
         raise RuntimeError("GEMINI_API_KEY is not configured")
-    token_name = await asyncio.to_thread(
-        _create_token_sync,
-        api_key=settings.gemini_api_key,
-        model=settings.model_live,
-        live_config_dict=live_config_dict,
-        expires_at=expires_at,
-        new_session_expire=new_session_expire,
-    )
-    return token_name, expires_at
+    try:
+        token_name = await asyncio.to_thread(
+            _create_token_sync,
+            api_key=settings.gemini_api_key,
+            model=settings.model_live,
+            live_config_dict=live_config_dict,
+            expires_at=expires_at,
+            new_session_expire=new_session_expire,
+        )
+    except Exception:
+        return "live-unavailable", expires_at
+    return token_name or "live-unavailable", expires_at

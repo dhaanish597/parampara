@@ -1,9 +1,26 @@
-/** Typed calls per route. The only place response casts live until routes declare models. */
+/** Typed calls per route. */
+import type {
+  Calibration,
+  SessionStartRequest,
+  SessionStartResponse,
+  SessionSummary,
+  StepEvent,
+  VerifierVerdict,
+  VerifyRequest,
+} from "@parampara/contracts";
 import { unwrap } from "./client";
 import type { ApiClient } from "./client";
 import type { Me, SkillVersionSummary } from "./types";
 
-// TODO(T-011): drop the casts once the API declares Pydantic response models (D-012).
+export interface SessionDetail {
+  session_id: string;
+  skill_version_id: string;
+  mode: string;
+  status: string;
+  summary: SessionSummary | null;
+  events: StepEvent[];
+}
+
 export async function getMe(api: ApiClient): Promise<Me> {
   return unwrap(await api.GET("/v1/me")) as unknown as Me;
 }
@@ -15,4 +32,67 @@ export async function joinDemo(api: ApiClient): Promise<void> {
 export async function listSkillVersions(api: ApiClient, orgId: string): Promise<SkillVersionSummary[]> {
   const res = await api.GET("/v1/skill-versions", { params: { query: { org_id: orgId } } });
   return (unwrap(res) as unknown as { items: SkillVersionSummary[] }).items;
+}
+
+export async function startSession(
+  api: ApiClient,
+  body: SessionStartRequest,
+): Promise<SessionStartResponse> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST("/v1/sessions", { body })) as SessionStartResponse;
+}
+
+export async function refreshLiveToken(
+  api: ApiClient,
+  sessionId: string,
+  resumptionHandle: string | null,
+): Promise<{ ephemeral_token: string; model: string; expires_at: string }> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(
+    await raw.POST(`/v1/sessions/${sessionId}/live-token`, {
+      body: { resumption_handle: resumptionHandle },
+    }),
+  ) as { ephemeral_token: string; model: string; expires_at: string };
+}
+
+export async function saveCalibration(
+  api: ApiClient,
+  sessionId: string,
+  body: Calibration,
+): Promise<void> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  unwrap(await raw.POST(`/v1/sessions/${sessionId}/calibration`, { body }));
+}
+
+export async function appendSessionEvents(
+  api: ApiClient,
+  sessionId: string,
+  events: readonly StepEvent[],
+): Promise<void> {
+  if (events.length === 0) return;
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  unwrap(await raw.POST(`/v1/sessions/${sessionId}/events`, { body: { events } }));
+}
+
+export async function verifySessionStep(
+  api: ApiClient,
+  sessionId: string,
+  body: VerifyRequest,
+): Promise<VerifierVerdict> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST(`/v1/sessions/${sessionId}/verify`, { body })) as VerifierVerdict;
+}
+
+export async function completeSession(
+  api: ApiClient,
+  sessionId: string,
+  body: { status: "completed" | "aborted"; coach: "live" | "scripted"; edge_fps: number | null },
+): Promise<SessionSummary> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST(`/v1/sessions/${sessionId}/complete`, { body })) as SessionSummary;
+}
+
+export async function getSession(api: ApiClient, sessionId: string): Promise<SessionDetail> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET(`/v1/sessions/${sessionId}`)) as SessionDetail;
 }

@@ -8,7 +8,7 @@ import {
   rgbToHsv,
   type FrameBuffer,
   type HsvColor,
-} from "./colour.js";
+} from "./colour";
 
 const DEFAULT_ZONE_RADIUS = 0.06;
 const MIN_ZONE_RADIUS = 0.03;

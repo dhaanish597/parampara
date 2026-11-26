@@ -85,6 +85,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/clips": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Clip */
+        post: operations["create_clip_v1_clips_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clips/{clip_id}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finalize Clip */
+        post: operations["finalize_clip_v1_clips__clip_id__finalize_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clips/{clip_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Clip */
+        get: operations["get_clip_v1_clips__clip_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/skill-versions": {
         parameters: {
             query?: never;
@@ -204,6 +255,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/licences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Licence */
+        post: operations["create_licence_v1_licences_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licences/{licence_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download Licence */
+        get: operations["download_licence_v1_licences__licence_id__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/earnings/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Earnings */
+        get: operations["my_earnings_v1_earnings_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/sessions": {
         parameters: {
             query?: never;
@@ -289,6 +391,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sessions/{session_id}/live-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Live Token
+         * @description Mint a fresh single-use Live token carrying resumption_handle for the session trainee.
+         */
+        post: operations["refresh_live_token_v1_sessions__session_id__live_token_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/sessions/{session_id}/verify": {
         parameters: {
             query?: never;
@@ -315,6 +437,16 @@ export interface components {
          * @enum {string}
          */
         Action: "grant" | "revoke";
+        /** AdminUsageResponse */
+        AdminUsageResponse: {
+            /** Items */
+            items: components["schemas"]["UsageItem"][];
+        };
+        /**
+         * Assurance
+         * @enum {string}
+         */
+        Assurance: "two_key" | "single" | "manual" | "none";
         /** Calibration */
         Calibration: {
             /**
@@ -331,6 +463,99 @@ export interface components {
             /** Zones */
             zones: components["schemas"]["ZoneCalibration"][];
         };
+        /** ClipResponse */
+        ClipResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /**
+             * Owner User Id
+             * Format: uuid
+             */
+            owner_user_id: string;
+            /** Kind */
+            kind: string;
+            /** Storage Path */
+            storage_path: string;
+            /** Mime */
+            mime: string;
+            /** Sha256 */
+            sha256?: string | null;
+            /** Bytes */
+            bytes?: number | null;
+            /** Duration Ms */
+            duration_ms?: number | null;
+            /** Width */
+            width?: number | null;
+            /** Height */
+            height?: number | null;
+            /** Fps */
+            fps?: number | null;
+            /** Blurred */
+            blurred: boolean;
+            /** Finalized At */
+            finalized_at?: string | null;
+            /** Job Id */
+            job_id?: string | null;
+        };
+        /**
+         * Coach
+         * @enum {string}
+         */
+        Coach: "live" | "scripted";
+        /** CommonError */
+        CommonError: {
+            description: components["schemas"]["LocalizedText"];
+            /** Hazard Id */
+            hazard_id?: string | null;
+            /** Id */
+            id: string;
+            origin: components["schemas"]["Origin"];
+            severity: components["schemas"]["Severity"];
+        };
+        /** ConsentRecord */
+        ConsentRecord: {
+            action: components["schemas"]["Action"];
+            /** Comprehension Passed */
+            comprehension_passed: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Expires At */
+            expires_at: string | null;
+            /** Hash */
+            hash: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Notice Version */
+            notice_version: string;
+            /** Prev Hash */
+            prev_hash: string;
+            /** Purpose */
+            purpose: string;
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Seq */
+            seq: number;
+            /**
+             * Subject User Id
+             * Format: uuid
+             */
+            subject_user_id: string;
+            target: components["schemas"]["Target"];
+        };
         /** ConsentRequest */
         ConsentRequest: {
             action: components["schemas"]["Action"];
@@ -344,6 +569,89 @@ export interface components {
             scopes: components["schemas"]["Scope"][];
             target: components["schemas"]["Target1"];
         };
+        /** CreateClipRequest */
+        CreateClipRequest: {
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /**
+             * Kind
+             * @default demo
+             * @enum {string}
+             */
+            kind: "demo" | "session";
+            /**
+             * Mime
+             * @default video/webm
+             */
+            mime: string;
+        };
+        /** CreateClipResponse */
+        CreateClipResponse: {
+            /**
+             * Clip Id
+             * Format: uuid
+             */
+            clip_id: string;
+            /** Storage Path */
+            storage_path: string;
+            /** Signed Url */
+            signed_url: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** CreateLicenceRequest */
+        CreateLicenceRequest: {
+            /**
+             * Dataset Id
+             * Format: uuid
+             */
+            dataset_id: string;
+            /**
+             * Buyer Org Id
+             * Format: uuid
+             */
+            buyer_org_id: string;
+            /** Price Paise */
+            price_paise: number;
+            /** @default robotics_commercial */
+            scope: components["schemas"]["Scope3"];
+        };
+        /** CreateLicenceResponse */
+        CreateLicenceResponse: {
+            licence: components["schemas"]["Licence"];
+            /** Royalty Events */
+            royalty_events: components["schemas"]["RoyaltyEvent"][];
+            /** Payouts */
+            payouts: components["schemas"]["Payout"][];
+        };
+        /** CredentialPolicy */
+        CredentialPolicy: {
+            /** Mastery Threshold */
+            mastery_threshold: number;
+            /** Min Consecutive Clean Runs */
+            min_consecutive_clean_runs: number;
+            profile: components["schemas"]["Profile"];
+            /** Require Cosign */
+            require_cosign: boolean;
+            /** Require Exam Mode */
+            require_exam_mode: boolean;
+        };
+        /** DemoJoinResponse */
+        DemoJoinResponse: {
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Roles */
+            roles: string[];
+        };
         /** Device */
         Device: {
             /** H */
@@ -352,6 +660,62 @@ export interface components {
             ua: string;
             /** W */
             w: number;
+        };
+        /**
+         * Domain
+         * @enum {string}
+         */
+        Domain: "electrical" | "garment" | "pharma" | "assembly" | "other";
+        /** EarningsResponse */
+        EarningsResponse: {
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+            /** Total Paise */
+            total_paise: number;
+            /** Last Paid At */
+            last_paid_at?: string | null;
+            /** Royalty Events */
+            royalty_events: components["schemas"]["RoyaltyEvent"][];
+            /** Payouts */
+            payouts: components["schemas"]["Payout"][];
+        };
+        /** EdgeCheck */
+        EdgeCheck: {
+            /** Id */
+            id: string;
+            kind: components["schemas"]["Kind"];
+            /** Min Dwell Ms */
+            min_dwell_ms: number;
+            /** Part Id */
+            part_id?: string | null;
+            /** Zone Id */
+            zone_id?: string | null;
+        };
+        /**
+         * EdgeFps
+         * @description Median edge engine frames per second, null if not measured (17.4).
+         */
+        EdgeFps: number;
+        /** EdgeRule */
+        EdgeRule: {
+            /** Forbidden Zone Id */
+            forbidden_zone_id?: string | null;
+            kind: components["schemas"]["Kind2"];
+            /**
+             * Min Ms
+             * @default 400
+             */
+            min_ms: number | null;
+            /** Part Id */
+            part_id?: string | null;
+            /**
+             * Radius
+             * @default 0.07
+             */
+            radius: number | null;
         };
         /** EdgeSummary */
         EdgeSummary: {
@@ -362,15 +726,266 @@ export interface components {
             /** Held Part */
             held_part?: string | null;
         };
+        /** Error1 */
+        Error1: {
+            /** Error Id */
+            error_id: string | null;
+            severity: components["schemas"]["Severity2"];
+            /** T Ms */
+            t_ms: number;
+        };
+        /** EventsAcceptedResponse */
+        EventsAcceptedResponse: {
+            /** Accepted */
+            accepted: number;
+        };
         /** EventsBatchRequest */
         EventsBatchRequest: {
             /** Events */
             events: components["schemas"]["StepEvent"][];
         };
+        /** FinalizeClipRequest */
+        FinalizeClipRequest: {
+            /** Blurred */
+            blurred: boolean;
+            /** Duration Ms */
+            duration_ms?: number | null;
+            /** Width */
+            width?: number | null;
+            /** Height */
+            height?: number | null;
+            /** Fps */
+            fps?: number | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Hazard */
+        Hazard: {
+            description: components["schemas"]["LocalizedText"];
+            /** Id */
+            id: string;
+            /**
+             * Interrupt Audio Path
+             * @description Storage path of the pre-generated Hindi clip. Set by the TTS step.
+             */
+            interrupt_audio_path?: string | null;
+            interrupt_text: components["schemas"]["LocalizedText"];
+            rule: components["schemas"]["EdgeRule"];
+            severity: components["schemas"]["Severity1"];
+            /** Step Id */
+            step_id: string;
+        };
+        /** HazardAudioItem */
+        HazardAudioItem: {
+            /** Hazard Id */
+            hazard_id: string;
+            /** Url */
+            url: string;
+        };
+        /** HealthModels */
+        HealthModels: {
+            /** Live */
+            live: string;
+            /** Flash */
+            flash: string;
+            /** Lite */
+            lite: string;
+            /** Tts */
+            tts: string;
+        };
+        /** HealthResponse */
+        HealthResponse: {
+            /** Ok */
+            ok: boolean;
+            /** Version */
+            version: string;
+            models: components["schemas"]["HealthModels"];
+        };
+        /**
+         * HintLevelMax
+         * @enum {integer}
+         */
+        HintLevelMax: 0 | 1 | 2 | 3;
+        /**
+         * Kind
+         * @enum {string}
+         */
+        Kind: "part_in_zone" | "hands_settled";
+        /**
+         * Kind2
+         * @enum {string}
+         */
+        Kind2: "wrong_part_near_zone" | "out_of_order";
+        /**
+         * Kind3
+         * @enum {string}
+         */
+        Kind3: "object_in_zone" | "object_state" | "order" | "count" | "visual_detail";
+        /**
+         * Kind4
+         * @enum {string}
+         */
+        Kind4: "agent_start" | "tool_call" | "tool_result" | "handoff" | "verdict" | "retry" | "error" | "agent_end";
+        /** Licence */
+        Licence: {
+            /**
+             * Buyer Org Id
+             * Format: uuid
+             */
+            buyer_org_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Dataset Id
+             * Format: uuid
+             */
+            dataset_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Price Paise */
+            price_paise: number;
+            terms: components["schemas"]["LicenceTerms"];
+            /** Watermark Id */
+            watermark_id: string;
+        };
+        /** LicenceDownloadResponse */
+        LicenceDownloadResponse: {
+            /**
+             * Licence Id
+             * Format: uuid
+             */
+            licence_id: string;
+            /**
+             * Dataset Id
+             * Format: uuid
+             */
+            dataset_id: string;
+            /** Watermark Id */
+            watermark_id: string;
+            /** Export Path */
+            export_path: string;
+            /** Terms */
+            terms: {
+                [key: string]: unknown;
+            };
+        };
+        /** LicenceTerms */
+        LicenceTerms: {
+            /** Attribution Required */
+            attribution_required: boolean;
+            /**
+             * No Biometric Identification
+             * @constant
+             */
+            no_biometric_identification: true;
+            /** @constant */
+            no_individual_productivity_scoring: true;
+            scope: components["schemas"]["Scope3"];
+            /** Term Months */
+            term_months: number;
+        };
+        /** Live */
+        Live: {
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Ephemeral Token */
+            ephemeral_token: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Model */
+            model: string;
+        };
+        /** LiveTokenRequest */
+        LiveTokenRequest: {
+            /** Resumption Handle */
+            resumption_handle?: string | null;
+        };
+        /** LocalizedText */
+        LocalizedText: {
+            /** En */
+            en: string;
+            /** Hi */
+            hi: string;
+        };
+        /** MasteryItem */
+        MasteryItem: {
+            /** P Learned */
+            p_learned: number;
+            /** Step Id */
+            step_id: string;
+        };
+        /** MeResponse */
+        MeResponse: {
+            profile: components["schemas"]["ProfileView"];
+            /** Memberships */
+            memberships: components["schemas"]["MembershipView"][];
+        };
+        /** MembershipView */
+        MembershipView: {
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Roles */
+            roles: string[];
+        };
+        /**
+         * Mode
+         * @enum {string}
+         */
+        Mode: "full" | "hint" | "watch" | "exam";
+        /** MyConsentsResponse */
+        MyConsentsResponse: {
+            /** Records */
+            records: components["schemas"]["ConsentRecord"][];
+            /** Effective By Clip */
+            effective_by_clip: {
+                [key: string]: string[];
+            };
+        };
+        /** NamedItem */
+        NamedItem: {
+            /** Id */
+            id: string;
+            name: components["schemas"]["LocalizedText"];
+        };
+        /** OkResponse */
+        OkResponse: {
+            /** Ok */
+            ok: boolean;
+        };
+        /**
+         * Origin
+         * @enum {string}
+         */
+        Origin: "narration" | "interview" | "inferred";
+        /** Part */
+        Part: {
+            /**
+             * Colour Hint
+             * @description Colour the master used, in plain English, e.g. red. Calibrated per session.
+             */
+            colour_hint: string;
+            /** Id */
+            id: string;
+            name: components["schemas"]["LocalizedText"];
+            /** Role */
+            role: string;
         };
         /** PartProfile */
         PartProfile: {
@@ -393,17 +1008,171 @@ export interface components {
             /** V */
             v: number;
         };
+        /** Payout */
+        Payout: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            provider: components["schemas"]["Provider"];
+            /** Provider Ref */
+            provider_ref: string;
+            /**
+             * Royalty Event Id
+             * Format: uuid
+             */
+            royalty_event_id: string;
+            status: components["schemas"]["Status1"];
+        };
+        /** Predicate */
+        Predicate: {
+            /**
+             * Description
+             * @description English, one checkable visual sentence.
+             */
+            description: string;
+            /** Id */
+            id: string;
+            kind: components["schemas"]["Kind3"];
+            /** Part Id */
+            part_id?: string | null;
+            /** Zone Id */
+            zone_id?: string | null;
+        };
+        /** PredicateResult */
+        PredicateResult: {
+            /** Evidence */
+            evidence: string;
+            /** Pass */
+            pass: boolean;
+            /** Predicate Id */
+            predicate_id: string;
+        };
+        /**
+         * Profile
+         * @enum {string}
+         */
+        Profile: "production" | "demo";
+        /** ProfileView */
+        ProfileView: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /** Pseudonym */
+            pseudonym: string;
+            /** Preferred Lang */
+            preferred_lang: string;
+        };
+        /**
+         * Provider
+         * @enum {string}
+         */
+        Provider: "razorpayx_test" | "simulated";
+        /** RecentTracesResponse */
+        RecentTracesResponse: {
+            /** Items */
+            items: components["schemas"]["TraceEvent"][];
+        };
+        /** ReferenceKeyframe */
+        ReferenceKeyframe: {
+            /** Clip Id */
+            clip_id: string;
+            /** Ts Ms */
+            ts_ms: number;
+        };
+        /**
+         * Role1
+         * @enum {string}
+         */
+        Role1: "master" | "parent_master" | "trainee" | "reviewer" | "factory" | "platform";
+        /** RoyaltyEvent */
+        RoyaltyEvent: {
+            /** Amount Paise */
+            amount_paise: number;
+            /** Basis */
+            basis: {
+                [key: string]: number | string;
+            };
+            /** Beneficiary Org Id */
+            beneficiary_org_id: string | null;
+            /** Beneficiary User Id */
+            beneficiary_user_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Licence Id
+             * Format: uuid
+             */
+            licence_id: string;
+            role: components["schemas"]["Role1"];
+        };
         /**
          * Scope
          * @enum {string}
          */
         Scope: "train_own_org" | "train_other_employers" | "robotics_research" | "robotics_commercial";
+        /**
+         * Scope3
+         * @enum {string}
+         */
+        Scope3: "robotics_research" | "robotics_commercial";
+        /** Scope4 */
+        Scope4: {
+            /** Compile Run Id */
+            compile_run_id?: string | null;
+            /** Dataset Id */
+            dataset_id?: string | null;
+            /** Session Id */
+            session_id?: string | null;
+        };
         /** SessionCompleteRequest */
         SessionCompleteRequest: {
             /** @default completed */
             status: components["schemas"]["Status2"];
             /** Clip Id */
             clip_id?: string | null;
+            /** @default live */
+            coach: components["schemas"]["Coach"];
+            /** Edge Fps */
+            edge_fps?: number | null;
+        };
+        /** SessionDetailResponse */
+        SessionDetailResponse: {
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Skill Version Id
+             * Format: uuid
+             */
+            skill_version_id: string;
+            /** Mode */
+            mode: string;
+            /** Status */
+            status: string;
+            summary?: components["schemas"]["SessionSummary"] | null;
+            /** Events */
+            events: components["schemas"]["StepEvent"][];
         };
         /** SessionStartRequest */
         SessionStartRequest: {
@@ -414,11 +1183,186 @@ export interface components {
              */
             skill_version_id: string;
         };
+        /** SessionStartResponse */
+        SessionStartResponse: {
+            /** Hazard Audio */
+            hazard_audio: components["schemas"]["HazardAudioItem"][];
+            live: components["schemas"]["Live"];
+            /** Master Name */
+            master_name: string;
+            mode: components["schemas"]["Mode"];
+            /** Needs Help Steps */
+            needs_help_steps: string[];
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            skill_graph: components["schemas"]["SkillGraph"];
+            /**
+             * Skill Version Id
+             * Format: uuid
+             */
+            skill_version_id: string;
+            /** Trainee Name */
+            trainee_name: string;
+            upload: components["schemas"]["Upload"];
+        };
+        /** SessionSummary */
+        SessionSummary: {
+            /** Clean Run */
+            clean_run: boolean;
+            /** @description Scripted when Live failed twice and the app read steps locally (16.7). */
+            coach: components["schemas"]["Coach"];
+            /** Credential Eligible */
+            credential_eligible: boolean;
+            /** @description Median edge engine frames per second, null if not measured (17.4). */
+            edge_fps: components["schemas"]["EdgeFps"] | null;
+            /** Mastery */
+            mastery: components["schemas"]["MasteryItem"][];
+            /** Mode */
+            mode: string;
+            /** Next Mode */
+            next_mode: string;
+            policy: components["schemas"]["CredentialPolicy"];
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            status: components["schemas"]["Status2"];
+            /** Steps */
+            steps: components["schemas"]["StepOutcome"][];
+            /** Total Ms */
+            total_ms: number;
+        };
+        /**
+         * Severity
+         * @enum {string}
+         */
+        Severity: "minor" | "major" | "critical";
+        /**
+         * Severity1
+         * @enum {string}
+         */
+        Severity1: "major" | "critical";
+        /**
+         * Severity2
+         * @enum {string}
+         */
+        Severity2: "minor" | "major" | "critical";
+        /** SkillGraph */
+        SkillGraph: {
+            credential_policy: components["schemas"]["CredentialPolicy"];
+            domain: components["schemas"]["Domain"];
+            /** Hazards */
+            hazards: components["schemas"]["Hazard"][];
+            /** Parts */
+            parts: components["schemas"]["Part"][];
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: "1.0";
+            /** Steps */
+            steps: components["schemas"]["Step"][];
+            summary: components["schemas"]["LocalizedText"];
+            title: components["schemas"]["LocalizedText"];
+            /** Tools Required */
+            tools_required?: components["schemas"]["NamedItem"][] | null;
+            /** Zones */
+            zones: components["schemas"]["Zone"][];
+        };
+        /** SkillVersionListResponse */
+        SkillVersionListResponse: {
+            /** Items */
+            items: components["schemas"]["SkillVersionResponse"][];
+        };
+        /** SkillVersionResponse */
+        SkillVersionResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Skill Id
+             * Format: uuid
+             */
+            skill_id: string;
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Slug */
+            slug: string;
+            /** Version */
+            version: number;
+            /** Status */
+            status: string;
+            graph: components["schemas"]["SkillGraph"];
+            /**
+             * Author User Id
+             * Format: uuid
+             */
+            author_user_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * Source
+         * @enum {string}
+         */
+        Source: "narration" | "interview" | "supervisor";
+        /** SourceSegment */
+        SourceSegment: {
+            /** End Ms */
+            end_ms: number;
+            /** Start Ms */
+            start_ms: number;
+        };
+        /**
+         * Status1
+         * @enum {string}
+         */
+        Status1: "queued" | "processed" | "failed";
         /**
          * Status2
          * @enum {string}
          */
         Status2: "completed" | "aborted";
+        /**
+         * Status3
+         * @enum {string}
+         */
+        Status3: "pass" | "fail" | "needs_better_view" | "unavailable";
+        /** Step */
+        Step: {
+            /** Common Errors */
+            common_errors: components["schemas"]["CommonError"][];
+            /** Critical */
+            critical: boolean;
+            /** Edge Checks */
+            edge_checks: components["schemas"]["EdgeCheck"][];
+            /** Expected Duration S */
+            expected_duration_s: number;
+            /** Id */
+            id: string;
+            instruction: components["schemas"]["LocalizedText"];
+            /** Order */
+            order: number;
+            reference_keyframe?: components["schemas"]["ReferenceKeyframe"] | null;
+            source_segment: components["schemas"]["SourceSegment"];
+            /** Success Predicates */
+            success_predicates: components["schemas"]["Predicate"][];
+            /** Tips */
+            tips: components["schemas"]["Tip"][];
+            title: components["schemas"]["LocalizedText"];
+        };
         /** StepEvent */
         StepEvent: {
             /** Frame Sha256 */
@@ -438,12 +1382,62 @@ export interface components {
             t_ms: number;
             type: components["schemas"]["Type"];
         };
+        /** StepOutcome */
+        StepOutcome: {
+            /** @description How the step completed (18.1, 18.3); none if it did not complete. */
+            assurance: components["schemas"]["Assurance"];
+            /** Completed */
+            completed: boolean;
+            /** Duration Ms */
+            duration_ms: number;
+            /** Errors */
+            errors: components["schemas"]["Error1"][];
+            hint_level_max: components["schemas"]["HintLevelMax"];
+            /** Step Id */
+            step_id: string;
+            /** Two Key */
+            two_key: boolean;
+        };
+        /** Target */
+        Target: {
+            /** Clip Id */
+            clip_id: string | null;
+            /** Session Id */
+            session_id: string | null;
+        };
         /** Target1 */
         Target1: {
             /** Clip Id */
             clip_id?: string | null;
             /** Session Id */
             session_id?: string | null;
+        };
+        /** Tip */
+        Tip: {
+            /** Id */
+            id: string;
+            source: components["schemas"]["Source"];
+            text: components["schemas"]["LocalizedText"];
+        };
+        /** TraceEvent */
+        TraceEvent: {
+            /** Agent */
+            agent: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            kind: components["schemas"]["Kind4"];
+            /** Latency Ms */
+            latency_ms?: number | null;
+            /** Model */
+            model?: string | null;
+            scope: components["schemas"]["Scope4"];
+            /** Summary */
+            summary: string;
         };
         /**
          * Trigger
@@ -455,6 +1449,38 @@ export interface components {
          * @enum {string}
          */
         Type: "started" | "hint" | "risk" | "check_requested" | "edge_key" | "vlm_key" | "completed" | "failed" | "question" | "mode_changed";
+        /** Upload */
+        Upload: {
+            /**
+             * Clip Id
+             * Format: uuid
+             */
+            clip_id: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Signed Url */
+            signed_url: string;
+        };
+        /** UsageItem */
+        UsageItem: {
+            /** Agent */
+            agent: string;
+            /** Model */
+            model: string;
+            /** Calls */
+            calls: number;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Cost Usd */
+            cost_usd: number;
+            /** Latencies Ms */
+            latencies_ms: number[];
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -468,6 +1494,35 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** VerifierVerdict */
+        VerifierVerdict: {
+            /** Coach Hint Hi */
+            coach_hint_hi: string;
+            /** Confidence */
+            confidence: number;
+            /** Frame Sha256 */
+            frame_sha256: string;
+            /** Latency Ms */
+            latency_ms: number;
+            /** Model */
+            model: string;
+            /** Predicate Results */
+            predicate_results: components["schemas"]["PredicateResult"][];
+            status: components["schemas"]["Status3"];
+            /** Visible Issues */
+            visible_issues: string[];
+        };
+        /** VerifyChainResponse */
+        VerifyChainResponse: {
+            /** Ok */
+            ok: boolean;
+            /** Length */
+            length: number;
+            /** Head Hash */
+            head_hash: string;
+            /** First Bad Seq */
+            first_bad_seq?: number | null;
+        };
         /** VerifyRequest */
         VerifyRequest: {
             edge_summary: components["schemas"]["EdgeSummary"];
@@ -478,6 +1533,13 @@ export interface components {
             /** Step Id */
             step_id: string;
             trigger: components["schemas"]["Trigger"];
+        };
+        /** Zone */
+        Zone: {
+            calibration_prompt: components["schemas"]["LocalizedText"];
+            /** Id */
+            id: string;
+            name: components["schemas"]["LocalizedText"];
         };
         /** ZoneCalibration */
         ZoneCalibration: {
@@ -514,9 +1576,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["HealthResponse"];
                 };
             };
         };
@@ -546,7 +1606,9 @@ export interface operations {
     admin_usage_v1_admin_usage_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                authorization?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -558,9 +1620,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["AdminUsageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -582,9 +1651,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["MeResponse"];
                 };
             };
             /** @description Validation Error */
@@ -615,9 +1682,112 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["DemoJoinResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_clip_v1_clips_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateClipRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateClipResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finalize_clip_v1_clips__clip_id__finalize_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                clip_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinalizeClipRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClipResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_clip_v1_clips__clip_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                clip_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClipResponse"];
                 };
             };
             /** @description Validation Error */
@@ -650,9 +1820,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SkillVersionListResponse"];
                 };
             };
             /** @description Validation Error */
@@ -685,9 +1853,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SkillVersionResponse"];
                 };
             };
             /** @description Validation Error */
@@ -720,9 +1886,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["RecentTracesResponse"];
                 };
             };
             /** @description Validation Error */
@@ -775,6 +1939,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
+                "Idempotency-Key"?: string | null;
                 authorization?: string | null;
             };
             path?: never;
@@ -792,9 +1957,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["ConsentRecord"];
                 };
             };
             /** @description Validation Error */
@@ -825,9 +1988,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["MyConsentsResponse"];
                 };
             };
             /** @description Validation Error */
@@ -856,9 +2017,107 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["VerifyChainResponse"];
+                };
+            };
+        };
+    };
+    create_licence_v1_licences_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLicenceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateLicenceResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_licence_v1_licences__licence_id__download_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                licence_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LicenceDownloadResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_earnings_v1_earnings_me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EarningsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -884,9 +2143,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SessionStartResponse"];
                 };
             };
             /** @description Validation Error */
@@ -923,9 +2180,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: boolean;
-                    };
+                    "application/json": components["schemas"]["OkResponse"];
                 };
             };
             /** @description Validation Error */
@@ -962,9 +2217,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: number;
-                    };
+                    "application/json": components["schemas"]["EventsAcceptedResponse"];
                 };
             };
             /** @description Validation Error */
@@ -1001,9 +2254,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SessionSummary"];
                 };
             };
             /** @description Validation Error */
@@ -1036,9 +2287,44 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SessionDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_live_token_v1_sessions__session_id__live_token_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiveTokenRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Live"];
                 };
             };
             /** @description Validation Error */
@@ -1075,9 +2361,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["VerifierVerdict"];
                 };
             };
             /** @description Validation Error */

@@ -11,7 +11,7 @@ import type {
   Step,
   ZoneCalibration,
 } from "@parampara/contracts";
-import type { FrameFeatures } from "./features.js";
+import type { FrameFeatures } from "./features";
 
 const DEFAULT_WINDOW_MS = 3000;
 const EDGE_REARM_MS = 5000;

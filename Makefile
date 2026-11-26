@@ -15,7 +15,11 @@ db-reset:
 	@bash db/reset.sh
 
 dev:
-	@echo "dev arrives with T-011 and T-012"; exit 1
+	@trap 'kill 0' EXIT; \
+	(cd $(API_DIR) && uv run uvicorn parampara.api.main:app --host 127.0.0.1 --port 8000 --reload) & \
+	(cd $(API_DIR) && uv run python -m parampara.worker) & \
+	(pnpm --filter @parampara/web dev) & \
+	wait
 
 lint-py:
 	cd $(API_DIR) && uv run ruff check . && uv run ruff format --check . && uv run mypy

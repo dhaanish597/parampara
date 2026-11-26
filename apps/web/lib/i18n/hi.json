@@ -51,5 +51,16 @@
   "error.authUnavailable": "इस सर्वर पर साइन इन चालू नहीं है।",
   "safety.neverPowered": "बिजली वाले सर्किट पर कभी अभ्यास न करें।",
   "trace.seconds": "{value} सेकंड",
-  "skills.noOrg": "आप अभी किसी ट्रेनिंग सेंटर से नहीं जुड़े हैं। अपने सुपरवाइज़र से जोड़ने को कहें।"
+  "skills.noOrg": "आप अभी किसी ट्रेनिंग सेंटर से नहीं जुड़े हैं। अपने सुपरवाइज़र से जोड़ने को कहें।",
+  "coach.rukoTitle": "रुको!",
+  "coach.edgeStatsLabel": "कैमरा जाँच गति",
+  "coach.edgeFps": "जाँच {fps} एफपीएस · हाथ: {hands}",
+  "calibrate.zonesTitle": "जगह तय करें ({current}/{total})",
+  "calibrate.partsTitle": "रंग पहचानें ({current}/{total})",
+  "calibrate.tapCanvas": "कैमरे पर सही जगह टैप करें",
+  "calibrate.radiusLabel": "घेरे का आकार",
+  "calibrate.confirmZone": "यह जगह पक्की करें",
+  "calibrate.partPrompt": "{part} को बीच वाले बॉक्स में दिखाएँ।",
+  "calibrate.samplePart": "रंग सेव करें",
+  "calibrate.overlapError": "दो हिस्सों के रंग एक जैसे लग रहे हैं। रोशनी ठीक करें और फिर से रंग सेव करें।"
 }

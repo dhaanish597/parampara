@@ -51,5 +51,16 @@
   "error.authUnavailable": "Sign-in is not configured on this server.",
   "safety.neverPowered": "Never practise on powered circuits.",
   "trace.seconds": "{value} s",
-  "skills.noOrg": "You are not part of a training centre yet. Ask your supervisor to add you."
+  "skills.noOrg": "You are not part of a training centre yet. Ask your supervisor to add you.",
+  "coach.rukoTitle": "Ruko! Stop!",
+  "coach.edgeStatsLabel": "Edge vision stats",
+  "coach.edgeFps": "Edge {fps} fps · Hands: {hands}",
+  "calibrate.zonesTitle": "Set zones ({current}/{total})",
+  "calibrate.partsTitle": "Calibrate parts ({current}/{total})",
+  "calibrate.tapCanvas": "Tap the target zone on the camera preview",
+  "calibrate.radiusLabel": "Zone radius",
+  "calibrate.confirmZone": "Confirm zone",
+  "calibrate.partPrompt": "Hold {part} inside the centre box.",
+  "calibrate.samplePart": "Sample colour",
+  "calibrate.overlapError": "Two parts look too similar in colour. Improve lighting and recalibrate."
 }

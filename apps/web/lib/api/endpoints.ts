@@ -15,6 +15,7 @@ import type { Me, SkillVersionSummary } from "./types";
 export interface SessionDetail {
   session_id: string;
   skill_version_id: string;
+  trainee_user_id: string;
   mode: string;
   status: string;
   summary: SessionSummary | null;

@@ -103,5 +103,20 @@
   "verify.status.active": "Active",
   "verify.status.revoked": "Revoked",
   "verify.openVerifyPage": "Open verify page",
-  "verify.revokeButton": "Revoke credential"
+  "verify.revokeButton": "Revoke credential",
+  "session.title": "Session summary",
+  "session.loading": "Loading session…",
+  "session.cleanRun": "Clean run",
+  "session.needsPractice": "Needs more practice",
+  "session.nextMode": "Next recommended mode: {mode}",
+  "session.stepsHeading": "Steps & verification",
+  "session.masteryHeading": "Mastery",
+  "session.timelineHeading": "Event markers",
+  "session.noEvents": "No recorded events.",
+  "session.certifyButton": "Ready to certify (co-sign)",
+  "session.certifying": "Issuing credential…",
+  "session.assurance.two_key": "Two-key verified",
+  "session.assurance.single": "Single check",
+  "session.assurance.manual": "Manual",
+  "session.assurance.none": "Unverified"
 }

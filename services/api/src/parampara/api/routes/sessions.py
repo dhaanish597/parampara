@@ -77,6 +77,7 @@ class EventsAcceptedResponse(BaseModel):
 class SessionDetailResponse(BaseModel):
     session_id: UUID
     skill_version_id: UUID
+    trainee_user_id: UUID
     mode: str
     status: str
     summary: SessionSummary | None = None
@@ -85,9 +86,7 @@ class SessionDetailResponse(BaseModel):
 
 async def _load_session(database_url: str, session_id: UUID) -> SessionRecord | None:
     url = resolve_database_url(database_url)
-    if url:
-        return await load_session_db(url, session_id)
-    return get_session_record(session_id)
+    return await load_session_db(url, session_id) if url else get_session_record(session_id)
 
 
 async def _load_master_name(database_url: str, sv: SkillVersionRow) -> str:
@@ -273,9 +272,7 @@ async def complete_session(
             mastery_updates=updates,
         )
         return summary
-    ses.status = body.status.value
-    if body.clip_id:
-        ses.clip_id = body.clip_id
+    ses.status, ses.clip_id = body.status.value, body.clip_id or ses.clip_id
     return finalize_mastery_and_summary(ses, body.status, coach=body.coach, edge_fps=body.edge_fps)
 
 
@@ -293,6 +290,7 @@ async def get_session(
     return SessionDetailResponse(
         session_id=ses.id,
         skill_version_id=ses.skill_version_id,
+        trainee_user_id=ses.trainee_user_id,
         mode=ses.mode.value,
         status=ses.status,
         summary=ses.summary,

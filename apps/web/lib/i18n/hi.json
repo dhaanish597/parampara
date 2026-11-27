@@ -103,5 +103,20 @@
   "verify.status.active": "सक्रिय",
   "verify.status.revoked": "रद्द किया गया",
   "verify.openVerifyPage": "सत्यापन पेज खोलें",
-  "verify.revokeButton": "प्रमाणपत्र रद्द करें"
+  "verify.revokeButton": "प्रमाणपत्र रद्द करें",
+  "session.title": "सत्र सारांश",
+  "session.loading": "सत्र लोड हो रहा है…",
+  "session.cleanRun": "साफ़ अभ्यास",
+  "session.needsPractice": "और अभ्यास ज़रूरी",
+  "session.nextMode": "अगला मोड: {mode}",
+  "session.stepsHeading": "कदम और जाँच",
+  "session.masteryHeading": "दक्षता स्तर",
+  "session.timelineHeading": "घटना निशान",
+  "session.noEvents": "कोई घटना दर्ज नहीं है।",
+  "session.certifyButton": "प्रमाणपत्र जारी करें (सह-हस्ताक्षर)",
+  "session.certifying": "प्रमाणपत्र बन रहा है…",
+  "session.assurance.two_key": "दो-चाबी सत्यापित",
+  "session.assurance.single": "एकल जाँच",
+  "session.assurance.manual": "मैन्युअल",
+  "session.assurance.none": "असत्यापित"
 }

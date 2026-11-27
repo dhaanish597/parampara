@@ -1,4 +1,4 @@
-READY FOR CLAUDE REVIEW: group B
+READY FOR CLAUDE REVIEW: group C
 
 # Gemini Full-App Progress (D-013)
 
@@ -20,10 +20,13 @@ READY FOR CLAUDE REVIEW: group B
 - Verified `make check` PASS on all 13 branches (`58f856b`..`51b7d23`); tip `agent/gemini/T-023-clip-worker` passed **79 pytest / 1 skipped (`RUN_LIVE`)** on real local Supabase + **45 vitest**.
 
 ### Group B — Coach Talks (M1: T-014, T-015, T-020 Evidence UI, `make dev`)
-- `469f3ad` `agent/gemini/T-014-edge-browser`: `lib/edge/{camera,mediapipe,audio,engine}.ts`, `components/coach/{CalibrationFlow,RukoBanner,EdgeDebugOverlay}.tsx`, `Makefile` `make dev`, Hindi/English i18n, tests (`engine.test.ts`, `CalibrationFlow.test.tsx`). `make check` pass (79/1 pytest, 47 vitest).
-- `agent/gemini/T-015-coach-live-ui` (HEAD): `lib/live/{config,tools,frames,speaker,client}.ts`, `lib/coach/{machine,useCoachSession}.ts`, `components/coach/{CoachWorkspace,EvidencePanel}.tsx`, `app/coach/[skillVersionId]/page.tsx`, `/skills` Start coaching link, graceful `live-unavailable` fallback in `agents/coach/token.py`, regenerated `packages/contracts/src/openapi/paths.d.ts` from live API, Playwright config + `tests/e2e/coach.spec.ts`.
-  - **Checks**: `make check` pass (**79 passed, 1 skipped [RUN_LIVE]** pytest on real local Supabase; **18 files / 50 passed** vitest; ruff, mypy, eslint, tsc, size_check, banned_terms, gitleaks all green).
-  - **Real API verification**: real anonymous Supabase ES256 signup -> `POST /v1/demo/join` -> `GET /v1/skill-versions` -> `POST /v1/sessions` -> `POST /v1/sessions/{id}/calibration` -> `POST /v1/sessions/{id}/complete` (`200 OK`, `coach="scripted"`, `edge_fps=14.5`).
+- `469f3ad` `agent/gemini/T-014-edge-browser`: `lib/edge/{camera,mediapipe,audio,engine}.ts`, `components/coach/{CalibrationFlow,RukoBanner,EdgeDebugOverlay}.tsx`, `Makefile` `make dev`, Hindi/English i18n, tests (`engine.test.ts`, `CalibrationFlow.test.tsx`).
+- `2ba35a5` `agent/gemini/T-015-coach-live-ui`: `lib/live/{config,tools,frames,speaker,client}.ts`, `lib/coach/{machine,useCoachSession}.ts`, `components/coach/{CoachWorkspace,EvidencePanel}.tsx`, `app/coach/[skillVersionId]/page.tsx`, `/skills` Start coaching link, graceful `live-unavailable` fallback in `agents/coach/token.py`, regenerated `paths.d.ts`, Playwright config + `tests/e2e/coach.spec.ts`.
+
+### Group C — Trust (T-033 Credentials & Verify, T-037 Session Summary & Replay)
+- `a18a245` `agent/gemini/T-033-credentials-verify`: `POST /v1/credentials`, public `GET /v1/credentials/{id}`, `POST /v1/credentials/{id}/revoke`, pure TS `lib/vc/verify.ts` passing all 3 shared vectors in `contracts/fixtures/vectors/vc-vectors.json`, `/.well-known/did.json` route, `/verify/[id]` with browser Ed25519 verification + one-tap tamper test button, `/credentials/[id]` with QR code & supervisor revoke, regenerated `paths.d.ts`, live `/.well-known/did.json` verified.
+- `agent/gemini/T-037-session-summary`: added `trainee_user_id` to `GET /v1/sessions/{id}`, built `/sessions/[id]` summary & replay page (clean-run badge, step assurance badges, errors with timestamps, mastery bars, event markers, supervisor "Ready to certify (co-sign)" button calling `POST /v1/credentials`), unit test `SessionSummaryPage.test.tsx`.
+  - **Checks**: `make check` PASS on real local Supabase (**80 passed, 1 skipped [RUN_LIVE]** pytest; **20 files / 53 passed** vitest; ruff, mypy, eslint, tsc, size_check, banned_terms, gitleaks all green).
 
 ---
-Proceeding immediately into **Group C (Trust: T-033 Credential issuance API + `verify.ts` + `/verify/[id]` & `/credentials/[id]` + `/.well-known/did.json`, then T-037 Session summary & replay)**.
+Proceeding immediately into **Group D (Master teaches: T-027 TTS + `tts_hazards`, T-021 Skill Compiler LangGraph, T-025 face blur & canvas recorder, T-024 `/capture` & `/skills/[id]/review`, T-028 tacit interviewer)**.

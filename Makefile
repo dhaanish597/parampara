@@ -36,13 +36,13 @@ check: lint-py lint-ts
 	gitleaks detect --no-banner --redact --source . --no-git=false
 
 test-e2e:
-	@echo "test-e2e arrives with T-012"; exit 1
+	pnpm --filter @parampara/web exec playwright test
 
 eval:
-	@echo "eval arrives with T-047"; exit 1
+	$(PY) evals/harness/run_eval.py
 
 usage:
-	@echo "usage arrives with T-047"; exit 1
+	$(PY) evals/harness/usage_report.py
 
 deploy-api:
 	@echo "deploy-api arrives with T-017"; exit 1

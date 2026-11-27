@@ -1,0 +1,24 @@
+# Dataset Card: {name}
+
+## Purpose
+Egocentric human-hand demonstration dataset for the skill **{skill_title}** under scope `{scope}`.
+
+## Collection Method
+Top-down smartphone video captured during guided coaching sessions and master demonstrations on unpowered training benches.
+
+## Devices & Frame Rate
+Consumer Android and iOS smartphones mounted overhead; target frame rate {fps} fps, exported in LeRobotDataset v3.0 (`human_hands_egocentric`).
+
+## Face Blurring & Privacy
+All faces are blurred on-device prior to upload, with a second server-side verification pass before dataset export. Contributors are identified by pseudonyms only.
+
+## Consent Scopes & Contributors
+- Active scope verified at build time: `{scope}`
+- Distinct pseudonymous contributors: {contributor_count}
+- Total episodes: {episode_count} ({hours:.2f} hours)
+
+## Known Limitations
+Single training bench layout and controlled indoor lighting; intended for skill imitation and mistake-recovery research, not live electrical work.
+
+## Licence Terms
+Fixed non-negotiable terms: `no_biometric_identification: true`, `attribution_required: true`, and strict prohibition on individual worker speed or surveillance scoring.

@@ -166,5 +166,8 @@
   "wallet.scope.robotics_commercial": "Commercial robotics (with royalties)",
   "wallet.earningsTotal": "Total earned: ₹{rupees}",
   "wallet.testModeNote": "Test mode. No real money moved.",
-  "wallet.noEarnings": "No royalty payouts yet."
+  "wallet.noEarnings": "No royalty payouts yet.",
+  "dataset.viewerHeading": "Episode viewer & hand skeleton",
+  "dataset.skeletonPlaceholder": "Blurred ego video + 128-dim hand keypoints",
+  "dataset.cardHeading": "Dataset card"
 }

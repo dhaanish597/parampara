@@ -166,5 +166,8 @@
   "wallet.scope.robotics_commercial": "व्यावसायिक रोबोटिक्स (रॉयल्टी सहित)",
   "wallet.earningsTotal": "कुल कमाई: ₹{rupees}",
   "wallet.testModeNote": "टेस्ट मोड। कोई वास्तविक पैसा नहीं भेजा गया।",
-  "wallet.noEarnings": "अभी कोई रॉयल्टी भुगतान नहीं है।"
+  "wallet.noEarnings": "अभी कोई रॉयल्टी भुगतान नहीं है।",
+  "dataset.viewerHeading": "एपिसोड व्यूअर और हाथ स्केलेटन",
+  "dataset.skeletonPlaceholder": "धुंधला वीडियो और 128-आयाम हाथ कीपॉइंट्स",
+  "dataset.cardHeading": "डेटासेट कार्ड"
 }

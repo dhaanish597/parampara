@@ -24,6 +24,7 @@ from parampara.db.jobs import (
 from parampara.db.pool import close_pool, init_pool, resolve_database_url
 from parampara.domain.generated import Kind4, Scope4
 from parampara.telemetry.recorder import get_telemetry_bus
+from parampara.worker_jobs.build_dataset import handle_build_dataset
 from parampara.worker_jobs.compile_skill import handle_compile_skill
 from parampara.worker_jobs.finalize_clip import handle_finalize_clip
 from parampara.worker_jobs.tts_hazards import handle_tts_hazards
@@ -39,6 +40,7 @@ def default_handlers() -> dict[str, JobHandler]:
         "finalize_clip": handle_finalize_clip,
         "compile_skill": handle_compile_skill,
         "tts_hazards": handle_tts_hazards,
+        "build_dataset": handle_build_dataset,
     }
 
 

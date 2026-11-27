@@ -66,3 +66,23 @@ async def synthesize_and_upload_audio(
         content_type="audio/wav",
     )
     return f"audio/{storage_path}" if ok else None
+
+
+CONSENT_NOTICE_SPOKEN_HI = (
+    "नमस्ते। आपका वीडियो शुरू में पूरी तरह निजी रहता है और आपका चेहरा फ़ोन पर ही धुंधला कर दिया जाता है। "
+    "आप खुद चुन सकते हैं कि वीडियो अपने संस्थान, अन्य संस्थान, "
+    "रोबोटिक्स शोध, या व्यावसायिक रोबोटिक्स के लिए इस्तेमाल हो। "
+    "आप कभी भी अपनी सहमति वापस ले सकते हैं। "
+    "ध्यान दें, जो मॉडल पहले ही ट्रेन हो चुके हैं वे सीखी हुई बात भुला नहीं सकते।"
+)
+
+
+async def synthesize_consent_notice_audio(*, settings: Settings, client: Any = None) -> str | None:
+    """Generate and upload the Hindi consent notice audio clip (T-027 AC2, T-036)."""
+    return await synthesize_and_upload_audio(
+        CONSENT_NOTICE_SPOKEN_HI,
+        "legal/consent-notice-v1.hi.wav",
+        settings=settings,
+        agent="tts_consent_notice",
+        client=client,
+    )

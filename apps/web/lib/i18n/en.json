@@ -86,5 +86,22 @@
   "evidence.status.pass": "Pass",
   "evidence.status.fail": "Fail",
   "evidence.status.unavailable": "Unavailable",
-  "evidence.manualConfirm": "Confirm manually"
+  "evidence.manualConfirm": "Confirm manually",
+  "verify.loading": "Verifying credential…",
+  "verify.verified": "Verified",
+  "verify.notVerified": "Not verified",
+  "verify.tamperFailed": "Changed one number. The signature no longer matches.",
+  "verify.tamperButton": "Run tamper test",
+  "verify.subject": "Worker",
+  "verify.skill": "Skill",
+  "verify.master": "Master",
+  "verify.org": "Organisation",
+  "verify.performance": "Performance",
+  "verify.perfSummary": "{runs} clean runs · minimum mastery {mastery}%",
+  "verify.issuer": "Issuer",
+  "verify.statusLabel": "Status",
+  "verify.status.active": "Active",
+  "verify.status.revoked": "Revoked",
+  "verify.openVerifyPage": "Open verify page",
+  "verify.revokeButton": "Revoke credential"
 }

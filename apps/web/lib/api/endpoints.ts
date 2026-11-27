@@ -96,3 +96,33 @@ export async function getSession(api: ApiClient, sessionId: string): Promise<Ses
   const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
   return unwrap(await raw.GET(`/v1/sessions/${sessionId}`)) as SessionDetail;
 }
+
+export interface CredentialRecord {
+  id: string;
+  status: string;
+  vc: import("@parampara/contracts").ProofOfSkillCredential;
+}
+
+export async function issueCredential(
+  api: ApiClient,
+  body: { user_id: string; skill_version_id: string },
+): Promise<CredentialRecord> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST("/v1/credentials", { body })) as CredentialRecord;
+}
+
+export async function getPublicCredential(
+  api: ApiClient,
+  credentialId: string,
+): Promise<CredentialRecord> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET(`/v1/credentials/${credentialId}`)) as CredentialRecord;
+}
+
+export async function revokeCredential(
+  api: ApiClient,
+  credentialId: string,
+): Promise<CredentialRecord> {
+  const raw = api as unknown as { POST: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST(`/v1/credentials/${credentialId}/revoke`)) as CredentialRecord;
+}

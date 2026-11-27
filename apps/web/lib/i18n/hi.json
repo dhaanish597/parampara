@@ -86,5 +86,22 @@
   "evidence.status.pass": "सही",
   "evidence.status.fail": "कमी",
   "evidence.status.unavailable": "उपलब्ध नहीं",
-  "evidence.manualConfirm": "मैन्युअल पक्का करें"
+  "evidence.manualConfirm": "मैन्युअल पक्का करें",
+  "verify.loading": "प्रमाणपत्र जाँचा जा रहा है…",
+  "verify.verified": "सत्यापित प्रमाणपत्र",
+  "verify.notVerified": "सत्यापित नहीं हुआ",
+  "verify.tamperFailed": "एक अंक बदला गया। हस्ताक्षर अब मेल नहीं खाता।",
+  "verify.tamperButton": "छेड़छाड़ जाँचें",
+  "verify.subject": "कारीगर",
+  "verify.skill": "हुनर",
+  "verify.master": "मास्टर कारीगर",
+  "verify.org": "संस्थान",
+  "verify.performance": "प्रदर्शन",
+  "verify.perfSummary": "{runs} साफ़ अभ्यास · न्यूनतम दक्षता {mastery}%",
+  "verify.issuer": "जारीकर्ता",
+  "verify.statusLabel": "स्थिति",
+  "verify.status.active": "सक्रिय",
+  "verify.status.revoked": "रद्द किया गया",
+  "verify.openVerifyPage": "सत्यापन पेज खोलें",
+  "verify.revokeButton": "प्रमाणपत्र रद्द करें"
 }

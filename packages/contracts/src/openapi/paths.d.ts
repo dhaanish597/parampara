@@ -255,6 +255,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/credentials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Issue Credential */
+        post: operations["issue_credential_v1_credentials_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/credentials/{credential_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Public Credential */
+        get: operations["get_public_credential_v1_credentials__credential_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/credentials/{credential_id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke Credential */
+        post: operations["revoke_credential_v1_credentials__credential_id__revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/licences": {
         parameters: {
             query?: never;
@@ -569,6 +620,16 @@ export interface components {
             scopes: components["schemas"]["Scope"][];
             target: components["schemas"]["Target1"];
         };
+        /** CosignedBy */
+        CosignedBy: {
+            /** Name */
+            name: string;
+            /**
+             * Role
+             * @constant
+             */
+            role: "supervisor";
+        };
         /** CreateClipRequest */
         CreateClipRequest: {
             /**
@@ -641,6 +702,31 @@ export interface components {
             require_cosign: boolean;
             /** Require Exam Mode */
             require_exam_mode: boolean;
+        };
+        /** CredentialRecordResponse */
+        CredentialRecordResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            vc: components["schemas"]["ProofOfSkillCredential"];
+        };
+        /** CredentialSubject */
+        CredentialSubject: {
+            cosigned_by: components["schemas"]["CosignedBy"];
+            evidence: components["schemas"]["Evidence"];
+            /** Id */
+            id: string;
+            master: components["schemas"]["Master"];
+            /** Name */
+            name: string;
+            org: components["schemas"]["Org"];
+            performance: components["schemas"]["Performance"];
+            policy: components["schemas"]["CredentialPolicy"];
+            skill: components["schemas"]["Skill"];
         };
         /** DemoJoinResponse */
         DemoJoinResponse: {
@@ -744,6 +830,18 @@ export interface components {
             /** Events */
             events: components["schemas"]["StepEvent"][];
         };
+        /** Evidence */
+        Evidence: {
+            /**
+             * Algorithm
+             * @constant
+             */
+            algorithm: "sha256-merkle-v1";
+            /** Item Count */
+            item_count: number;
+            /** Merkle Root */
+            merkle_root: string;
+        };
         /** FinalizeClipRequest */
         FinalizeClipRequest: {
             /** Blurred */
@@ -809,6 +907,26 @@ export interface components {
          * @enum {integer}
          */
         HintLevelMax: 0 | 1 | 2 | 3;
+        /** IssueCredentialRequest */
+        IssueCredentialRequest: {
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+            /**
+             * Skill Version Id
+             * Format: uuid
+             */
+            skill_version_id: string;
+        };
+        /** Issuer */
+        Issuer: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /**
          * Kind
          * @enum {string}
@@ -921,6 +1039,13 @@ export interface components {
             /** Hi */
             hi: string;
         };
+        /** Master */
+        Master: {
+            /** Lineage */
+            lineage: string[];
+            /** Name */
+            name: string;
+        };
         /** MasteryItem */
         MasteryItem: {
             /** P Learned */
@@ -968,6 +1093,13 @@ export interface components {
         OkResponse: {
             /** Ok */
             ok: boolean;
+        };
+        /** Org */
+        Org: {
+            /** City */
+            city: string;
+            /** Name */
+            name: string;
         };
         /**
          * Origin
@@ -1030,6 +1162,19 @@ export interface components {
             royalty_event_id: string;
             status: components["schemas"]["Status1"];
         };
+        /** Performance */
+        Performance: {
+            /** Clean Runs */
+            clean_runs: number;
+            /** Errors In Final Run */
+            errors_in_final_run: number;
+            /** Mastery Min */
+            mastery_min: number;
+            /** Mode Of Final Run */
+            mode_of_final_run: string;
+            /** Sessions */
+            sessions: number;
+        };
         /** Predicate */
         Predicate: {
             /**
@@ -1072,6 +1217,56 @@ export interface components {
             pseudonym: string;
             /** Preferred Lang */
             preferred_lang: string;
+        };
+        /** Proof */
+        Proof: {
+            /**
+             * Created
+             * Format: date-time
+             */
+            created: string;
+            /**
+             * Cryptosuite
+             * @constant
+             */
+            cryptosuite: "eddsa-jcs-2022";
+            /**
+             * Proofpurpose
+             * @constant
+             */
+            proofPurpose: "assertionMethod";
+            /** Proofvalue */
+            proofValue: string;
+            /**
+             * Type
+             * @constant
+             */
+            type: "DataIntegrityProof";
+            /** Verificationmethod */
+            verificationMethod: string;
+        };
+        /** ProofOfSkillCredential */
+        ProofOfSkillCredential: {
+            /** @Context */
+            "@context": [
+                "https://www.w3.org/ns/credentials/v2",
+                string
+            ];
+            credentialSubject: components["schemas"]["CredentialSubject"];
+            /** Id */
+            id: string;
+            issuer: components["schemas"]["Issuer"];
+            proof: components["schemas"]["Proof"];
+            /** Type */
+            type: [
+                "VerifiableCredential",
+                "ProofOfSkillCredential"
+            ];
+            /**
+             * Validfrom
+             * Format: date-time
+             */
+            validFrom: string;
         };
         /**
          * Provider
@@ -1251,6 +1446,19 @@ export interface components {
          * @enum {string}
          */
         Severity2: "minor" | "major" | "critical";
+        /** Skill */
+        Skill: {
+            /** Domain */
+            domain: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            title: components["schemas"]["LocalizedText"];
+            /** Version */
+            version: number;
+        };
         /** SkillGraph */
         SkillGraph: {
             credential_policy: components["schemas"]["CredentialPolicy"];
@@ -2018,6 +2226,105 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VerifyChainResponse"];
+                };
+            };
+        };
+    };
+    issue_credential_v1_credentials_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IssueCredentialRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CredentialRecordResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_public_credential_v1_credentials__credential_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                credential_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CredentialRecordResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_credential_v1_credentials__credential_id__revoke_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                credential_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CredentialRecordResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

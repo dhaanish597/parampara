@@ -21,7 +21,7 @@ const MOCK_WALLET = {
         },
       },
       chain: { ok: true, length: 4, head_hash: "abcdef1234567890", first_bad_seq: null },
-      earnings: { total_paise: 325000, events: [] },
+      earnings: { total_paise: 325000, royalty_events: [] },
     },
   },
 };

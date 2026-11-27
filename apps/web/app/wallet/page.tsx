@@ -55,11 +55,11 @@ function EarningsTab({ earnings }: { earnings: EarningsData }) {
         <p className="text-h2 font-bold">{t("wallet.earningsTotal", { rupees })}</p>
         <p className="mt-1 text-xs text-ink-soft">{t("wallet.testModeNote")}</p>
       </div>
-      {earnings.events.length === 0 ? (
+      {earnings.royalty_events.length === 0 ? (
         <p className="text-sm text-ink-soft">{t("wallet.noEarnings")}</p>
       ) : (
         <ul className="flex flex-col gap-2">
-          {earnings.events.map((ev) => (
+          {earnings.royalty_events.map((ev) => (
             <li key={ev.id} className="flex items-center justify-between rounded-xl border border-line bg-surface p-3 text-sm">
               <div>
                 <p className="font-medium">{ev.role}</p>

@@ -29,7 +29,7 @@ export interface VerifyChainData {
 
 export interface EarningsData {
   total_paise: number;
-  events: RoyaltyEvent[];
+  royalty_events: RoyaltyEvent[];
 }
 
 export interface DatasetDetailData {
@@ -80,7 +80,12 @@ export async function getEpisodePreview(
 
 export async function purchaseLicence(
   api: ApiClient,
-  body: { dataset_id: string; scope: "robotics_research" | "robotics_commercial"; price_paise: number },
+  body: {
+    dataset_id: string;
+    buyer_org_id: string;
+    scope: "robotics_research" | "robotics_commercial";
+    price_paise: number;
+  },
 ): Promise<{ licence: Licence }> {
   return unwrap(await (api as unknown as RawApi).POST("/v1/licences", { body })) as { licence: Licence };
 }

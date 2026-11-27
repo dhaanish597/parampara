@@ -169,5 +169,12 @@
   "wallet.noEarnings": "No royalty payouts yet.",
   "dataset.viewerHeading": "Episode viewer & hand skeleton",
   "dataset.skeletonPlaceholder": "Blurred ego video + 128-dim hand keypoints",
-  "dataset.cardHeading": "Dataset card"
+  "dataset.cardHeading": "Dataset card",
+  "lab.title": "Robotics Data Room",
+  "lab.empty": "No consented datasets available yet.",
+  "lab.fixedTerms": "Fixed non-negotiable terms: no biometric ID, attribution required, 12-month term, test-mode royalties.",
+  "lab.priceLabel": "Licence price (₹)",
+  "lab.viewEpisodes": "View episodes",
+  "lab.licenseButton": "License this dataset",
+  "lab.licensedBanner": "Dataset licensed! Watermark: {watermark}"
 }

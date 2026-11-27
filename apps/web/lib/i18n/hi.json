@@ -169,5 +169,12 @@
   "wallet.noEarnings": "अभी कोई रॉयल्टी भुगतान नहीं है।",
   "dataset.viewerHeading": "एपिसोड व्यूअर और हाथ स्केलेटन",
   "dataset.skeletonPlaceholder": "धुंधला वीडियो और 128-आयाम हाथ कीपॉइंट्स",
-  "dataset.cardHeading": "डेटासेट कार्ड"
+  "dataset.cardHeading": "डेटासेट कार्ड",
+  "lab.title": "रोबोटिक्स डेटा रूम",
+  "lab.empty": "अभी कोई सहमति वाला डेटासेट उपलब्ध नहीं है।",
+  "lab.fixedTerms": "तय शर्तें: कोई बायोमेट्रिक पहचान नहीं, श्रेय अनिवार्य, 12 महीने की अवधि, टेस्ट-मोड रॉयल्टी।",
+  "lab.priceLabel": "लाइसेंस मूल्य (₹)",
+  "lab.viewEpisodes": "एपिसोड देखें",
+  "lab.licenseButton": "यह डेटासेट लाइसेंस करें",
+  "lab.licensedBanner": "लाइसेंस बन गया! वॉटरमार्क: {watermark}"
 }

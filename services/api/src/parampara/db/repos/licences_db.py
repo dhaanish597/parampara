@@ -10,7 +10,8 @@ from uuid import UUID, uuid4
 from parampara.api.errors import AppError
 from parampara.api.settings import Settings
 from parampara.db.pool import open_db
-from parampara.domain.generated import Licence, Payout, RoyaltyEvent
+from parampara.db.repos.consents import list_all_consents_db
+from parampara.domain.generated import Licence, Payout, RoyaltyEvent, Scope
 from parampara.tools.payouts import create_payout
 from parampara.tools.royalty import (
     RoyaltyShare,
@@ -18,6 +19,7 @@ from parampara.tools.royalty import (
     generate_watermark_id,
     split_royalties,
 )
+from parampara.tools.scopes import effective_scopes
 
 
 async def _load_dataset_ctx(conn: Any, dataset_id: UUID) -> dict[str, Any]:
@@ -60,6 +62,32 @@ async def _load_dataset_ctx(conn: Any, dataset_id: UUID) -> dict[str, Any]:
         "parent_master_user_id": parent_master,
         "trainee_episodes": {UUID(str(r["contributor_user_id"])): int(r["cnt"]) for r in ep_rows},
     }
+
+
+async def _verify_episodes_consent(conn: Any, url: str, dataset_id: UUID, scope: Scope) -> None:
+    rows = await (
+        await conn.execute(
+            "SELECT de.session_id, de.contributor_user_id, s.clip_id FROM dataset_episodes de "
+            "JOIN sessions s ON s.id = de.session_id WHERE de.dataset_id = %s",
+            (dataset_id,),
+        )
+    ).fetchall()
+    if not rows:
+        return
+    records = await list_all_consents_db(url)
+    for r in rows:
+        cid = UUID(str(r["clip_id"])) if r["clip_id"] else None
+        sid = UUID(str(r["session_id"]))
+        owner = UUID(str(r["contributor_user_id"]))
+        active = effective_scopes(
+            records, clip_id=cid, session_id=sid if cid is None else None, owner_user_id=owner
+        )
+        if scope not in active:
+            raise AppError(
+                status_code=409,
+                code="consent_changed",
+                message="Episode consent changed since dataset build; rebuild required",
+            )
 
 
 async def _insert_payout(
@@ -162,6 +190,7 @@ async def persist_licence_tx(
     )
     async with open_db(url) as conn, conn.transaction():
         ctx = await _load_dataset_ctx(conn, body.dataset_id)
+        await _verify_episodes_consent(conn, url, body.dataset_id, Scope(body.scope.value))
         lic_row = await (await conn.execute(lic_sql, params)).fetchone()
         if lic_row is None:
             raise RuntimeError("Failed to insert licence row")

@@ -176,5 +176,13 @@
   "lab.priceLabel": "लाइसेंस मूल्य (₹)",
   "lab.viewEpisodes": "एपिसोड देखें",
   "lab.licenseButton": "यह डेटासेट लाइसेंस करें",
-  "lab.licensedBanner": "लाइसेंस बन गया! वॉटरमार्क: {watermark}"
+  "lab.licensedBanner": "लाइसेंस बन गया! वॉटरमार्क: {watermark}",
+  "dashboard.title": "फ़ैक्टरी कमांड सेंटर",
+  "dashboard.skillMatrix": "हुनर मैट्रिक्स (सीखने की स्थिति)",
+  "dashboard.ttc": "दक्षता तक का समय",
+  "dashboard.hotspots": "गलती वाले कदम",
+  "dashboard.credentials": "जारी प्रमाणपत्र",
+  "dashboard.dataEarnings": "डेटा और कारीगर कमाई",
+  "dashboard.agentActivity": "एजेंट गतिविधि",
+  "dashboard.noData": "अभी कोई रिकॉर्ड नहीं है।"
 }

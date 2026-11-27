@@ -89,3 +89,17 @@ export async function purchaseLicence(
 ): Promise<{ licence: Licence }> {
   return unwrap(await (api as unknown as RawApi).POST("/v1/licences", { body })) as { licence: Licence };
 }
+
+export interface DashboardData {
+  org_id: string;
+  skill_matrix: Array<{ user_id: string; display_name: string; skill_version_id: string; status: string }>;
+  time_to_competency: Array<{ user_id: string; skill_version_id: string; hours: number; sessions_count: number; certified_at: string }>;
+  step_hotspots: Array<{ skill_version_id: string; step_id: string; runs: number; error_events: number; error_rate: number }>;
+  credentials: Array<{ id: string; display_name: string; status: string; issued_at: string }>;
+  data_earnings: { licences_count: number; gross_paise: number; worker_paise: number };
+  agent_activity: { calls: number; cost_usd: number };
+}
+
+export async function getOrgDashboard(api: ApiClient, orgId: string): Promise<DashboardData> {
+  return unwrap(await (api as unknown as RawApi).GET(`/v1/orgs/${orgId}/dashboard`)) as DashboardData;
+}

@@ -176,5 +176,13 @@
   "lab.priceLabel": "Licence price (₹)",
   "lab.viewEpisodes": "View episodes",
   "lab.licenseButton": "License this dataset",
-  "lab.licensedBanner": "Dataset licensed! Watermark: {watermark}"
+  "lab.licensedBanner": "Dataset licensed! Watermark: {watermark}",
+  "dashboard.title": "Factory Command Centre",
+  "dashboard.skillMatrix": "Skill matrix (learning status)",
+  "dashboard.ttc": "Time to competency",
+  "dashboard.hotspots": "Mistake hotspots",
+  "dashboard.credentials": "Issued credentials",
+  "dashboard.dataEarnings": "Data & worker earnings",
+  "dashboard.agentActivity": "Agent activity",
+  "dashboard.noData": "No records yet."
 }

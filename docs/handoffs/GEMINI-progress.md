@@ -1,4 +1,4 @@
-READY FOR CLAUDE REVIEW: group D
+READY FOR CLAUDE REVIEW: group E
 
 # Gemini Full-App Progress (D-013)
 
@@ -12,23 +12,11 @@ READY FOR CLAUDE REVIEW: group D
 
 ## Completed Groups & Branches (stacked on `origin/main` `28ac0ce`)
 
-### Group A — Section 2 Quality Gate & Real DB Fixes (13/13 branches verified)
-- Fixed all 4 failures on real local Supabase with filled `.env` (`Settings.for_testing()`, `ensure_profile_exists` 403, demo profile display name). Verified `make check` on all 13 branches.
-
-### Group B — Coach Talks (M1: T-014, T-015, T-020 Evidence UI, `make dev`)
-- `469f3ad` `agent/gemini/T-014-edge-browser`
-- `2ba35a5` `agent/gemini/T-015-coach-live-ui`
-
-### Group C — Trust (T-033 Credentials & Verify, T-037 Session Summary & Replay)
-- `a18a245` `agent/gemini/T-033-credentials-verify`
-- `9cdf376` `agent/gemini/T-037-session-summary`
-
-### Group D — Master Teaches (M2: T-027, T-021, T-025, T-024, T-028)
-- `d983bff` `agent/gemini/T-027-tts-hazards`: `tools/tts.py`, `worker_jobs/tts_hazards.py`, real DB tests (`test_tts_hazards.py`).
-- `bbe8553` `agent/gemini/T-021-skill-compiler`: verbatim prompts (`segmenter.md`, `predicate_writer.md`, `critic.md`, `sop_writer.md`), Postgres-checkpointed Skill Compiler state graph (25-node cap, revision loop, CR-006 draft `skill_versions`), `worker_jobs/compile_skill.py`, `api/routes/compiler.py`, real DB tests (`test_compiler.py`).
-- `a8c36c0` `agent/gemini/T-025-blur-recorder`: `lib/edge/blur.ts`, `lib/edge/recorder.ts`, `tests/edge/blur.test.ts`.
-- `291c7d4` `agent/gemini/T-024-capture-review`: `/capture` recording page, `/skills/[id]/review` supervisor review page with pinned lint/critic issues and Approve gate, `tests/capture/ReviewPage.test.tsx`.
-- `agent/gemini/T-028-interviewer`: verbatim `interviewer/system.md`, audio-only Live config builder, `POST /v1/skill-versions/{id}/interview` & `/tips`, `/skills/[id]/interview` page, real DB test (`test_interviewer.py`).
+- **Group A** (13/13 branches verified): Section 2 quality gate & real DB fixes.
+- **Group B** (`T-014` `469f3ad`, `T-015` `2ba35a5`): Coach talks (M1) + `make dev`.
+- **Group C** (`T-033` `a18a245`, `T-037` `9cdf376`): Trust (credentials issuance, browser Ed25519 verify + tamper test, QR card, session summary & replay).
+- **Group D** (`T-027` `d983bff`, `T-021` `bbe8553`, `T-025` `a8c36c0`, `T-024` `291c7d4`, `T-028` `1e95437`): Master teaches (M2: TTS + `tts_hazards`, Skill Compiler graph & routes, face blur & canvas recorder, `/capture` & `/skills/[id]/review`, tacit interviewer).
+- **Group E** (`T-036` `e882cac`, `T-035`): Consent (`docs/legal/consent-notice-v1.md` in plain Hindi & English, consent notice audio helper closing T-027 AC2, `/wallet` consent wallet + earnings tab with comprehension gate, chain verification badge, and revoke).
 
 ---
-Proceeding immediately into **Group E (Consent: T-036 Hindi copy & consent notice + notice audio closing T-027 AC2, then T-035 `/wallet` consent wallet UI)**.
+Proceeding immediately into **Group F (Data & money: T-040 Refinery deterministic pipeline, T-041 Refinery agent + dataset endpoints + `/datasets/[id]`, T-042 consent re-check at licence purchase, T-043 `/lab` data room)**.

@@ -226,3 +226,43 @@ export async function saveInterviewTip(
     await raw.POST(`/v1/skill-versions/${skillVersionId}/tips`, { body }),
   ) as { saved: boolean; tip_id: string; graph: import("@parampara/contracts").SkillGraph };
 }
+
+export interface MyConsentsData {
+  records: import("@parampara/contracts").ConsentRecord[];
+  effective_by_clip: Record<string, string[]>;
+}
+
+export interface VerifyChainData {
+  ok: boolean;
+  length: number;
+  head_hash: string;
+  first_bad_seq: number | null;
+}
+
+export interface EarningsData {
+  total_paise: number;
+  events: import("@parampara/contracts").RoyaltyEvent[];
+}
+
+export async function getMyConsents(api: ApiClient): Promise<MyConsentsData> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET("/v1/consents/me")) as MyConsentsData;
+}
+
+export async function createConsent(
+  api: ApiClient,
+  body: import("@parampara/contracts").ConsentRequest,
+): Promise<import("@parampara/contracts").ConsentRecord> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST("/v1/consents", { body })) as import("@parampara/contracts").ConsentRecord;
+}
+
+export async function verifyConsentChain(api: ApiClient): Promise<VerifyChainData> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET("/v1/consents/verify-chain")) as VerifyChainData;
+}
+
+export async function getMyEarnings(api: ApiClient): Promise<EarningsData> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET("/v1/earnings/me")) as EarningsData;
+}

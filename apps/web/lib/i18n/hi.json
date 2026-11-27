@@ -118,5 +118,22 @@
   "session.assurance.two_key": "दो-चाबी सत्यापित",
   "session.assurance.single": "एकल जाँच",
   "session.assurance.manual": "मैन्युअल",
-  "session.assurance.none": "असत्यापित"
+  "session.assurance.none": "असत्यापित",
+  "capture.title": "प्रदर्शन रिकॉर्ड करें",
+  "capture.blurBadge": "चेहरा धुंधला चालू है",
+  "capture.slugLabel": "हुनर नाम (स्लग)",
+  "capture.startRecord": "रिकॉर्डिंग शुरू करें",
+  "capture.stopRecord": "रिकॉर्डिंग रोकें",
+  "capture.uploading": "वीडियो अपलोड हो रहा है…",
+  "capture.compileButton": "हुनर ग्राफ़ बनाएँ",
+  "capture.compiling": "बनाया जा रहा है…",
+  "capture.openReview": "जाँच पेज खोलें",
+  "review.title": "हुनर ग्राफ़ जाँचें",
+  "review.loading": "ड्राफ़्ट लोड हो रहा है…",
+  "review.lintHeading": "जाँच में कमियाँ",
+  "review.criticHeading": "समीक्षक टिप्पणी",
+  "review.noIssues": "कोई कमी नहीं। मंज़ूरी के लिए तैयार।",
+  "review.saveDraft": "ड्राफ़्ट सेव करें",
+  "review.approveButton": "मंज़ूर और प्रकाशित करें",
+  "review.approvedBanner": "मंज़ूर और प्रकाशित हुआ (संस्करण {version})"
 }

@@ -127,3 +127,78 @@ export async function revokeCredential(
   const raw = api as unknown as { POST: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
   return unwrap(await raw.POST(`/v1/credentials/${credentialId}/revoke`)) as CredentialRecord;
 }
+
+export async function createClip(
+  api: ApiClient,
+  body: { kind: "demo" | "session"; mime: string; org_id: string },
+): Promise<{ clip_id: string; signed_url: string; expires_at: string }> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST("/v1/clips", { body })) as {
+    clip_id: string;
+    signed_url: string;
+    expires_at: string;
+  };
+}
+
+export async function finalizeClip(
+  api: ApiClient,
+  clipId: string,
+  body: { blurred: boolean; duration_ms: number; width: number; height: number; fps: number },
+): Promise<void> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  unwrap(await raw.POST(`/v1/clips/${clipId}/finalize`, { body }));
+}
+
+export async function createSkill(
+  api: ApiClient,
+  body: { org_id: string; slug: string },
+): Promise<{ id: string; org_id: string; slug: string }> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST("/v1/skills", { body })) as {
+    id: string;
+    org_id: string;
+    slug: string;
+  };
+}
+
+export async function startCompile(
+  api: ApiClient,
+  skillId: string,
+  sourceClipId: string,
+): Promise<import("@parampara/contracts").CompileRun> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(
+    await raw.POST(`/v1/skills/${skillId}/compile`, { body: { source_clip_id: sourceClipId } }),
+  ) as import("@parampara/contracts").CompileRun;
+}
+
+export async function getCompileRun(
+  api: ApiClient,
+  runId: string,
+): Promise<import("@parampara/contracts").CompileRun> {
+  const raw = api as unknown as { GET: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.GET(`/v1/compile-runs/${runId}`)) as import("@parampara/contracts").CompileRun;
+}
+
+export async function patchCompileDraft(
+  api: ApiClient,
+  runId: string,
+  graph: import("@parampara/contracts").SkillGraph,
+): Promise<import("@parampara/contracts").CompileRun> {
+  const raw = api as unknown as { PATCH: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(
+    await raw.PATCH(`/v1/compile-runs/${runId}/draft`, { body: { graph } }),
+  ) as import("@parampara/contracts").CompileRun;
+}
+
+export async function approveCompileRun(
+  api: ApiClient,
+  runId: string,
+): Promise<{ skill_version_id: string; version: number; status: string }> {
+  const raw = api as unknown as { POST: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST(`/v1/compile-runs/${runId}/approve`)) as {
+    skill_version_id: string;
+    version: number;
+    status: string;
+  };
+}

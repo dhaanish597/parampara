@@ -135,5 +135,13 @@
   "review.noIssues": "No issues. Ready to approve.",
   "review.saveDraft": "Save draft & lint",
   "review.approveButton": "Approve & publish",
-  "review.approvedBanner": "Approved and published (v{version})"
+  "review.approvedBanner": "Approved and published (v{version})",
+  "interview.title": "Master tacit interview",
+  "interview.startButton": "Start voice interview",
+  "interview.activeBadge": "Listening (audio only)",
+  "interview.stepLabel": "Step ID",
+  "interview.tipHiLabel": "Master tip (Hindi)",
+  "interview.tipEnLabel": "Master tip (English)",
+  "interview.saveTipButton": "Save tip to step",
+  "interview.savedTipsHeading": "Saved interview tips"
 }

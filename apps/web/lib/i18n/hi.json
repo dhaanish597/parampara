@@ -135,5 +135,13 @@
   "review.noIssues": "कोई कमी नहीं। मंज़ूरी के लिए तैयार।",
   "review.saveDraft": "ड्राफ़्ट सेव करें",
   "review.approveButton": "मंज़ूर और प्रकाशित करें",
-  "review.approvedBanner": "मंज़ूर और प्रकाशित हुआ (संस्करण {version})"
+  "review.approvedBanner": "मंज़ूर और प्रकाशित हुआ (संस्करण {version})",
+  "interview.title": "मास्टर अनुभव साक्षात्कार",
+  "interview.startButton": "आवाज़ साक्षात्कार शुरू करें",
+  "interview.activeBadge": "सुन रहे हैं (केवल आवाज़)",
+  "interview.stepLabel": "कदम चुनें",
+  "interview.tipHiLabel": "मास्टर की सलाह (हिंदी)",
+  "interview.tipEnLabel": "मास्टर की सलाह (अंग्रेज़ी)",
+  "interview.saveTipButton": "सलाह सेव करें",
+  "interview.savedTipsHeading": "सेव की गई सलाह"
 }

@@ -1,4 +1,4 @@
-READY FOR CLAUDE REVIEW: group C
+READY FOR CLAUDE REVIEW: group D
 
 # Gemini Full-App Progress (D-013)
 
@@ -8,25 +8,27 @@ READY FOR CLAUDE REVIEW: group C
 | --- | --- | --- |
 | Playwright 390x844 visual screenshots & `next build` | macOS sandbox blocks Chromium Mach port bootstrap (`org.chromium.Chromium.MachPortRendezvousServer: Permission denied (1100)`), Next.js Turbopack FSEvents, and `fonts.googleapis.com` TLS inside tool shell | Run outside sandbox: `make dev` in terminal 1, then `pnpm --filter @parampara/web exec playwright test` and `pnpm --filter @parampara/web build` in terminal 2 |
 | Real master & eval clips (T-004, T-046) | Physical bench recordings needed for real prompt tuning & evals | Record per BUILD_PLAN 5 & 29.1; until then generated test media is used and labelled clearly |
-| Physical phone checks (Android Chrome & iPhone Safari) | Camera, MediaPipe fps, 6-min Live session, QR scan on a second phone | Run BUILD_PLAN 34.2 smoke test on physical phones over HTTPS |
+| Physical phone checks (Android Chrome & iPhone Safari) | Camera, MediaPipe fps, 6-min Live session, QR scan on a second phone, 10 blurred recordings | Run BUILD_PLAN 34.2 smoke test on physical phones over HTTPS |
 
 ## Completed Groups & Branches (stacked on `origin/main` `28ac0ce`)
 
 ### Group A — Section 2 Quality Gate & Real DB Fixes (13/13 branches verified)
-- Fixed all 4 failures on real local Supabase with filled `.env`:
-  - Added `Settings.for_testing()` isolated from `.env`/shell env.
-  - Added `CurrentUser.has_profile` + `ensure_profile_exists(user)` returning `403 ApiError(code="profile_required")` on write routes (`consents`, `sessions`, `clips`, `licences`) instead of 500 `ForeignKeyViolation`.
-  - Anonymous demo profiles now default to `"Judge (demo)"`.
-- Verified `make check` PASS on all 13 branches (`58f856b`..`51b7d23`); tip `agent/gemini/T-023-clip-worker` passed **79 pytest / 1 skipped (`RUN_LIVE`)** on real local Supabase + **45 vitest**.
+- Fixed all 4 failures on real local Supabase with filled `.env` (`Settings.for_testing()`, `ensure_profile_exists` 403, demo profile display name). Verified `make check` on all 13 branches.
 
 ### Group B — Coach Talks (M1: T-014, T-015, T-020 Evidence UI, `make dev`)
-- `469f3ad` `agent/gemini/T-014-edge-browser`: `lib/edge/{camera,mediapipe,audio,engine}.ts`, `components/coach/{CalibrationFlow,RukoBanner,EdgeDebugOverlay}.tsx`, `Makefile` `make dev`, Hindi/English i18n, tests (`engine.test.ts`, `CalibrationFlow.test.tsx`).
-- `2ba35a5` `agent/gemini/T-015-coach-live-ui`: `lib/live/{config,tools,frames,speaker,client}.ts`, `lib/coach/{machine,useCoachSession}.ts`, `components/coach/{CoachWorkspace,EvidencePanel}.tsx`, `app/coach/[skillVersionId]/page.tsx`, `/skills` Start coaching link, graceful `live-unavailable` fallback in `agents/coach/token.py`, regenerated `paths.d.ts`, Playwright config + `tests/e2e/coach.spec.ts`.
+- `469f3ad` `agent/gemini/T-014-edge-browser`
+- `2ba35a5` `agent/gemini/T-015-coach-live-ui`
 
 ### Group C — Trust (T-033 Credentials & Verify, T-037 Session Summary & Replay)
-- `a18a245` `agent/gemini/T-033-credentials-verify`: `POST /v1/credentials`, public `GET /v1/credentials/{id}`, `POST /v1/credentials/{id}/revoke`, pure TS `lib/vc/verify.ts` passing all 3 shared vectors in `contracts/fixtures/vectors/vc-vectors.json`, `/.well-known/did.json` route, `/verify/[id]` with browser Ed25519 verification + one-tap tamper test button, `/credentials/[id]` with QR code & supervisor revoke, regenerated `paths.d.ts`, live `/.well-known/did.json` verified.
-- `agent/gemini/T-037-session-summary`: added `trainee_user_id` to `GET /v1/sessions/{id}`, built `/sessions/[id]` summary & replay page (clean-run badge, step assurance badges, errors with timestamps, mastery bars, event markers, supervisor "Ready to certify (co-sign)" button calling `POST /v1/credentials`), unit test `SessionSummaryPage.test.tsx`.
-  - **Checks**: `make check` PASS on real local Supabase (**80 passed, 1 skipped [RUN_LIVE]** pytest; **20 files / 53 passed** vitest; ruff, mypy, eslint, tsc, size_check, banned_terms, gitleaks all green).
+- `a18a245` `agent/gemini/T-033-credentials-verify`
+- `9cdf376` `agent/gemini/T-037-session-summary`
+
+### Group D — Master Teaches (M2: T-027, T-021, T-025, T-024, T-028)
+- `d983bff` `agent/gemini/T-027-tts-hazards`: `tools/tts.py`, `worker_jobs/tts_hazards.py`, real DB tests (`test_tts_hazards.py`).
+- `bbe8553` `agent/gemini/T-021-skill-compiler`: verbatim prompts (`segmenter.md`, `predicate_writer.md`, `critic.md`, `sop_writer.md`), Postgres-checkpointed Skill Compiler state graph (25-node cap, revision loop, CR-006 draft `skill_versions`), `worker_jobs/compile_skill.py`, `api/routes/compiler.py`, real DB tests (`test_compiler.py`).
+- `a8c36c0` `agent/gemini/T-025-blur-recorder`: `lib/edge/blur.ts`, `lib/edge/recorder.ts`, `tests/edge/blur.test.ts`.
+- `291c7d4` `agent/gemini/T-024-capture-review`: `/capture` recording page, `/skills/[id]/review` supervisor review page with pinned lint/critic issues and Approve gate, `tests/capture/ReviewPage.test.tsx`.
+- `agent/gemini/T-028-interviewer`: verbatim `interviewer/system.md`, audio-only Live config builder, `POST /v1/skill-versions/{id}/interview` & `/tips`, `/skills/[id]/interview` page, real DB test (`test_interviewer.py`).
 
 ---
-Proceeding immediately into **Group D (Master teaches: T-027 TTS + `tts_hazards`, T-021 Skill Compiler LangGraph, T-025 face blur & canvas recorder, T-024 `/capture` & `/skills/[id]/review`, T-028 tacit interviewer)**.
+Proceeding immediately into **Group E (Consent: T-036 Hindi copy & consent notice + notice audio closing T-027 AC2, then T-035 `/wallet` consent wallet UI)**.

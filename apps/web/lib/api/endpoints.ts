@@ -202,3 +202,27 @@ export async function approveCompileRun(
     status: string;
   };
 }
+
+export async function startInterview(
+  api: ApiClient,
+  skillVersionId: string,
+): Promise<{ ephemeral_token: string; model: string; config: Record<string, unknown>; expires_at: string }> {
+  const raw = api as unknown as { POST: (p: string) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(await raw.POST(`/v1/skill-versions/${skillVersionId}/interview`)) as {
+    ephemeral_token: string;
+    model: string;
+    config: Record<string, unknown>;
+    expires_at: string;
+  };
+}
+
+export async function saveInterviewTip(
+  api: ApiClient,
+  skillVersionId: string,
+  body: { step_id: string; text: { hi: string; en: string } },
+): Promise<{ saved: boolean; tip_id: string; graph: import("@parampara/contracts").SkillGraph }> {
+  const raw = api as unknown as { POST: (p: string, o: unknown) => Promise<{ data?: unknown; error?: unknown; response: Response }> };
+  return unwrap(
+    await raw.POST(`/v1/skill-versions/${skillVersionId}/tips`, { body }),
+  ) as { saved: boolean; tip_id: string; graph: import("@parampara/contracts").SkillGraph };
+}

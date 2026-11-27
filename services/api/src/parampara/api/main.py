@@ -17,6 +17,7 @@ from parampara.api.routes import (
     consents,
     credentials,
     health,
+    interviewer,
     licences,
     live_token,
     sessions,
@@ -73,6 +74,7 @@ def create_app() -> FastAPI:
     app.include_router(clips.router)
     app.include_router(compiler.router)
     app.include_router(skill_versions.router)
+    app.include_router(interviewer.router)
     app.include_router(traces.router)
     app.include_router(consents.router)
     app.include_router(credentials.router)

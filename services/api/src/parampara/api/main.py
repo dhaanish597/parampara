@@ -13,6 +13,7 @@ from parampara.api.errors import register_error_handlers
 from parampara.api.routes import (
     auth,
     clips,
+    compiler,
     consents,
     credentials,
     health,
@@ -70,6 +71,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(clips.router)
+    app.include_router(compiler.router)
     app.include_router(skill_versions.router)
     app.include_router(traces.router)
     app.include_router(consents.router)

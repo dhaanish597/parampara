@@ -25,6 +25,7 @@ from parampara.db.pool import close_pool, init_pool, resolve_database_url
 from parampara.domain.generated import Kind4, Scope4
 from parampara.telemetry.recorder import get_telemetry_bus
 from parampara.worker_jobs.finalize_clip import handle_finalize_clip
+from parampara.worker_jobs.tts_hazards import handle_tts_hazards
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,7 @@ def default_handlers() -> dict[str, JobHandler]:
     """Return the registered background job handlers."""
     return {
         "finalize_clip": handle_finalize_clip,
+        "tts_hazards": handle_tts_hazards,
     }
 
 

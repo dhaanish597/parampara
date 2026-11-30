@@ -1,6 +1,6 @@
 "use client";
 
-/** Trace drawer (BUILD_PLAN 25.1, 26): right drawer on desktop, bottom sheet on mobile. */
+/** Trace drawer: right drawer on desktop, bottom sheet on mobile. */
 import { useEffect } from "react";
 
 import type { TraceEvent } from "@parampara/contracts";

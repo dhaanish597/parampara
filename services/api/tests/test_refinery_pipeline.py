@@ -1,4 +1,4 @@
-"""Tests for deterministic Data Refinery pipeline and LeRobot v3.0 export (T-040)."""
+"""Tests for deterministic Data Refinery pipeline and LeRobot v3.0 export."""
 
 from __future__ import annotations
 

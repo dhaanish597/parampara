@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Episode viewer (BUILD_PLAN 23, 25.2): optional signed video, hand-skeleton canvas
+ * Episode viewer: optional signed video, hand-skeleton canvas
  * overlay synced to the scrubber, and step / error / correction timeline.
  * Without a real keypoint track a deterministic demo track is drawn, for seeded demo data only.
  */

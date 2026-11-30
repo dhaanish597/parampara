@@ -1,4 +1,4 @@
-"""PostgreSQL repository for credentials issuance and lookup (BUILD_PLAN 20.3-20.4, T-033)."""
+"""PostgreSQL repository for credentials issuance and lookup."""
 
 from __future__ import annotations
 

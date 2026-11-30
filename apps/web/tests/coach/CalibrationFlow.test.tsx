@@ -55,7 +55,7 @@ function solidBuf(r: number, g: number, b: number): FrameBuffer {
   return { width: 20, height: 20, data };
 }
 
-describe("CalibrationFlow (BUILD_PLAN 17.3, T-014 AC2)", () => {
+describe("CalibrationFlow", () => {
   it("completes zone tap and distinct parts, and blocks overlapping colours", () => {
     const samples = [solidBuf(220, 20, 20), solidBuf(220, 20, 20), solidBuf(220, 20, 20), solidBuf(20, 200, 40)];
     let idx = 0;

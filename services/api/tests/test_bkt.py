@@ -1,4 +1,4 @@
-"""Tests for BKT mastery, mode selection, and credential eligibility (BUILD_PLAN 19)."""
+"""Tests for BKT mastery, mode selection, and credential eligibility."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _outcome(
 
 
 def test_bkt_update_matches_hand_computed_values() -> None:
-    # Hand-computed from BUILD_PLAN 19.1 with P_L0=0.2, P_T=0.15, P_S=0.10, P_G=0.20:
+    # Hand-computed with P_L0=0.2, P_T=0.15, P_S=0.10, P_G=0.20:
     # Correct: p = 0.2*0.9 / (0.18 + 0.8*0.2) = 0.18 / 0.34 = 0.52941176
     # p_next = 0.52941176 + 0.47058824 * 0.15 = 0.60000000
     assert bkt_update(P_L0, True) == pytest.approx(0.6, abs=1e-6)

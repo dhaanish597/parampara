@@ -1,4 +1,4 @@
-"""Server-side step and run rules from the batch 1 review follow-up (BUILD_PLAN 18.1, 19.1)."""
+"""Server-side step and run rules from the batch 1 review follow-up."""
 
 from __future__ import annotations
 

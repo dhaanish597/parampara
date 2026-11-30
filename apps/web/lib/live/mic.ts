@@ -1,6 +1,6 @@
 /**
  * 16 kHz mono PCM16 microphone capture streamed to the Gemini Live session
- * through an inline AudioWorklet (BUILD_PLAN 16.6).
+ * through an inline AudioWorklet.
  */
 import { encodeMicChunk } from "./pcm";
 

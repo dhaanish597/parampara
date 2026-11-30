@@ -1,4 +1,4 @@
-"""Licences and worker earnings routes (BUILD_PLAN 12.2, 23.1, T-042)."""
+"""Licences and worker earnings routes."""
 
 from __future__ import annotations
 

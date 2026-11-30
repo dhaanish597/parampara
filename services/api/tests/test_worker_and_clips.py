@@ -1,4 +1,4 @@
-"""Tests for clip upload/finalize pipeline and Postgres job worker (BUILD_PLAN 12.2-12.3, T-023)."""
+"""Tests for clip upload/finalize pipeline and Postgres job worker."""
 
 from __future__ import annotations
 

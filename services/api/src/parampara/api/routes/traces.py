@@ -1,4 +1,4 @@
-"""SSE agent trace stream endpoint (BUILD_PLAN 12.2 & 26)."""
+"""SSE agent trace stream endpoint."""
 
 from __future__ import annotations
 

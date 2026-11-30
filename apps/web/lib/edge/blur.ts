@@ -1,5 +1,5 @@
 /**
- * On-device face blur before recording (BUILD_PLAN 17.1 & 27, T-025).
+ * On-device face blur before recording.
  * Unblurred video never leaves the phone.
  */
 

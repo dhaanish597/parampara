@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Factory Command Centre `/dashboard` (BUILD_PLAN 24 & 25.2, T-045).
+ * Factory Command Centre `/dashboard`.
  * Displays learning status, time to competency, step hotspots, credentials,
  * data earnings, and agent activity. Never scores or ranks individual workers.
  */

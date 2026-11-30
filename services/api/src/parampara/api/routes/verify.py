@@ -1,4 +1,4 @@
-"""Step verification endpoint POST /v1/sessions/{id}/verify (BUILD_PLAN 12.2 & 18)."""
+"""Step verification endpoint POST /v1/sessions/{id}/verify."""
 
 from __future__ import annotations
 

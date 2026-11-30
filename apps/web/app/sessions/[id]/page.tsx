@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Session summary and replay markers page `/sessions/[id]` (BUILD_PLAN 25.2, T-037).
+ * Session summary and replay markers page `/sessions/[id]`.
  */
 import { useCallback, useState } from "react";
 import { useParams, useRouter } from "next/navigation";

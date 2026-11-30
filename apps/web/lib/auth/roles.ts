@@ -1,4 +1,4 @@
-/** Role helpers for the role switcher (BUILD_PLAN 4.1). Pure. */
+/** Role helpers for the role switcher. Pure. */
 import { ApiRequestError } from "../api/errors";
 import type { Me, MemberRole } from "../api/types";
 

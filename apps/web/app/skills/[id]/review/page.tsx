@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Supervisor Skill Graph review page `/skills/[id]/review` (BUILD_PLAN 25.2, T-024).
+ * Supervisor Skill Graph review page `/skills/[id]/review`.
  * Pins lint and critic issues at top; disables Approve while lint issues exist.
  */
 import { useCallback, useEffect, useState } from "react";

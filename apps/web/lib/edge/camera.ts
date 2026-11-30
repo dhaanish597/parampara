@@ -1,5 +1,5 @@
 /**
- * Browser camera and microphone access (BUILD_PLAN 17.1, T-014).
+ * Browser camera and microphone access.
  * Requests 1280x720 rear camera + audio, falling back gracefully on laptops
  * or fake-camera test environments.
  */

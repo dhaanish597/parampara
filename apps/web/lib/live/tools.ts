@@ -1,6 +1,6 @@
 /**
  * Pure local coach tool router and [SYSTEM]/[EDGE] message builders
- * (BUILD_PLAN 16.5, T-015 AC2 & AC3).
+ *.
  */
 
 import type { SkillGraph } from "@parampara/contracts";

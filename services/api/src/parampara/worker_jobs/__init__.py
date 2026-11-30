@@ -1,1 +1,1 @@
-"""Background job handlers (BUILD_PLAN 12.3)."""
+"""Background job handlers."""

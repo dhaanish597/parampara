@@ -1,4 +1,4 @@
-"""Session state store and mastery summary builder (BUILD_PLAN 12.2, 16, 19)."""
+"""Session state store and mastery summary builder."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def build_step_outcomes(
         se = [e for e in events if e.step_id == step.id]
         edge_events = [e for e in se if e.type == Type.edge_key]
         vlm_times = server_vlm_keys.get(step.id, [])
-        # No LLM verdict alone completes a step (AGENTS.md): a step needs both keys.
+        # No LLM verdict alone completes a step: a step needs both keys.
         two_key = _has_two_key_within_window([e.t_ms for e in edge_events], vlm_times)
         max_hint = max(
             (int(e.payload.get("level", 0)) for e in se if e.type == Type.hint), default=0

@@ -1,7 +1,7 @@
 /**
  * The only path for coach-flow frames that leave the device (Gemini Live and
  * the verifier). Faces are blurred on the device first; when the face detector
- * is not ready or fails, the frame is held back (BUILD_PLAN 17.1 and 27).
+ * is not ready or fails, the frame is held back.
  * Hand tracking and on-device rules keep reading the raw local video.
  */
 import type { VisionDetectors } from "@/lib/edge/mediapipe";

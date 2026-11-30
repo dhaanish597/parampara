@@ -2,7 +2,7 @@
 
 /**
  * Two-key evidence chips with expandable predicate results and manual confirm
- * after two consecutive unavailable verdicts (BUILD_PLAN 18.3-18.4, T-020 AC3).
+ * after two consecutive unavailable verdicts.
  */
 import { useState } from "react";
 import type { VerifierVerdict } from "@parampara/contracts";

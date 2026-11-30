@@ -1,4 +1,4 @@
-"""Tests for W3C VC eddsa-jcs-2022 tools: jcs, multikey, vc (BUILD_PLAN 20.1-20.2)."""
+"""Tests for W3C VC eddsa-jcs-2022 tools: jcs, multikey, vc."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 /**
- * Pure zone and part colour calibration helpers (BUILD_PLAN 17.3).
+ * Pure zone and part colour calibration helpers.
  */
 
 import type { PartProfile, ZoneCalibration } from "@parampara/contracts";

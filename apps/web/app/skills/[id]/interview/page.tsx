@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Voice-only tacit knowledge interview page `/skills/[id]/interview` (BUILD_PLAN 15 & 25.2, T-028).
+ * Voice-only tacit knowledge interview page `/skills/[id]/interview`.
  */
 import { useState } from "react";
 import { useParams } from "next/navigation";

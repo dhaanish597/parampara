@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Master demonstration capture page `/capture` (BUILD_PLAN 25.2, T-024).
+ * Master demonstration capture page `/capture`.
  * Records with on-device face blur, uploads to signed URL, finalizes, and starts compile.
  */
 import { useEffect, useRef, useState } from "react";

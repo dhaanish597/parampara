@@ -1,4 +1,4 @@
-"""PostgreSQL repository for sessions, step_events, calibration, mastery, and runs (T-016)."""
+"""PostgreSQL repository for sessions, step_events, calibration, mastery, and runs."""
 
 from __future__ import annotations
 

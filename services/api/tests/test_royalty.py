@@ -1,4 +1,4 @@
-"""Tests for royalty splits, lineage, rounding, watermarks, and payouts (BUILD_PLAN 23)."""
+"""Tests for royalty splits, lineage, rounding, watermarks, and payouts."""
 
 from __future__ import annotations
 

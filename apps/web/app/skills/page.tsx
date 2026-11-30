@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Exemplar page (BUILD_PLAN 31.4): data through the typed API client and useApiQuery,
+ * Page: data through the typed API client and useApiQuery,
  * every string through useT(), explicit loading, error, empty and signed-out states.
  */
 import { useCallback } from "react";

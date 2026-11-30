@@ -1,4 +1,4 @@
-/** Pure translation lookup (BUILD_PLAN 25.1). No browser APIs, so it is unit tested. */
+/** Pure translation lookup. No browser APIs, so it is unit tested. */
 import en from "./en.json";
 import hi from "./hi.json";
 

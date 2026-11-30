@@ -1,4 +1,4 @@
-"""PostgreSQL repository for trace_events and model_calls (BUILD_PLAN 11.1 & 13.3)."""
+"""PostgreSQL repository for trace_events and model_calls."""
 
 from __future__ import annotations
 

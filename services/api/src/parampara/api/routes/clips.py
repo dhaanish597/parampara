@@ -1,4 +1,4 @@
-"""Clip upload and finalize routes (BUILD_PLAN 11.4, 12.2, T-023)."""
+"""Clip upload and finalize routes."""
 
 from __future__ import annotations
 

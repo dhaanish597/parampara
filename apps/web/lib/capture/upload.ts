@@ -1,5 +1,5 @@
 /**
- * Upload of a blurred demo recording to its signed storage URL (BUILD_PLAN 25.2).
+ * Upload of a blurred demo recording to its signed storage URL.
  * Any network failure or non-2xx response is an UploadFailedError, so the
  * capture page can show a bilingual error and offer a retry.
  */

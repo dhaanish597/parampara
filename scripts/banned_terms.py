@@ -1,4 +1,4 @@
-"""Fail on surveillance or biometric features (BUILD_PLAN 27, AGENTS.md)."""
+"""Fail on surveillance or biometric features."""
 
 import re
 import subprocess

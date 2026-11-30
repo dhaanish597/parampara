@@ -1,4 +1,4 @@
-"""Background job worker loop (BUILD_PLAN 12.3, T-023).
+"""Background job worker loop.
 
 Polls Postgres `jobs` every 1 second using `FOR UPDATE SKIP LOCKED`, runs at
 most 2 jobs concurrently, retries up to 3 times with backoff (5 s, 30 s, 120 s),

@@ -1,4 +1,4 @@
-"""Tests for Skill Compiler state graph, prompts, and compile-run routes (T-021)."""
+"""Tests for Skill Compiler state graph, prompts, and compile-run routes."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests for skill_lint deterministic semantic linter (BUILD_PLAN 10.2 & 14.6)."""
+"""Tests for skill_lint deterministic semantic linter."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""PostgreSQL repository for licences, royalty_events, and payouts (BUILD_PLAN 23.1, T-042)."""
+"""PostgreSQL repository for licences, royalty_events, and payouts."""
 
 from __future__ import annotations
 

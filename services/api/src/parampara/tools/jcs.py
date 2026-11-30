@@ -1,4 +1,4 @@
-"""RFC 8785 JSON Canonicalization Scheme (JCS) helper (BUILD_PLAN 20.2 & 21.2)."""
+"""RFC 8785 JSON Canonicalization Scheme (JCS) helper."""
 
 from __future__ import annotations
 

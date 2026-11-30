@@ -1,4 +1,4 @@
-"""Tests for LLM gateway routing, schema repair retry, telemetry, and settings (BUILD_PLAN 13.1)."""
+"""Tests for LLM gateway routing, schema repair retry, telemetry, and settings."""
 
 from __future__ import annotations
 

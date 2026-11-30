@@ -1,4 +1,4 @@
-"""Deterministic integer-paise royalty split and watermark helper (BUILD_PLAN 23.1-23.2)."""
+"""Deterministic integer-paise royalty split and watermark helper."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ class RoyaltyShare:
 
 
 def generate_watermark_id() -> str:
-    """Return 'lic_' + 12 random base32 characters (BUILD_PLAN 23.1)."""
+    """Return 'lic_' + 12 random base32 characters."""
     return "lic_" + "".join(secrets.choice(BASE32_ALPHABET) for _ in range(12))
 
 

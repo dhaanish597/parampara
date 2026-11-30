@@ -1,5 +1,5 @@
 /**
- * Pure per-frame feature extraction (BUILD_PLAN 17.2).
+ * Pure per-frame feature extraction.
  */
 
 import type { Calibration, PartProfile, ZoneCalibration } from "@parampara/contracts";

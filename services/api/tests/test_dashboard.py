@@ -1,4 +1,4 @@
-"""Tests for dashboard views endpoint and admin usage endpoint (T-044)."""
+"""Tests for dashboard views endpoint and admin usage endpoint."""
 
 from __future__ import annotations
 

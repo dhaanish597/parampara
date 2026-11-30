@@ -1,6 +1,6 @@
 /**
  * Next.js route proxying /.well-known/did.json from the backend API
- * (BUILD_PLAN 20.1 & 30.1, T-033).
+ *.
  */
 
 import { NextResponse } from "next/server";

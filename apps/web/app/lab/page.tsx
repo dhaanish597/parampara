@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Robotics Lab Data Room page `/lab` (BUILD_PLAN 23.4 & 25.2, T-043).
+ * Robotics Lab Data Room page `/lab`.
  */
 import { useCallback, useState } from "react";
 import type { Dataset } from "@parampara/contracts";

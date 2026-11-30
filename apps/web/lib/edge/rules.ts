@@ -1,5 +1,5 @@
 /**
- * Pure deterministic edge checks and hazard rules over a rolling window (BUILD_PLAN 17.4).
+ * Pure deterministic edge checks and hazard rules over a rolling window.
  */
 
 import type {

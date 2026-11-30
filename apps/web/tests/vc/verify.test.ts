@@ -17,7 +17,7 @@ const VECTORS_PATH = path.resolve(
   "../../contracts/fixtures/vectors/vc-vectors.json",
 );
 
-describe("in-browser eddsa-jcs-2022 VC verification (BUILD_PLAN 20.2, T-033)", () => {
+describe("in-browser eddsa-jcs-2022 VC verification", () => {
   const vectors = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf-8")) as VcVector[];
 
   it("matches every shared test vector in contracts/fixtures/vectors/vc-vectors.json", async () => {

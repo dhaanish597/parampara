@@ -1,6 +1,6 @@
 /**
- * Pure HSV colour matching and region pixel-fraction helpers (BUILD_PLAN 17.2–17.3).
- * Exemplar pure TypeScript module: zero browser API imports, generated contract types only.
+ * Pure HSV colour matching and region pixel-fraction helpers.
+ * Pure TypeScript module: zero browser API imports, generated contract types only.
  */
 
 import type { PartProfile } from "@parampara/contracts";

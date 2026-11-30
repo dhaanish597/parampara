@@ -1,6 +1,6 @@
 # ARCHITECTURE.md
 
-Source of truth for behaviour is `docs/BUILD_PLAN.md`; this page is the picture. Reasons for each choice are in [DECISIONS.md](DECISIONS.md). Where the build stops short of the design, the page says so; the full list is in the [README](../README.md#status-and-known-limitations).
+How the system fits together. Where the build stops short of the design, the page says so; the full list is in the [README](../README.md#status-and-known-limitations).
 
 **The design rule.** Agents perceive, reason and talk. Deterministic tools measure, sign and enforce. A verifier signs off before anything counts. No LLM output is trusted alone for a step completion, a credential, a consent record or a payment.
 
@@ -65,7 +65,7 @@ sequenceDiagram
   L->>T: Hindi guidance for the next step
 ```
 
-**Pre-error interrupt** runs fully on the device ([D-003](DECISIONS.md)):
+**Pre-error interrupt** runs fully on the device:
 
 ```mermaid
 sequenceDiagram
@@ -116,7 +116,7 @@ sequenceDiagram
   W-->>W: Verified, or red on any tamper
 ```
 
-The issuer key is a server secret; the public key is published in the did:web document served by the web app (proxied from the API) ([D-007](DECISIONS.md)).
+The issuer key is a server secret; the public key is published in the did:web document served by the web app (proxied from the API).
 
 ## 5. Consent, licence and royalty
 
@@ -135,22 +135,8 @@ flowchart LR
 
 The LeRobot v3.0 writer (`agents/refinery/pipeline.py`) is unit-tested but not called by the build job, so no dataset files are exported yet.
 
-Scope is checked twice, at export and at licence time, so a revocation between the two takes effect. The ledger is a hash chain in Postgres, not a blockchain ([D-008](DECISIONS.md)); the split is in [D-009](DECISIONS.md); payouts are test mode with a simulated fallback ([D-010](DECISIONS.md)).
+Scope is checked twice, at export and at licence time, so a revocation between the two takes effect. The ledger is a hash chain in Postgres, not a blockchain; payouts are test mode with a simulated fallback.
 
-## 6. Key design decisions
-
-| Decision | Link |
-| --- | --- |
-| Two-key rule for step completion | [D-002](DECISIONS.md) |
-| Pre-error interrupts on the device | [D-003](DECISIONS.md) |
-| Contract-first generated types | [D-004](DECISIONS.md) |
-| Gemini Live with context compression and resumption | [D-005](DECISIONS.md) |
-| Bayesian Knowledge Tracing with fixed parameters | [D-006](DECISIONS.md) |
-| W3C VCs, eddsa-jcs-2022, did:web | [D-007](DECISIONS.md) |
-| Hash-chained consent ledger | [D-008](DECISIONS.md) |
-| Royalty split and payouts in test mode | [D-009](DECISIONS.md), [D-010](DECISIONS.md) |
-| Gemini free tier only | [D-011](DECISIONS.md) |
-
-## 7. Deployment
+## 6. Deployment
 
 Web on Vercel (project `parampara-skill`, deployed by CLI); API and worker in one Docker container on Render (`render.yaml`, auto-deploy from `main`); Postgres, Storage and anonymous auth on Supabase. Runbook: [DEPLOY.md](DEPLOY.md).

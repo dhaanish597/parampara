@@ -1,5 +1,5 @@
 /**
- * Local pre-error interrupt audio player (BUILD_PLAN 17.5, T-014).
+ * Local pre-error interrupt audio player.
  * Pre-caches hazard clips on session start and plays within 300 ms,
  * falling back to window.speechSynthesis (hi-IN) if no audio file is set.
  */

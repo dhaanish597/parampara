@@ -1,4 +1,4 @@
-"""SHA-256 Merkle evidence root and evidence query (BUILD_PLAN 20.3)."""
+"""SHA-256 Merkle evidence root and evidence query."""
 
 from __future__ import annotations
 

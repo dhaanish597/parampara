@@ -1,4 +1,4 @@
-"""Deterministic semantic linter for SkillGraph (BUILD_PLAN 10.2 & 14.6)."""
+"""Deterministic semantic linter for SkillGraph."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def _check_step(step: Step, idx: int, part_ids: set[str], zone_ids: set[str]) ->
             _issue(
                 f"{prefix}.edge_checks",
                 "step_without_edge_check",
-                f"Step {step.id} requires at least one edge_check (CR-009)",
+                f"Step {step.id} requires at least one edge_check",
             )
         )
     if step.critical and not step.edge_checks:
@@ -107,7 +107,7 @@ def _check_hazard(
 
 
 def lint_skill_graph(graph: SkillGraph, *, max_steps: int = DEFAULT_MAX_STEPS) -> list[LintIssue]:
-    """Run all deterministic semantic rules from BUILD_PLAN 10.2 & 14.6."""
+    """Run all deterministic semantic rules."""
     issues: list[LintIssue] = []
     part_ids = {p.id for p in graph.parts}
     zone_ids = {z.id for z in graph.zones}

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Full-width pre-error interrupt overlay (BUILD_PLAN 17.5 & 25.3, T-014).
+ * Full-width pre-error interrupt overlay.
  * Covers the top third in red for 2 seconds when a hazard rule fires.
  * The drop-in and beacon motion are disabled under prefers-reduced-motion.
  */

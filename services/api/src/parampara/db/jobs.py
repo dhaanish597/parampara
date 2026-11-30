@@ -1,4 +1,4 @@
-"""PostgreSQL-backed background jobs queue (BUILD_PLAN 12.3, T-023)."""
+"""PostgreSQL-backed background jobs queue."""
 
 from __future__ import annotations
 

@@ -35,7 +35,7 @@ Credentials are built from observed performance on a skill graph, not from a tes
 
 ## Worker data-dividend economics
 
-When a lab licenses a dataset, the licence fee is split by a fixed, published rule (see D-009 in `docs/DECISIONS.md`):
+When a lab licenses a dataset, the licence fee is split by a fixed, published rule:
 
 | Share | Of the licence fee |
 | --- | --- |

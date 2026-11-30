@@ -1,4 +1,4 @@
-"""PostgreSQL repository for clips table (BUILD_PLAN 11.1, 11.4, 12.2, T-023)."""
+"""PostgreSQL repository for clips table."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def _row_to_clip(row: dict[str, Any]) -> ClipRecord:
 
 
 def build_clip_storage_path(org_id: UUID, clip_id: UUID, mime: str) -> str:
-    """Server-generated storage path under clips bucket (BUILD_PLAN 11.4)."""
+    """Server-generated storage path under clips bucket."""
     ext = "mp4" if "mp4" in mime.lower() else "webm"
     return f"org/{org_id}/clips/{clip_id}.{ext}"
 

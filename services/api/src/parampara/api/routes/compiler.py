@@ -1,4 +1,4 @@
-"""Skills and Skill Compiler routes (BUILD_PLAN 12.2, 14.2, T-021)."""
+"""Skills and Skill Compiler routes."""
 
 from __future__ import annotations
 

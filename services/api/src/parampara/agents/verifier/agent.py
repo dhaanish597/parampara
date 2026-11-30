@@ -1,7 +1,7 @@
-"""Verifier agent (BUILD_PLAN 18.3, CR-008 & 31.4 LLM agent exemplar).
+"""Verifier agent.
 
-Exemplar LLM agent: loads versioned prompt, calls agents.llm.generate inside one 8 s
-overall deadline (trying MODEL_FLASH for 4 s, then falling back to MODEL_LITE per CR-008),
+LLM agent: loads versioned prompt, calls agents.llm.generate inside one 8 s
+overall deadline (MODEL_FLASH first, then MODEL_LITE),
 enforces deterministic predicate coverage, and emits a judge-readable TraceEvent.
 """
 
@@ -182,7 +182,7 @@ async def _call_with_fallback(
     cfg: Settings,
     deadline: float,
 ) -> GatewayResult:
-    """CR-008: try MODEL_FLASH up to 4 s; fall back to MODEL_LITE with remaining 8 s budget."""
+    """Try MODEL_FLASH up to 4 s; fall back to MODEL_LITE with remaining 8 s budget."""
     flash_budget = max(0.1, min(FLASH_BUDGET_S, deadline - time.monotonic()))
     try:
         return await _call_one(
@@ -208,7 +208,7 @@ async def verify_step(
     bus: TelemetryBus | None = None,
     settings: Settings | None = None,
 ) -> VerifierVerdict:
-    """Verify one step from a single JPEG frame within one 8 s overall deadline (CR-008)."""
+    """Verify one step from a single JPEG frame within one 8 s overall deadline."""
     cfg, telemetry = settings or get_settings(), bus or get_telemetry_bus()
     frame_hash = sha256_bytes(frame_bytes)
     contents = _build_prompt_contents(step, req, frame_bytes, ref_frame_bytes)

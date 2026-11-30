@@ -1,4 +1,4 @@
-"""Pydantic models for Skill Compiler state and LLM outputs (BUILD_PLAN 14.1-14.7)."""
+"""Pydantic models for Skill Compiler state and LLM outputs."""
 
 from __future__ import annotations
 

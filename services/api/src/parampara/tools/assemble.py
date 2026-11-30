@@ -1,4 +1,4 @@
-"""Deterministic SkillGraph assembly and schema validation (BUILD_PLAN 14.2)."""
+"""Deterministic SkillGraph assembly and schema validation."""
 
 from __future__ import annotations
 

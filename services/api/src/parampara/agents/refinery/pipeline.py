@@ -1,4 +1,4 @@
-"""Deterministic Data Refinery pipeline & LeRobot v3.0 writer (BUILD_PLAN 22.1-22.3, T-040)."""
+"""Deterministic Data Refinery pipeline & LeRobot v3.0 writer."""
 
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def build_state_vector(
     left_landmarks: list[tuple[float, float, float]] | None,
     right_landmarks: list[tuple[float, float, float]] | None,
 ) -> list[float]:
-    """Build the exact 128-float observation.state vector (BUILD_PLAN 22.2)."""
+    """Build the exact 128-float observation.state vector."""
     vec = [0.0] * 128
     if left_landmarks and len(left_landmarks) == 21:
         for i, (x, y, z) in enumerate(left_landmarks):
@@ -95,7 +95,7 @@ def build_action_sequence(states: list[list[float]]) -> list[list[float]]:
 
 
 def align_step_flags(t_ms: int, events: list[StepEvent]) -> tuple[int, bool, bool]:
-    """Compute (step_index, is_error, is_correction) at timestamp t_ms (BUILD_PLAN 22.2)."""
+    """Compute (step_index, is_error, is_correction) at timestamp t_ms."""
     step_idx = 0
     for ev in events:
         if ev.t_ms <= t_ms and ev.type == Type.started and ev.step_id and ev.step_id[1:].isdigit():
@@ -127,7 +127,7 @@ def compute_quality_score(
     total_steps: int,
     laplacian_variance: float,
 ) -> float:
-    """Compute episode quality score per BUILD_PLAN 22.2."""
+    """Compute episode quality score."""
     step_ratio = verified_steps / max(1, total_steps)
     sharpness = min(1.0, max(0.0, laplacian_variance) / 300.0)
     score = 0.4 * max(0.0, min(1.0, hand_presence_ratio)) + 0.3 * step_ratio + 0.3 * sharpness
@@ -216,7 +216,7 @@ def export_lerobot_v3_folder(
     fps: int = 30,
     robot_type: str = "human_hands_egocentric",
 ) -> Path:
-    """Write a LeRobotDataset v3.0 directory plus provenance.json (BUILD_PLAN 22.3)."""
+    """Write a LeRobotDataset v3.0 directory plus provenance.json."""
     meta_dir, data_dir = out_dir / "meta", out_dir / "data" / "chunk-000"
     meta_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)

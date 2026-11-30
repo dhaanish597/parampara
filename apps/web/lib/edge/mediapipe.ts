@@ -1,6 +1,6 @@
 /**
  * Lazy MediaPipe Tasks Vision loader (HandLandmarker + FaceDetector)
- * with GPU delegate and CPU fallback (BUILD_PLAN 17.1, T-014).
+ * with GPU delegate and CPU fallback.
  */
 
 import type { HandInput } from "./features";

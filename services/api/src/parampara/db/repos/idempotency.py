@@ -1,4 +1,4 @@
-"""Idempotency-Key persistence and 409 conflict checking (BUILD_PLAN 12.1 & CR-007)."""
+"""Idempotency-Key persistence and 409 conflict checking."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ async def check_idempotency(
     user_id: UUID,
     request_sha256: str,
 ) -> dict[str, Any] | None:
-    """Return cached JSON response on replay, or raise 409 if body hash differs (CR-007)."""
+    """Return cached JSON response on replay, or raise 409 if body hash differs."""
     if not database_url or not key:
         return None
     async with open_db(database_url) as conn, conn.transaction():

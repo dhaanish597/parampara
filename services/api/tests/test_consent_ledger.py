@@ -1,4 +1,4 @@
-"""Tests for consent hash-chain ledger, ownership (P0-7), scopes, and API (T-034)."""
+"""Tests for consent hash-chain ledger, ownership, scopes, and API."""
 
 from __future__ import annotations
 

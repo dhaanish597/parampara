@@ -1,4 +1,4 @@
-"""Telemetry recorder for trace_events (SSE + Postgres) and model_calls (BUILD_PLAN 13.3)."""
+"""Telemetry recorder for trace_events (SSE + Postgres) and model_calls."""
 
 from __future__ import annotations
 

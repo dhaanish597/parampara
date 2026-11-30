@@ -1,4 +1,4 @@
-"""Tests for ffmpeg keyframe extraction tool (BUILD_PLAN 14.2)."""
+"""Tests for ffmpeg keyframe extraction tool."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Consent ledger API endpoints (BUILD_PLAN 12.2 & 21)."""
+"""Consent ledger API endpoints."""
 
 from __future__ import annotations
 

@@ -25,7 +25,7 @@ function verdict(status: VerifierVerdict["status"], confidence = 0.9): VerifierV
   };
 }
 
-describe("twoKey ordering and window (BUILD_PLAN 18.1-18.2)", () => {
+describe("twoKey ordering and window", () => {
   it("completes when edge arrives first then passing VLM within 5 s", () => {
     const t = createTwoKeyTracker();
     expect(t.recordEdgeKey(edge("s2", 1000)).completed).toBe(false);
@@ -55,7 +55,7 @@ describe("twoKey ordering and window (BUILD_PLAN 18.1-18.2)", () => {
   });
 });
 
-describe("twoKey single and manual assurance (BUILD_PLAN 18.1 & 18.3)", () => {
+describe("twoKey single and manual assurance", () => {
   it("records single assurance for hands_settled edge checks", () => {
     const t = createTwoKeyTracker();
     t.recordEdgeKey(edge("s1", 1000, true));

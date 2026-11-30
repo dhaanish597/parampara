@@ -1,4 +1,4 @@
-// Generates packages/contracts/src/openapi/paths.d.ts from the API's OpenAPI document (BUILD_PLAN 8, T-012 AC3).
+// Generates packages/contracts/src/openapi/paths.d.ts from the API's OpenAPI document.
 // Usage: API_BASE=http://localhost:8000 pnpm --filter @parampara/web gen:api
 import { writeFile } from "node:fs/promises";
 import openapiTS, { astToString } from "openapi-typescript";

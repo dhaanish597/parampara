@@ -1,4 +1,4 @@
-"""Tacit interviewer Live config and prompt builder (BUILD_PLAN 15.1-15.2, T-028)."""
+"""Tacit interviewer Live config and prompt builder."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ INTERVIEWER_TOOLS: list[dict[str, Any]] = [
 
 
 def build_interviewer_instruction(*, graph: SkillGraph, master_name: str) -> str:
-    """Render BUILD_PLAN 15.2 system instruction for the draft SkillGraph."""
+    """Render system instruction for the draft SkillGraph."""
     template = PROMPT_PATH.read_text(encoding="utf-8")
     lines = [
         f"- {s.id} ({'critical' if s.critical else 'normal'}): {s.title.hi} ({s.title.en})"

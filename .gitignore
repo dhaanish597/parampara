@@ -29,7 +29,6 @@ __pycache__/
 supabase/.temp/
 evals/runs/*
 !evals/runs/.gitkeep
-spikes/**/node_modules/
 services/api/.gen-check.*/
 
 # deploy and local tooling
@@ -37,7 +36,6 @@ services/api/.gen-check.*/
 .env*
 !.env.example
 !**/.env.example
-.claude/
 .superpowers/
 
 # local video renders

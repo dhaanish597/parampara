@@ -1,4 +1,4 @@
-"""Effective consent scope resolution (BUILD_PLAN 21.3)."""
+"""Effective consent scope resolution."""
 
 from __future__ import annotations
 

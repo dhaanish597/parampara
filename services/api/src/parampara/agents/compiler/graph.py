@@ -1,4 +1,4 @@
-"""Skill Compiler state graph with 25-node cap and review interrupt (BUILD_PLAN 14.2, T-021)."""
+"""Skill Compiler state graph with 25-node cap and review interrupt."""
 
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ async def run_compiler_graph(
 async def persist_review_interrupt(
     database_url: str, *, state: CompileState, author_user_id: UUID
 ) -> UUID:
-    """Checkpoint compile_run at awaiting_review and create draft skill_version (CR-006)."""
+    """Checkpoint compile_run at awaiting_review and create draft skill_version."""
     if state.graph is None:
         raise RuntimeError("Missing draft graph at review interrupt")
     run_id = UUID(state.compile_run_id)

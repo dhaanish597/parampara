@@ -1,4 +1,4 @@
-/** Browser Supabase client (BUILD_PLAN 9.3, 27). Only the anon key is ever in the browser. */
+/** Browser Supabase client. Only the anon key is ever in the browser. */
 import { createClient } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 

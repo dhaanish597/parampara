@@ -1,4 +1,4 @@
-"""Deterministic ffmpeg keyframe extractor for Skill Compiler (BUILD_PLAN 14.2)."""
+"""Deterministic ffmpeg keyframe extractor for Skill Compiler."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-/** Maps API failures to i18n message keys (BUILD_PLAN 12.1 ApiError, 25.1). Pure. */
+/** Maps API failures to i18n message keys. Pure. */
 import type { ApiError } from "@parampara/contracts";
 
 import type { MessageKey } from "../i18n/translate";

@@ -1,4 +1,4 @@
-"""Dataset endpoints: POST/GET /v1/datasets and episode preview (BUILD_PLAN 12.2, T-041)."""
+"""Dataset endpoints: POST/GET /v1/datasets and episode preview."""
 
 from __future__ import annotations
 

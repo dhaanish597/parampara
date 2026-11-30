@@ -1,4 +1,4 @@
-"""W3C Data Integrity eddsa-jcs-2022 signing and verification (BUILD_PLAN 20.2)."""
+"""W3C Data Integrity eddsa-jcs-2022 signing and verification."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def sign_credential(
     verification_method: str,
     created: str,
 ) -> dict[str, Any]:
-    """Sign an unsigned VC dict using Data Integrity eddsa-jcs-2022 (BUILD_PLAN 20.2)."""
+    """Sign an unsigned VC dict using Data Integrity eddsa-jcs-2022."""
     doc = copy.deepcopy(unsigned_vc)
     doc.pop("proof", None)
     proof_body: dict[str, Any] = {
@@ -45,7 +45,7 @@ def sign_credential(
 
 
 def verify_credential(signed_vc: dict[str, Any], public_key_bytes: bytes) -> bool:
-    """Verify a signed VC dict against a 32-byte Ed25519 public key (BUILD_PLAN 20.2)."""
+    """Verify a signed VC dict against a 32-byte Ed25519 public key."""
     proof = signed_vc.get("proof")
     if not isinstance(proof, dict):
         return False

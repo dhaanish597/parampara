@@ -1,4 +1,4 @@
-"""Tests for SHA-256 Merkle evidence root tool (BUILD_PLAN 20.3)."""
+"""Tests for SHA-256 Merkle evidence root tool."""
 
 from __future__ import annotations
 

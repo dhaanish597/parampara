@@ -1,6 +1,6 @@
 /**
  * Pure PCM helpers for mic capture: downsample, float to PCM16, base64
- * (BUILD_PLAN 16.6). No browser APIs so it can be unit tested.
+ *. No browser APIs so it can be unit tested.
  */
 
 export const LIVE_INPUT_RATE_HZ = 16000;

@@ -1,4 +1,4 @@
-"""Refinery LLM agent for episode descriptions and data card checks (BUILD_PLAN 22.4, T-041)."""
+"""Refinery LLM agent for episode descriptions and data card checks."""
 
 from __future__ import annotations
 

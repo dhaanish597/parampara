@@ -2,7 +2,7 @@
 
 /**
  * Runtime hook managing camera, edge engine, Live client, verification,
- * event batching, and completion for CoachWorkspace (BUILD_PLAN 16.7, T-015).
+ * event batching, and completion for CoachWorkspace.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Calibration, LocalizedText, SessionStartResponse, SessionSummary } from "@parampara/contracts";

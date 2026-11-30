@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Dataset detail & episode viewer page `/datasets/[id]` (BUILD_PLAN 25.2, T-041).
+ * Dataset detail & episode viewer page `/datasets/[id]`.
  * Displays data card, episode list, and episode viewer with hand skeleton & error/correction bands.
  */
 import { useCallback, useEffect, useState } from "react";

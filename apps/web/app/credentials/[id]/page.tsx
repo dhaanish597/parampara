@@ -2,7 +2,7 @@
 
 /**
  * Credential card page `/credentials/[id]` with QR code and supervisor revoke
- * (BUILD_PLAN 20.5 & 25.2, T-033).
+ *.
  */
 import { useCallback, useState } from "react";
 import { useParams } from "next/navigation";

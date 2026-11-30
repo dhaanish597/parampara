@@ -1,4 +1,4 @@
-"""Tests for Proof-of-Skill credential issuance, public lookup, and revocation (T-033)."""
+"""Tests for Proof-of-Skill credential issuance, public lookup, and revocation."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests for TTS tool and tts_hazards worker job (BUILD_PLAN 14.8, T-027)."""
+"""Tests for TTS tool and tts_hazards worker job."""
 
 from __future__ import annotations
 

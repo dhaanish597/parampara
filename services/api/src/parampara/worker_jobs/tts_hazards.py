@@ -1,4 +1,4 @@
-"""Worker job handler: tts_hazards (BUILD_PLAN 14.8, T-027).
+"""Worker job handler: tts_hazards.
 
 Synthesizes Hindi interrupt audio for every hazard in a skill version, uploads
 to the Supabase `audio` bucket, and writes `interrupt_audio_path` into the

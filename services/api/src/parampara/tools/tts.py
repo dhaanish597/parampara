@@ -1,4 +1,4 @@
-"""Hindi TTS helper using the LLM gateway (BUILD_PLAN 14.8, T-027)."""
+"""Hindi TTS helper using the LLM gateway."""
 
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ CONSENT_NOTICE_SPOKEN_HI = (
 
 
 async def synthesize_consent_notice_audio(*, settings: Settings, client: Any = None) -> str | None:
-    """Generate and upload the Hindi consent notice audio clip (T-027 AC2, T-036)."""
+    """Generate and upload the Hindi consent notice audio clip."""
     return await synthesize_and_upload_audio(
         CONSENT_NOTICE_SPOKEN_HI,
         "legal/consent-notice-v1.hi.wav",

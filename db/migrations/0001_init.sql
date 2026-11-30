@@ -1,4 +1,4 @@
--- 0001_init.sql: Core Parampara schema (BUILD_PLAN 11.1)
+-- 0001_init.sql: Core Parampara schema
 
 create extension if not exists pgcrypto;
 create extension if not exists vector;

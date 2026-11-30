@@ -1,4 +1,4 @@
-"""Test-mode UPI payout provider interface (BUILD_PLAN 23.3)."""
+"""Test-mode UPI payout provider interface."""
 
 from __future__ import annotations
 

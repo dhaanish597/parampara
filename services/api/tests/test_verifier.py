@@ -1,4 +1,4 @@
-"""Tests for Verifier agent exemplar, CR-008 fallback, predicate coverage, and /verify (T-020)."""
+"""Tests for the verifier agent, model fallback, predicate coverage, and /verify."""
 
 from __future__ import annotations
 

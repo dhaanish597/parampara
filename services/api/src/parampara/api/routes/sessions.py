@@ -1,4 +1,4 @@
-"""Session lifecycle routes: start, calibration, events, complete, get (BUILD_PLAN 12.2)."""
+"""Session lifecycle routes: start, calibration, events, complete, get."""
 
 from __future__ import annotations
 

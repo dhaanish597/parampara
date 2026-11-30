@@ -1,4 +1,4 @@
-/** "Try as judge": anonymous Supabase sign-in, then demo join (BUILD_PLAN 4.2, 12.2, 25.2). */
+/** "Try as judge": anonymous Supabase sign-in, then demo join. */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { ApiClient } from "../api/client";

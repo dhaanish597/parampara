@@ -1,4 +1,4 @@
-"""Transactional PostgreSQL consent ledger repository (BUILD_PLAN 21.2, T-034)."""
+"""Transactional PostgreSQL consent ledger repository."""
 
 from __future__ import annotations
 

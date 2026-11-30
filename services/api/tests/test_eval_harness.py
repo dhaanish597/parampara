@@ -1,4 +1,4 @@
-"""Unit tests for eval harness scoring (BUILD_PLAN 29.3, T-047)."""
+"""Unit tests for eval harness scoring."""
 
 from __future__ import annotations
 

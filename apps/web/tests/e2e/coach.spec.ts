@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const EVIDENCE_DIR = path.resolve(process.cwd(), "../../docs/evidence/T-015");
+const EVIDENCE_DIR = path.resolve(process.cwd(), "../../docs/evidence/coach");
 
 test("Group B smoke: judge login, /skills, /coach calibration in Hindi and English", async ({ page }) => {
   fs.mkdirSync(EVIDENCE_DIR, { recursive: true });

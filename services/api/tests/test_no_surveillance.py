@@ -1,4 +1,4 @@
-"""No-surveillance guardrail test (BUILD_PLAN 27)."""
+"""No-surveillance guardrail test."""
 
 from __future__ import annotations
 

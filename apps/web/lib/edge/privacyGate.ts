@@ -1,6 +1,6 @@
 /**
  * Fail-closed face scan for any frame that leaves the device from the coach
- * flow (BUILD_PLAN 17.1 and 27). Pure: no browser APIs, so it is unit tested.
+ * flow. Pure: no browser APIs, so it is unit tested.
  * No ready detector, or a detector error, means the frame is not sent.
  */
 import type { FaceBox } from "./blur";

@@ -1,5 +1,5 @@
 /**
- * Canvas + mic MediaRecorder wrapper (BUILD_PLAN 17.1, T-025).
+ * Canvas + mic MediaRecorder wrapper.
  * Records blurred canvas at 30 fps + mic audio at 1.5 Mbps with 2 s chunks.
  */
 

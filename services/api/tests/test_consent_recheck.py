@@ -1,4 +1,4 @@
-"""Revoked consent hides episode video and blocks licensed downloads (T-051 security review)."""
+"""Revoked consent hides episode video and blocks licensed downloads."""
 
 from __future__ import annotations
 

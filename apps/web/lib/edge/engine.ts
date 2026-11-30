@@ -1,5 +1,5 @@
 /**
- * Browser edge vision loop (BUILD_PLAN 17.1 & 17.4, T-014).
+ * Browser edge vision loop.
  * Runs at target 15 fps, extracts colour/zone/hand features, evaluates pure
  * rules, lowers MediaPipe input width if fps < 10, and tracks median edge_fps.
  */

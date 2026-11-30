@@ -1,4 +1,4 @@
-"""CR-004: Fresh single-use Live token endpoint for session reconnect (6/min)."""
+"""Fresh single-use Live token endpoint for session reconnect (6/min)."""
 
 from __future__ import annotations
 

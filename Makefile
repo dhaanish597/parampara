@@ -6,7 +6,6 @@ PY := uv run --project $(API_DIR) python
 setup:
 	pnpm install
 	cd $(API_DIR) && uv sync
-	@echo "Playwright browsers install in T-012 once the web app exists."
 
 contracts:
 	@bash scripts/gen_contracts.sh

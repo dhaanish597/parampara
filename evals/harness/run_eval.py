@@ -1,4 +1,4 @@
-"""Evaluation harness and report generator (BUILD_PLAN 29.2-29.3, T-047)."""
+"""Evaluation harness and report generator."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _score_one_run(
 def score_runs(
     labels: list[dict[str, Any]], observed: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
-    """Compute all BUILD_PLAN 29.3 metrics from labelled and observed runs."""
+    """Compute all metrics from labelled and observed runs."""
     by_type_hits = {f"M{i}": 0 for i in range(1, 6)}
     by_type_total = {f"M{i}": 0 for i in range(1, 6)}
     latencies: list[int] = []
@@ -112,7 +112,7 @@ def _synthetic_smoke_dataset() -> tuple[list[dict[str, Any]], dict[str, dict[str
 def render_report(metrics: dict[str, Any], *, is_synthetic: bool) -> str:
     now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     source_note = (
-        "Synthetic smoke fixture (awaiting real T-046 physical bench recordings)"
+        "Synthetic smoke fixture"
         if is_synthetic
         else f"{metrics['total_runs']} human-verified runs from `evals/labels/`"
     )
@@ -123,7 +123,7 @@ def render_report(metrics: dict[str, Any], *, is_synthetic: bool) -> str:
         f"**Generated:** {now}  ",
         f"**Dataset:** {source_note}",
         "",
-        "| Metric | Value | Target (BUILD_PLAN 29.3) |",
+        "| Metric | Value | Target |",
         "| --- | --- | --- |",
         f"| M1 recall (phase/neutral swap) | {m1 if m1 is not None else 'n/a'} | >= 0.90 |",
         f"| False alarms per clean run | {metrics['false_alarms_per_clean_run']} | <= 0.30 |",
@@ -132,7 +132,7 @@ def render_report(metrics: dict[str, Any], *, is_synthetic: bool) -> str:
         f"| Verifier latency (p50 / p95) | {metrics['verifier_p50_ms']} ms / {metrics['verifier_p95_ms']} ms | p95 < 4000 ms |",
         "",
         "## Limits",
-        "- Single skill (`terminal-wiring`), demo lighting. Replace synthetic smoke with 30 physical T-046 runs before final submission.",
+        "- Single skill (`terminal-wiring`), demo lighting. No physical bench runs are recorded yet.",
         "",
     ]
     return "\n".join(lines)

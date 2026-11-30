@@ -1,4 +1,4 @@
-"""Coach Live system instruction builder and tool declarations (BUILD_PLAN 16.3-16.5)."""
+"""Coach Live system instruction builder and tool declarations."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ COACH_TOOL_DECLARATIONS: list[dict[str, Any]] = [
 
 
 def format_steps_compact(graph: SkillGraph) -> str:
-    """Format compact step list strictly under 2,500 characters (BUILD_PLAN 16.4)."""
+    """Format compact step list strictly under 2,500 characters."""
     lines: list[str] = []
     for s in sorted(graph.steps, key=lambda x: x.order):
         tip = f" Tip: {s.tips[0].text.hi}" if s.tips else ""

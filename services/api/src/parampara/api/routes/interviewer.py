@@ -1,4 +1,4 @@
-"""Tacit interviewer routes: POST /interview and POST /tips (BUILD_PLAN 12.2, 15, T-028)."""
+"""Tacit interviewer routes: POST /interview and POST /tips."""
 
 from __future__ import annotations
 

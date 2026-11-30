@@ -1,7 +1,7 @@
 /**
  * Video frame capture helpers for Gemini Live (768x768 letterboxed, 1 fps)
- * and Verifier (1280px hi-res JPEG) (BUILD_PLAN 16.6 & 18.2, T-015).
- * Every frame is face-blurred on the device before encoding (BUILD_PLAN 17.1 & 27).
+ * and Verifier (1280px hi-res JPEG).
+ * Every frame is face-blurred on the device before encoding.
  */
 import { drawBlurredFrame, type FaceBox } from "@/lib/edge/blur";
 import { toPixelBoxes } from "@/lib/edge/blurLoop";

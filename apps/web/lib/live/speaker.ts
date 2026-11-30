@@ -1,6 +1,6 @@
 /**
  * 24 kHz PCM16 speaker queue with interrupt flush and hazard ducking
- * (BUILD_PLAN 16.6, T-015).
+ *.
  */
 
 export interface LiveSpeaker {

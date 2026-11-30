@@ -62,7 +62,7 @@ function makeCalibration(): Calibration {
   };
 }
 
-describe("features held part and zones (BUILD_PLAN 17.2)", () => {
+describe("features held part and zones", () => {
   it("detects held red, black (dark), and green parts plus zone fractions", () => {
     const cal = makeCalibration();
     const cases: Array<["wire_phase" | "wire_neutral" | "wire_earth", [number, number, number]]> = [
@@ -84,7 +84,7 @@ describe("features held part and zones (BUILD_PLAN 17.2)", () => {
   });
 });
 
-describe("features motion (BUILD_PLAN 17.2)", () => {
+describe("features motion", () => {
   it("computes hand motion by handedness so swapped array order yields zero motion", () => {
     const cal = makeCalibration();
     const frame = makeCanvas(160, 120);

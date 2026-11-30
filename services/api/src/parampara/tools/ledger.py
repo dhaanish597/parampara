@@ -1,4 +1,4 @@
-"""Append-only SHA-256 hash-chained consent ledger (BUILD_PLAN 21.2)."""
+"""Append-only SHA-256 hash-chained consent ledger."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def _iso_z(dt: datetime | None) -> str | None:
 
 
 def canonical_consent_payload(record: ConsentRecord) -> dict[str, Any]:
-    """Exact 12-key canonical dict specified in BUILD_PLAN 21.2."""
+    """Exact 12-key canonical dict specified."""
     return {
         "seq": record.seq,
         "subject_user_id": str(record.subject_user_id),
@@ -61,7 +61,7 @@ def compute_consent_hash(record: ConsentRecord) -> str:
 
 
 def verify_chain(records: Sequence[ConsentRecord]) -> ChainCheck:
-    """Walk records by seq, verify prev_hash linkage and recomputed hash (BUILD_PLAN 21.2)."""
+    """Walk records by seq, verify prev_hash linkage and recomputed hash."""
     ordered = sorted(records, key=lambda r: r.seq)
     prev = GENESIS_HASH
     for idx, rec in enumerate(ordered, start=1):

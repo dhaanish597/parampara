@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Mobile-first Live Coach workspace (BUILD_PLAN 16.7, 18.4, 25.3, T-015 & T-020).
+ * Mobile-first Live Coach workspace.
  */
 import { useState } from "react";
 import type { Calibration, SessionStartResponse } from "@parampara/contracts";

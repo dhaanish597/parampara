@@ -24,7 +24,7 @@ const SESSION = {
   skill_graph: { steps: [], hazards: [], zones: [], parts: [] },
 } as unknown as SessionStartResponse;
 
-describe("useCoachSession lifecycle (BUILD_PLAN 16.7)", () => {
+describe("useCoachSession lifecycle", () => {
   it("keeps the camera and detectors alive across re-renders", async () => {
     const api = {} as ApiClient;
     const { result, rerender } = renderHook(() => useCoachSession(api, SESSION, "en"));

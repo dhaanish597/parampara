@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Exemplar component (BUILD_PLAN 31.4): typed props from contracts, Tailwind tokens only,
+ * Component: typed props from contracts, Tailwind tokens only,
  * every string through useT(), accessible name and state, 48 px touch target.
  */
 import type { LocalizedText } from "@parampara/contracts";

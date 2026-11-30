@@ -1,4 +1,4 @@
-"""Proof-of-Skill credential issuance, lookup, and revocation routes (BUILD_PLAN 20.4, T-033)."""
+"""Proof-of-Skill credential issuance, lookup, and revocation routes."""
 
 from __future__ import annotations
 

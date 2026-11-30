@@ -1,4 +1,4 @@
-# Parampara API + background worker in one container (BUILD_PLAN 30.2, CR-001).
+# Parampara API + background worker in one container.
 # Build context is the repository root:
 #   docker build -f services/api/Dockerfile -t parampara-api .
 FROM python:3.12-slim

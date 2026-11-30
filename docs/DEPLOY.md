@@ -105,7 +105,7 @@ curl -s https://<VERCEL_DOMAIN>/.well-known/did.json     # id must be did:web:<V
 
 Then open `https://<VERCEL_DOMAIN>/verify/70000000-0000-4000-8000-000000000001`. It must show **Verified**, and the tamper test must turn red.
 
-## 6. Phone smoke test (BUILD_PLAN 34.2)
+## 6. Phone smoke test
 
 Use a phone on mobile data.
 

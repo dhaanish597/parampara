@@ -1,4 +1,4 @@
-"""In-memory sliding-window limiter for routes that spend Gemini quota (T-051)."""
+"""In-memory sliding-window limiter for routes that spend Gemini quota."""
 
 from __future__ import annotations
 

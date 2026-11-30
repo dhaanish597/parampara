@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Compact edge vision FPS debug overlay (BUILD_PLAN 17.4, T-014 AC1).
+ * Compact edge vision FPS debug overlay.
  */
 import type { EdgeEngineStats } from "@/lib/edge/engine";
 import { useT } from "@/lib/i18n/I18nProvider";

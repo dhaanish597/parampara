@@ -1,4 +1,4 @@
--- 0002_rls.sql: Row-level security and append-only consent guard (BUILD_PLAN 11.2)
+-- 0002_rls.sql: Row-level security and append-only consent guard
 
 create or replace function public.is_member(target_org uuid, allowed_roles member_role[])
 returns boolean

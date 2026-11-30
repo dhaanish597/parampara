@@ -2,7 +2,7 @@
 
 /**
  * Two-step zone tap and part colour calibration flow with overlap gate
- * (BUILD_PLAN 17.3, T-014 AC2).
+ *.
  */
 import { useState } from "react";
 import type { Calibration, Part, PartProfile, SkillGraph, Zone, ZoneCalibration } from "@parampara/contracts";

@@ -1,4 +1,4 @@
-"""Single LLM gateway for all non-Live Gemini calls (BUILD_PLAN 13.1)."""
+"""Single LLM gateway for all non-Live Gemini calls."""
 
 from __future__ import annotations
 

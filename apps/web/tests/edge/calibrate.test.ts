@@ -17,7 +17,7 @@ function makeSolid(w: number, h: number, r: number, g: number, b: number): Frame
   return { width: w, height: h, data };
 }
 
-describe("calibrate zones and parts (BUILD_PLAN 17.3)", () => {
+describe("calibrate zones and parts", () => {
   it("clamps zone radius to [0.03, 0.12] with default 0.06", () => {
     expect(buildZoneCalibration("zone_L", 0.25, 0.5).radius).toBe(0.06);
     expect(buildZoneCalibration("zone_N", 0.5, 0.5, 0.01).radius).toBe(0.03);
@@ -36,7 +36,7 @@ describe("calibrate zones and parts (BUILD_PLAN 17.3)", () => {
   });
 });
 
-describe("calibrate overlap quality gate (BUILD_PLAN 17.3)", () => {
+describe("calibrate overlap quality gate", () => {
   it("detects overlapping part profiles (>20% cross-match) and passes distinct ones", () => {
     const redFrame = makeSolid(40, 40, 220, 20, 20);
     const greenFrame = makeSolid(40, 40, 20, 190, 40);

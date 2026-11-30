@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Consent Wallet and Worker Earnings page `/wallet` (BUILD_PLAN 21.4 & 23.5, T-035 & T-043).
+ * Consent Wallet and Worker Earnings page `/wallet`.
  */
 import { useCallback, useState } from "react";
 

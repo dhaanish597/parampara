@@ -1,4 +1,4 @@
-"""Tests for SQL migrations, RLS policies, and dashboard views (BUILD_PLAN 11, T-010)."""
+"""Tests for SQL migrations, RLS policies, and dashboard views."""
 
 from __future__ import annotations
 

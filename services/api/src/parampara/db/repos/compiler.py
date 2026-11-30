@@ -1,4 +1,4 @@
-"""PostgreSQL repository for skills and compile runs (BUILD_PLAN 11.1, 14.2, CR-006)."""
+"""PostgreSQL repository for skills and compile runs."""
 
 from __future__ import annotations
 
@@ -151,7 +151,7 @@ async def upsert_draft_skill_version_db(
     author_user_id: UUID,
     graph: SkillGraph,
 ) -> UUID:
-    """Create or update a draft skill_versions row at awaiting_review (CR-006)."""
+    """Create or update a draft skill_versions row at awaiting_review."""
     g_json = json.dumps(graph.model_dump(mode="json", exclude_none=True))
     async with open_db(database_url) as conn, conn.transaction():
         existing = await (

@@ -1,4 +1,4 @@
-"""Async PostgreSQL connection pool for Parampara API and worker (BUILD_PLAN 11)."""
+"""Async PostgreSQL connection pool for Parampara API and worker."""
 
 from __future__ import annotations
 

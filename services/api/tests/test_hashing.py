@@ -1,4 +1,4 @@
-"""Tests for exemplar deterministic hashing tool (BUILD_PLAN 31.4)."""
+"""Tests for the deterministic hashing tool."""
 
 from __future__ import annotations
 

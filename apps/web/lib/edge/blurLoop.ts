@@ -1,6 +1,6 @@
 /**
  * Preview/record render loop that blurs detected faces on the device before
- * any frame reaches the recorder (BUILD_PLAN 17.1 and 27).
+ * any frame reaches the recorder.
  * Detection runs every DETECT_EVERY_N_FRAMES frames; boxes are reused between runs.
  */
 import { drawBlurredFrame, type FaceBox } from "./blur";

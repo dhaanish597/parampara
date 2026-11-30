@@ -1,5 +1,5 @@
 /**
- * Pure two-key step verification coordinator (BUILD_PLAN 18.1-18.3).
+ * Pure two-key step verification coordinator.
  * Completes a step only when edge_key and passing VLM verdict (confidence >= 0.7)
  * agree within 5,000 ms, or after explicit manual confirm following 2 consecutive
  * unavailable verdicts.

@@ -1,4 +1,4 @@
-"""Application settings loaded from environment (BUILD_PLAN 8.1 & 9.3).
+"""Application settings loaded from environment.
 
 All backend Gemini model IDs live exclusively in this module.
 """
@@ -60,7 +60,7 @@ class Settings(BaseSettings):
     payout_provider: Literal["razorpayx_test", "simulated"] = "simulated"
     demo_org_id: str = DEFAULT_DEMO_ORG_ID
     max_upload_mb: int = 150
-    # Gemini-spending routes (T-051). Verify fires on coaching events, so it gets more headroom.
+    # Gemini-spending routes. Verify fires on coaching events, so it gets more headroom.
     rate_limit_window_s: float = 60.0
     rate_limit_verify_per_user: int = 90
     rate_limit_default_per_user: int = 20

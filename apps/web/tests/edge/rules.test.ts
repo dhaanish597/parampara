@@ -86,7 +86,7 @@ function makeFeat(t_ms: number, overrides: Partial<FrameFeatures> = {}): FrameFe
   };
 }
 
-describe("rules part_in_zone dwell (BUILD_PLAN 17.4)", () => {
+describe("rules part_in_zone dwell", () => {
   it("fires edge_key only after continuous dwell with hand out of zone", () => {
     const engine = createRuleEngine(SKILL_GRAPH, CALIBRATION);
     const peFull = { ...makeFeat(0).zone_part_fraction, zone_PE: { wire_earth: 0.3, wire_neutral: 0, wire_phase: 0 } };
@@ -103,7 +103,7 @@ describe("rules part_in_zone dwell (BUILD_PLAN 17.4)", () => {
   });
 });
 
-describe("rules hazards and order (BUILD_PLAN 17.4)", () => {
+describe("rules hazards and order", () => {
   it("fires wrong_part_near_zone risk once after 400 ms and respects 3 s cooldown", () => {
     const engine = createRuleEngine(SKILL_GRAPH, CALIBRATION);
     const risks: number[] = [];
@@ -133,7 +133,7 @@ describe("rules hazards and order (BUILD_PLAN 17.4)", () => {
   });
 });
 
-describe("rules hands_settled and performance (BUILD_PLAN 17.4, T-013 AC3)", () => {
+describe("rules hands_settled and performance", () => {
   it("fires hands_settled with single assurance only when a hand is in view", () => {
     const engine = createRuleEngine(SKILL_GRAPH, CALIBRATION);
     const hand = [{
@@ -158,7 +158,7 @@ describe("rules hands_settled and performance (BUILD_PLAN 17.4, T-013 AC3)", () 
   });
 });
 
-describe("rules rearm, long dwell, and performance (T-013 AC3)", () => {
+describe("rules rearm, long dwell, and performance", () => {
   it("re-arms edge_key via rearmStep, supports dwell > 3s, and skips out_of_order once verified", () => {
     const longGraph: SkillGraph = {
       ...SKILL_GRAPH,
@@ -188,7 +188,7 @@ describe("rules rearm, long dwell, and performance (T-013 AC3)", () => {
   });
 });
 
-describe("rules performance (T-013 AC3)", () => {
+describe("rules performance", () => {
   it("runs features + rules with hands under 12 ms per 320x180 frame", () => {
     const buf: FrameBuffer = { width: 320, height: 180, data: new Uint8ClampedArray(320 * 180 * 4).fill(180) };
     const cal: Calibration = {

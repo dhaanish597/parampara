@@ -19,7 +19,7 @@ const VERDICT: VerifierVerdict = {
   latency_ms: 1100,
 };
 
-describe("EvidencePanel (BUILD_PLAN 18.4, T-020 AC3)", () => {
+describe("EvidencePanel", () => {
   it("expands predicate results and triggers manual confirm when allowed", () => {
     const onManual = vi.fn();
     render(

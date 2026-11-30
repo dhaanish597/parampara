@@ -1,4 +1,4 @@
-"""Skill Compiler node functions (BUILD_PLAN 14.2-14.7, T-021)."""
+"""Skill Compiler node functions."""
 
 from __future__ import annotations
 

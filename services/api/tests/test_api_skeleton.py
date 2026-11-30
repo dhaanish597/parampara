@@ -1,4 +1,4 @@
-"""API skeleton tests: health, DID doc, JWT auth (P0-1), demo join, skill-versions, SSE (T-011)."""
+"""API skeleton tests: health, DID doc, JWT auth, demo join, skill-versions, SSE."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 /**
  * Gemini Live browser client with ephemeral token auth, resumption handles,
- * GoAway reconnects (CR-004), and scripted fallback signalling (BUILD_PLAN 16.6, T-015).
+ * GoAway reconnects, and scripted fallback signalling.
  */
 
 import { LIVE_FAILURES_FOR_FALLBACK, MAX_LIVE_RECONNECTS, MODEL_LIVE } from "./config";

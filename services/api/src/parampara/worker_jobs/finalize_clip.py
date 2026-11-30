@@ -1,4 +1,4 @@
-"""Exemplar job handler: finalize_clip (BUILD_PLAN 12.3, 31.4, T-023).
+"""Job handler: finalize_clip.
 
 Downloads an uploaded clip from Supabase Storage (`clips` bucket), computes its
 SHA-256 server-side, transcodes webm -> mp4 with ffmpeg, probes video metadata

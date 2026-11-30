@@ -1,4 +1,4 @@
-"""Worker job handler: build_dataset (BUILD_PLAN 12.3 & 22, T-041)."""
+"""Worker job handler: build_dataset."""
 
 from __future__ import annotations
 

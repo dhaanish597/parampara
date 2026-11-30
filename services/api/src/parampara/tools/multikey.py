@@ -1,4 +1,4 @@
-"""Ed25519 Multikey encoding, decoding, and DID document builder (BUILD_PLAN 20.1)."""
+"""Ed25519 Multikey encoding, decoding, and DID document builder."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def build_did_document(
     key_id: str,
     public_key_bytes: bytes,
 ) -> dict[str, Any]:
-    """Build W3C DID document for did:web issuer (BUILD_PLAN 20.1)."""
+    """Build W3C DID document for did:web issuer."""
     vm_id = f"{issuer_did}#{key_id}"
     return {
         "@context": [

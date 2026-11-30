@@ -1,4 +1,4 @@
-"""Factory Command Centre dashboard and admin usage routes (BUILD_PLAN 12.2 & 24, T-044)."""
+"""Factory Command Centre dashboard and admin usage routes."""
 
 from __future__ import annotations
 

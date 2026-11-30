@@ -1,4 +1,4 @@
-"""Generate docs/USAGE.md from real Postgres `model_calls` rows (BUILD_PLAN 13.3, T-047)."""
+"""Generate docs/USAGE.md from real Postgres `model_calls` rows."""
 
 from __future__ import annotations
 

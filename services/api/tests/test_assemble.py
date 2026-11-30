@@ -1,4 +1,4 @@
-"""Tests for SkillGraph assembly and schema validation helper (BUILD_PLAN 14.2)."""
+"""Tests for SkillGraph assembly and schema validation helper."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Anonymous demo users cannot damage shared demo data (T-051 security review)."""
+"""Anonymous demo users cannot damage shared demo data."""
 
 from __future__ import annotations
 

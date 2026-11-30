@@ -1,4 +1,4 @@
--- 0003_views.sql: Factory Command Centre views (BUILD_PLAN 11.3 & 24)
+-- 0003_views.sql: Factory Command Centre views
 -- No per-worker speed or ranking; learning status and step hotspots only.
 
 create or replace view v_skill_matrix

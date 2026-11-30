@@ -1,4 +1,4 @@
-"""Profile and demo-join auth routes (BUILD_PLAN 12.2)."""
+"""Profile and demo-join auth routes."""
 
 from __future__ import annotations
 

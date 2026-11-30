@@ -1,4 +1,4 @@
-"""Sliding-window limiter on Gemini-spending routes (T-051 security review)."""
+"""Sliding-window limiter on Gemini-spending routes."""
 
 from __future__ import annotations
 

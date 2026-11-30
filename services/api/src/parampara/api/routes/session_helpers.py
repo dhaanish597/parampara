@@ -1,4 +1,4 @@
-"""Helpers for session start: master lookup and the signed clip upload (BUILD_PLAN 12.2)."""
+"""Helpers for session start: master lookup and the signed clip upload."""
 
 from __future__ import annotations
 

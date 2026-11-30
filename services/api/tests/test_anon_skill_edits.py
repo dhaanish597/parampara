@@ -1,4 +1,4 @@
-"""Anonymous demo users cannot rewrite approved or seeded skill graphs (T-051 security review)."""
+"""Anonymous demo users cannot rewrite approved or seeded skill graphs."""
 
 from __future__ import annotations
 

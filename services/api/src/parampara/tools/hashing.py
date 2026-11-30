@@ -1,6 +1,6 @@
-"""Deterministic SHA-256 hashing helpers (BUILD_PLAN 20.3, 21.2, 31.4).
+"""Deterministic SHA-256 hashing helpers.
 
-Exemplar deterministic tool: pure functions, strict mypy types, zero LLM or I/O calls.
+Deterministic tool: pure functions, strict mypy types, zero LLM or I/O calls.
 """
 
 from __future__ import annotations

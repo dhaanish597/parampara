@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint (BUILD_PLAN 12.1)."""
+"""FastAPI application entrypoint."""
 
 from __future__ import annotations
 

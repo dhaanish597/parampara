@@ -1,4 +1,4 @@
-"""Worker job handler: compile_skill (BUILD_PLAN 12.3, 14.2, T-021)."""
+"""Worker job handler: compile_skill."""
 
 from __future__ import annotations
 

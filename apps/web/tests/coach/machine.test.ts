@@ -41,7 +41,7 @@ function verdict(status: VerifierVerdict["status"], conf = 0.9): VerifierVerdict
   };
 }
 
-describe("coach machine and local tool router (BUILD_PLAN 16.5 & 16.7)", () => {
+describe("coach machine and local tool router", () => {
   it("answers all 5 coach tools locally with correct scheduling", () => {
     const req = vi.fn();
     const risk = vi.fn();

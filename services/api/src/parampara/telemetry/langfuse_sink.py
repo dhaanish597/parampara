@@ -1,4 +1,4 @@
-"""Optional non-blocking Langfuse span emitter (BUILD_PLAN 13.3, T-011 AC3)."""
+"""Optional non-blocking Langfuse span emitter."""
 
 from __future__ import annotations
 

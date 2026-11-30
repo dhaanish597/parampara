@@ -1,4 +1,4 @@
-"""Fail on source files over 300 lines or functions over 40 lines (AGENTS.md)."""
+"""Fail on source files over 300 lines or functions over 40 lines."""
 
 import ast
 import re
@@ -11,13 +11,12 @@ MAX_FUNC_LINES = 40
 SOURCE_SUFFIXES = {".py", ".ts", ".tsx", ".sql"}
 EXCLUDED = (
     "packages/contracts/src/generated/",
-    "packages/contracts/src/openapi/",  # generated from the API OpenAPI document (CR-010)
+    "packages/contracts/src/openapi/",  # generated from the API OpenAPI document
     "services/api/src/parampara/domain/generated.py",
     "contracts/fixtures/",
     "db/seed/",
     "node_modules/",
     ".next/",
-    "spikes/",
     "evals/runs/",
 )
 TS_FUNC = re.compile(r"^\s*(export\s+)?(async\s+)?function\b|=>\s*\{\s*$")

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Coach page route `/coach/[skillVersionId]` (BUILD_PLAN 25.2 & 25.3, T-015).
+ * Coach page route `/coach/[skillVersionId]`.
  */
 import { useCallback } from "react";
 import { useParams } from "next/navigation";

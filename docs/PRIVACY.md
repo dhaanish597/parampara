@@ -31,7 +31,7 @@ We designed against the Digital Personal Data Protection Act, 2023 as the Data F
 
 Limits today:
 
-- This covers recorded demonstration clips. Still frames sent during coaching to Gemini Live and to the verifier are **not blurred**, and verifier frames are stored in the private `frames` bucket. Coaching sessions are not recorded as video.
+- Still frames sent during coaching to Gemini Live and to the verifier pass through the same on-device blur. If the face detector is unavailable, the frame is held back. Verifier frames are stored in the private `frames` bucket. Coaching sessions are not recorded as video.
 - The server accepts the client's `blurred` flag and runs no second blur pass.
 
 Face detection exists only to blur; no face embedding is computed or stored.
@@ -74,7 +74,7 @@ An automatic purge script (`make purge`) is on the finale backlog (F-07); until 
 3. **Assess.** Use the ledger and `model_calls` and trace tables to find which workers and clips are affected and what fields were exposed.
 4. **Notify.** Inform affected workers in Hindi and English, and the Data Protection Board of India as the Act and its rules require, within the prescribed time.
 5. **Remediate.** Fix the cause, add a regression test, and re-run `make check`. If the issuer key leaked, rotate it, publish a new `did:web` key, and re-issue credentials.
-6. **Record.** Add a dated entry to `docs/DECISIONS.md` covering cause, impact and fix.
+6. **Record.** Write a dated incident note covering cause, impact and fix.
 
 ## 9. Safety rules that also protect people
 

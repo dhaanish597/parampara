@@ -1,4 +1,4 @@
-"""Tests for coach builder, Live token config, and session lifecycle (BUILD_PLAN 16, T-016)."""
+"""Tests for coach builder, Live token config, and session lifecycle."""
 
 from __future__ import annotations
 

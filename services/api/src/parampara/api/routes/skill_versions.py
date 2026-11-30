@@ -1,4 +1,4 @@
-"""Exemplar API route module: skill versions (BUILD_PLAN 12.2 & 31.4)."""
+"""API route module: skill versions."""
 
 from __future__ import annotations
 

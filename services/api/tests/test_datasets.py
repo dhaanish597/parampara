@@ -1,4 +1,4 @@
-"""Tests for refinery agent, build_dataset job, and dataset routes (T-041)."""
+"""Tests for refinery agent, build_dataset job, and dataset routes."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Bayesian Knowledge Tracing, coaching mode selection, and eligibility (BUILD_PLAN 19)."""
+"""Bayesian Knowledge Tracing, coaching mode selection, and eligibility."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class RunRecord:
 
 
 def bkt_update(p_learned: float, correct: bool) -> float:
-    """Update P(L) for one step observation per BUILD_PLAN 19.1."""
+    """Update P(L) for one step observation."""
     if correct:
         num = p_learned * (1.0 - P_S)
         den = num + (1.0 - p_learned) * P_G
@@ -41,7 +41,7 @@ def step_is_correct(outcome: StepOutcome) -> bool:
 
 
 def is_clean_run(outcomes: Sequence[StepOutcome], expected_step_count: int) -> bool:
-    """Clean run per BUILD_PLAN 3: all steps completed & two-key, no major/critical, hints <= 1."""
+    """Clean run: all steps completed & two-key, no major/critical, hints <= 1."""
     if len(outcomes) < expected_step_count:
         return False
     for step in outcomes:
@@ -59,7 +59,7 @@ def select_mode(
     step_ids: Sequence[str],
     mastery_threshold: float,
 ) -> tuple[Mode, list[str]]:
-    """Select coaching mode and needs_help_steps per BUILD_PLAN 19.2."""
+    """Select coaching mode and needs_help_steps."""
     if not step_ids:
         return Mode.full, []
     values = {s: p_by_step.get(s, P_L0) for s in step_ids}
@@ -81,7 +81,7 @@ def check_credential_eligibility(
     recent_runs: Sequence[RunRecord],
     policy: CredentialPolicy,
 ) -> tuple[bool, list[str]]:
-    """Evaluate BUILD_PLAN 19.3 criteria 1-3 and return (eligible, unmet_reasons)."""
+    """Evaluate criteria 1-3 and return (eligible, unmet_reasons)."""
     reasons: list[str] = []
     min_p = min((p_by_step.get(s, P_L0) for s in step_ids), default=0.0)
     if min_p < policy.mastery_threshold:

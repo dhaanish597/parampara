@@ -1,4 +1,4 @@
-"""Structured API errors using the generated ApiError contract (BUILD_PLAN 12.1)."""
+"""Structured API errors using the generated ApiError contract."""
 
 from __future__ import annotations
 

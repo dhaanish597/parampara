@@ -1,4 +1,4 @@
-"""Idempotent full demo seed for Parampara (BUILD_PLAN 11.5, T-048)."""
+"""Idempotent full demo seed for Parampara."""
 
 from __future__ import annotations
 
@@ -241,7 +241,7 @@ def _seed_licence_and_payout(cur: Any) -> None:
 
 
 def seed(database_url: str) -> None:
-    """Apply full idempotent demo seed (BUILD_PLAN 11.5)."""
+    """Apply full idempotent demo seed."""
     with psycopg.connect(database_url, autocommit=False) as conn, conn.cursor() as cur:
         _seed_orgs_and_users(cur)
         _seed_skill_and_sessions(cur)

@@ -44,7 +44,7 @@ const DARK_PROFILE: PartProfile = {
   dark: true,
 };
 
-describe("colour (BUILD_PLAN 17.2–17.3)", () => {
+describe("colour", () => {
   it("converts primary RGB colours to HSV", () => {
     expect(rgbToHsv(255, 0, 0)).toEqual({ h: 0, s: 1, v: 1 });
     expect(rgbToHsv(0, 255, 0)).toEqual({ h: 120, s: 1, v: 1 });

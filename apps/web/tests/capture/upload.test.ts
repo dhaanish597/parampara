@@ -4,7 +4,7 @@ import { putClipBlob, UploadFailedError } from "@/lib/capture/upload";
 
 const BLOB = new Blob(["x"], { type: "video/webm" });
 
-describe("putClipBlob (BUILD_PLAN 25.2)", () => {
+describe("putClipBlob", () => {
   it("resolves when the signed URL accepts the upload", async () => {
     const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
     await expect(putClipBlob("https://signed.example/put", BLOB, "video/webm", fetchFn)).resolves.toBeUndefined();

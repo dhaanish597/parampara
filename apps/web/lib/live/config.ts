@@ -1,5 +1,5 @@
 /**
- * Live API configuration (BUILD_PLAN 8.1, 16.1, 16.6).
+ * Live API configuration.
  * This is the ONLY TypeScript module allowed to contain the Live model ID.
  */
 

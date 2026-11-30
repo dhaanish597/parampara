@@ -1,4 +1,4 @@
-"""Helper utilities for LLM gateway config, routing, and cost estimation (BUILD_PLAN 13.1)."""
+"""Helper utilities for LLM gateway config, routing, and cost estimation."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ USER_DATA_RULE = (
 
 
 def wrap_user_text(text: str) -> str:
-    """Wrap untrusted user text as data to mitigate prompt injection (BUILD_PLAN 13.1)."""
+    """Wrap untrusted user text as data to mitigate prompt injection."""
     return f"<<<USER_TEXT\n{text}\nUSER_TEXT>>>"
 
 

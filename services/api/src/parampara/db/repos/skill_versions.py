@@ -1,6 +1,6 @@
-"""Plain-SQL repository for skill_versions (BUILD_PLAN 11.1 & 31.4).
+"""Plain-SQL repository for skill_versions.
 
-Exemplar repository: plain SQL with psycopg 3, typed dataclasses, no ORM.
+Repository: plain SQL with psycopg 3, typed dataclasses, no ORM.
 """
 
 from __future__ import annotations

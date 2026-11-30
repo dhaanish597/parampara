@@ -1,4 +1,4 @@
-"""FastAPI auth and role-checking dependencies (BUILD_PLAN 12.1)."""
+"""FastAPI auth and role-checking dependencies."""
 
 from __future__ import annotations
 

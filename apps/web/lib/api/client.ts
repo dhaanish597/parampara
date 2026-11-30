@@ -1,4 +1,4 @@
-/** Typed API client (BUILD_PLAN 12, T-012 AC3): generated OpenAPI paths + bearer auth. */
+/** Typed API client: generated OpenAPI paths + bearer auth. */
 import createClient from "openapi-fetch";
 import type { Middleware } from "openapi-fetch";
 

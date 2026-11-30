@@ -1,4 +1,4 @@
-"""Tests for tacit interviewer routes and prompt builder (BUILD_PLAN 15, T-028)."""
+"""Tests for tacit interviewer routes and prompt builder."""
 
 from __future__ import annotations
 

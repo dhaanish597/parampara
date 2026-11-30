@@ -56,7 +56,7 @@ function redFrame(w: number, h: number): FrameBuffer {
   return { width: w, height: h, data };
 }
 
-describe("createEdgeEngine (BUILD_PLAN 17.1 & 17.4)", () => {
+describe("createEdgeEngine", () => {
   it("emits risk on phase near N and lowers input width when fps drops below 10", () => {
     const patch = redFrame(20, 20);
     const cal: Calibration = {

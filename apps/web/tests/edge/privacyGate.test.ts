@@ -4,7 +4,7 @@ import { scanFacesForUpload } from "@/lib/edge/privacyGate";
 
 const FACE = { x: 0.4, y: 0.1, width: 0.2, height: 0.2 };
 
-describe("scanFacesForUpload (BUILD_PLAN 17.1 and 27)", () => {
+describe("scanFacesForUpload", () => {
   it("fails closed when the detector has not loaded", () => {
     expect(scanFacesForUpload(null, {}, 1)).toEqual({ ok: false, reason: "not_ready" });
   });

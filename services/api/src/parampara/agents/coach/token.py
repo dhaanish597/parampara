@@ -1,6 +1,6 @@
-"""Single-use Gemini Live ephemeral token minter (BUILD_PLAN 16.2 & T-003).
+"""Single-use Gemini Live ephemeral token minter.
 
-This is the only module besides agents/llm.py permitted to import google.genai (AGENTS.md).
+This is the only module besides agents/llm.py permitted to import google.genai.
 """
 
 from __future__ import annotations

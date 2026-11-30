@@ -1,4 +1,4 @@
-/** Incremental Server-Sent Events parser for /v1/traces/stream (BUILD_PLAN 12.1, 26). Pure. */
+/** Incremental Server-Sent Events parser for /v1/traces/stream. Pure. */
 import type { TraceEvent } from "@parampara/contracts";
 
 export interface SseMessage {

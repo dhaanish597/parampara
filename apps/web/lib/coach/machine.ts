@@ -1,7 +1,7 @@
 /**
  * Pure Coach state machine integrating two-key step verification,
  * event batching, and Live / scripted fallback transitions
- * (BUILD_PLAN 16.7, 18.1-18.3, T-015).
+ *.
  */
 
 import type {

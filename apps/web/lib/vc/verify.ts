@@ -1,5 +1,5 @@
 /**
- * Pure W3C Data Integrity eddsa-jcs-2022 credential verifier (BUILD_PLAN 20.2, T-033).
+ * Pure W3C Data Integrity eddsa-jcs-2022 credential verifier.
  * Uses @noble/ed25519, RFC 8785 JCS (canonicalize), bs58, and SubtleCrypto SHA-256.
  * Runs identically in browser and Node 22 vitest with zero DOM APIs.
  */

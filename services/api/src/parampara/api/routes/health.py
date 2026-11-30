@@ -1,4 +1,4 @@
-"""Public health, DID document, and admin usage routes (BUILD_PLAN 12.2 & 20.1)."""
+"""Public health, DID document, and admin usage routes."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-# Render blueprint for the Parampara API + worker (BUILD_PLAN 30.2, CR-001).
+# Render blueprint for the Parampara API + worker.
 # Secrets use sync: false, so Render asks for them in the dashboard. No real values here.
 services:
   - type: web

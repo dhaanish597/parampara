@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Public Proof-of-Skill verification page `/verify/[id]` (BUILD_PLAN 20.5, T-033).
+ * Public Proof-of-Skill verification page `/verify/[id]`.
  * No login required. Verifies the Ed25519 Data Integrity proof in the browser
  * and includes the one-tap tamper test button.
  */

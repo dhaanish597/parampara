@@ -122,7 +122,7 @@ function useCoachRefs(session: SessionStartResponse): CoachRefs {
       onDuckEnd: () => speaker.current.setDucked(false),
     }),
   );
-  return {
+  const refs: CoachRefs = {
     video: useRef<HTMLVideoElement | null>(null),
     machine: useRef(createCoachMachine(session.session_id, session.skill_graph, session.mode)),
     engine: useRef<EdgeEngineHandle | null>(null),
@@ -135,6 +135,9 @@ function useCoachRefs(session: SessionStartResponse): CoachRefs {
     speaker,
     hazardAudio,
   };
+  // One identity for the whole session: the lifecycle effect depends on it.
+  const [stableRefs] = useState(refs);
+  return stableRefs;
 }
 
 function useCoachLifecycle(api: ApiClient, sessionId: string, refs: CoachRefs, sync: () => void): void {

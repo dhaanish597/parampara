@@ -121,7 +121,7 @@ Use a phone on mobile data.
 - `make check` and `make test-e2e` green on the tagged commit; `git tag v1.0-submission`.
 - `pg_dump "$DATABASE_URL" > backup-$(date +%F).sql` and keep it out of the repo.
 - Refresh `evals/EVAL_REPORT.md` (`make eval`) and `docs/USAGE.md` (`make usage`) against the production database.
-- Fill `<LIVE_URL>` in `README.md`.
+- Fill `https://parampara-skill.vercel.app` in `README.md`.
 
 ## 8. Local demo for the video
 

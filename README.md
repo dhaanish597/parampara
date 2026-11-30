@@ -4,7 +4,7 @@
 
 BUILD 2036, TiE Global Summit 2026. **Frontier 04.**
 
-Live app: `<LIVE_URL>` | Demo video: `<VIDEO_URL>`
+Live app: https://parampara-skill.vercel.app | Demo video: `<VIDEO_URL>`
 
 ## The problem
 
@@ -24,7 +24,7 @@ The design rule: agents perceive, reason and talk; deterministic tools measure, 
 
 ## Try it in 60 seconds (judges)
 
-Open `<LIVE_URL>` on a phone (the free API tier may need about 30 seconds to wake the first time).
+Open `https://parampara-skill.vercel.app` on a phone (the free API tier may need about 30 seconds to wake the first time).
 
 1. Tap **Try as judge**. No sign-up.
 2. **Skills**: open the seeded skill, 3-way terminal block wiring.

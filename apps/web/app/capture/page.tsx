@@ -13,11 +13,12 @@ import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { createClip, createSkill, finalizeClip, startCompile } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { putClipBlob, UploadFailedError } from "@/lib/capture/upload";
 import { primaryOrgId } from "@/lib/auth/roles";
 import { startBlurLoop, type BlurLoopHandle } from "@/lib/edge/blurLoop";
 import { openCamera } from "@/lib/edge/camera";
 import { loadVisionDetectors, type VisionDetectors } from "@/lib/edge/mediapipe";
-import { createCanvasRecorder, type CanvasRecorderHandle } from "@/lib/edge/recorder";
+import { createCanvasRecorder, type CanvasRecorderHandle, type RecordedClip } from "@/lib/edge/recorder";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 export default function CapturePage() {
@@ -30,6 +31,7 @@ export default function CapturePage() {
   const streamRef = useRef<MediaStream | null>(null);
   const loopRef = useRef<BlurLoopHandle | null>(null);
   const detRef = useRef<VisionDetectors | null>(null);
+  const pendingRef = useRef<RecordedClip | null>(null);
 
   const [slug, setSlug] = useState("terminal-wiring");
   const [recording, setRecording] = useState(false);
@@ -38,6 +40,7 @@ export default function CapturePage() {
   const [clipId, setClipId] = useState<string | null>(null);
   const [runId, setRunId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
 
   useEffect(() => {
     if (!recording) return;
@@ -82,24 +85,16 @@ export default function CapturePage() {
     }
   }
 
-  async function handleStop(): Promise<void> {
-    setRecording(false);
-    loopRef.current?.stop();
-    const rec = recorderRef.current;
-    if (!rec || !orgId) return;
+  async function uploadPending(): Promise<void> {
+    const recorded = pendingRef.current;
+    if (!recorded || !orgId) return;
     setBusy("uploading");
+    setError(null);
+    setCanRetry(false);
     try {
-      const recorded = await rec.stop();
-      const created = await createClip(api, {
-        kind: "demo",
-        mime: recorded.mimeType.split(";")[0] || "video/webm",
-        org_id: orgId,
-      });
-      await fetch(created.signed_url, {
-        method: "PUT",
-        headers: { "Content-Type": recorded.mimeType },
-        body: recorded.blob,
-      }).catch(() => undefined);
+      const mime = recorded.mimeType.split(";")[0] || "video/webm";
+      const created = await createClip(api, { kind: "demo", mime, org_id: orgId });
+      await putClipBlob(created.signed_url, recorded.blob, recorded.mimeType);
       await finalizeClip(api, created.clip_id, {
         blurred: true,
         duration_ms: recorded.durationMs,
@@ -107,12 +102,28 @@ export default function CapturePage() {
         height: 360,
         fps: 30,
       });
+      pendingRef.current = null;
       setClipId(created.clip_id);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("error.generic"));
+      setError(err instanceof UploadFailedError ? t("capture.uploadFailed") : err instanceof Error ? err.message : t("error.generic"));
+      setCanRetry(true);
     } finally {
       setBusy(null);
     }
+  }
+
+  async function handleStop(): Promise<void> {
+    setRecording(false);
+    loopRef.current?.stop();
+    const rec = recorderRef.current;
+    if (!rec || !orgId) return;
+    try {
+      pendingRef.current = await rec.stop();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("error.generic"));
+      return;
+    }
+    await uploadPending();
   }
 
   async function handleCompile(): Promise<void> {
@@ -175,6 +186,11 @@ export default function CapturePage() {
           ) : null}
           {busy === "uploading" ? <p role="status" className="text-ink-soft">{t("capture.uploading")}</p> : null}
           {error ? <p role="alert" className="font-medium text-danger">{error}</p> : null}
+          {canRetry && busy === null ? (
+            <Button size="lg" variant="secondary" onClick={() => void uploadPending()}>
+              {t("capture.retryUpload")}
+            </Button>
+          ) : null}
           {runId ? (
             <LinkButton href={`/skills/${runId}/review`} variant="secondary" size="lg">
               <Icon name="arrow" size={20} />

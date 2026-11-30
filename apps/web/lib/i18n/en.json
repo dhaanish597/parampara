@@ -128,6 +128,8 @@
   "capture.uploading": "Uploading blurred clip…",
   "capture.compileButton": "Compile Skill Graph",
   "capture.compiling": "Compiling…",
+  "capture.uploadFailed": "Upload failed. Your blurred recording is still on this phone. Check the connection and try again.",
+  "capture.retryUpload": "Retry upload",
   "capture.blurUnavailable": "The face-blur model failed to load. Recording is disabled for privacy; reload the page.",
   "capture.openReview": "Open review",
   "review.title": "Review Skill Graph",

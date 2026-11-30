@@ -3,5 +3,6 @@ packages:
   - "packages/*"
 allowBuilds:
   esbuild: true
+  protobufjs: false
 overrides:
   rollup: npm:@rollup/wasm-node

@@ -4,7 +4,7 @@
 
 BUILD 2036, TiE Global Summit 2026. **Frontier 04.**
 
-Live app: https://parampara-skill.vercel.app | Demo video: `<VIDEO_URL>`
+Live app: https://parampara-skill.vercel.app <!-- demo video link goes here -->
 
 ## The problem
 

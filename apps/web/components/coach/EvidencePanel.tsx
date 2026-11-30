@@ -8,6 +8,7 @@ import { useState } from "react";
 import type { VerifierVerdict } from "@parampara/contracts";
 
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import type { ChipStatus } from "@/lib/coach/machine";
 import { useT } from "@/lib/i18n/I18nProvider";
 
@@ -21,9 +22,9 @@ export interface EvidencePanelProps {
 
 const CHIP_STYLES: Record<ChipStatus, string> = {
   waiting: "border-line bg-surface text-ink-soft",
-  pass: "border-ok bg-ok-soft text-ok",
-  fail: "border-danger bg-danger-soft text-danger",
-  unavailable: "border-warn bg-warn-soft text-warn",
+  pass: "border-ok/50 bg-ok-soft text-ok",
+  fail: "border-danger/50 bg-danger-soft text-danger",
+  unavailable: "border-warn/50 bg-warn-soft text-warn",
 };
 
 function PredicateList({ verdict }: { verdict: VerifierVerdict }) {
@@ -48,7 +49,7 @@ export function EvidencePanel({
   const { t } = useT();
   const [expanded, setExpanded] = useState(false);
   return (
-    <section aria-label={t("evidence.title")} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
+    <section aria-label={t("evidence.title")} className="flex flex-col gap-2 rounded-[1.25rem] border border-line bg-surface p-3 shadow-card">
       <div className="grid grid-cols-2 gap-2">
         <div className={`flex min-h-touch items-center justify-between rounded-xl border px-3 py-2 text-sm font-medium ${CHIP_STYLES[phoneCheck]}`}>
           <span>{t("evidence.phoneCheck")}</span>
@@ -61,7 +62,7 @@ export function EvidencePanel({
           className={`flex min-h-touch items-center justify-between rounded-xl border px-3 py-2 text-sm font-medium ${CHIP_STYLES[aiCheck]}`}
         >
           <span>{t("evidence.aiCheck")}</span>
-          <span>{t(`evidence.status.${aiCheck}`)}</span>
+          <span className="flex items-center gap-1">{t(`evidence.status.${aiCheck}`)}<Icon name="chevron" size={14} className={expanded ? "rotate-90" : ""} /></span>
         </button>
       </div>
       {expanded && verdict ? <PredicateList verdict={verdict} /> : null}

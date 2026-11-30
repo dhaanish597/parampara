@@ -3,11 +3,14 @@
 /**
  * Robotics Lab Data Room page `/lab` (BUILD_PLAN 23.4 & 25.2, T-043).
  */
-import Link from "next/link";
 import { useCallback, useState } from "react";
 import type { Dataset } from "@parampara/contracts";
 
-import { Button } from "@/components/ui/Button";
+import { DatasetCard } from "@/components/lab/DatasetCard";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
 import { listDatasets, purchaseLicence } from "@/lib/api/endpoints";
 import { useApiQuery } from "@/lib/api/useApiQuery";
@@ -28,7 +31,7 @@ export default function LabDataRoomPage() {
 
   if (state.kind === "loading") return <LoadingState label="skills.loading" />;
   if (state.kind === "error") return <ErrorState error={state.error} onRetry={reload} />;
-  if (!state.data || state.data.length === 0) return <EmptyState label="lab.empty" />;
+  if (!state.data || state.data.length === 0) return <EmptyState icon="database" label="lab.empty" />;
 
   async function handleLicense(ds: Dataset): Promise<void> {
     if (!orgId) return;
@@ -54,47 +57,45 @@ export default function LabDataRoomPage() {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-h1 font-semibold">{t("lab.title")}</h1>
-      <p className="text-xs text-ink-soft">{t("lab.fixedTerms")}</p>
+    <section className="flex flex-col gap-5">
+      <PageHeader
+        icon="lab"
+        title={t("lab.title")}
+        subtitle={t("lab.subtitle")}
+        chips={<Badge tone="saffron" icon="alert" size="md">{t("wallet.testBadge")}</Badge>}
+      />
+      <Card tone="soft" className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <p className="flex items-start gap-3 text-ink-soft">
+          <Icon name="lock" size={20} className="mt-1 shrink-0 text-accent" />
+          {t("lab.fixedTerms")}
+        </p>
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span className="font-medium text-ink-soft">{t("lab.priceLabel")}</span>
+          <input
+            type="number"
+            min={1}
+            value={priceRupees}
+            onChange={(e) => setPriceRupees(e.target.value)}
+            className="min-h-touch w-full rounded-xl border border-line bg-surface px-4 font-mono lg:w-48"
+          />
+        </label>
+      </Card>
       {watermark ? (
-        <div className="rounded-xl border border-ok bg-ok-soft p-3 text-sm text-ok">
+        <div role="status" className="flex items-center gap-3 rounded-2xl border border-ok/40 bg-ok-soft p-4 font-semibold text-ok">
+          <Icon name="check" />
           {t("lab.licensedBanner", { watermark })}
         </div>
       ) : null}
-      {error ? <p className="text-sm text-danger">{error}</p> : null}
-      <label className="flex flex-col gap-1 text-xs">
-        <span className="text-ink-soft">{t("lab.priceLabel")}</span>
-        <input
-          type="number"
-          min={1}
-          value={priceRupees}
-          onChange={(e) => setPriceRupees(e.target.value)}
-          className="w-40 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-sm"
-        />
-      </label>
-      <div className="flex flex-col gap-3">
+      {error ? <p role="alert" className="font-medium text-danger">{error}</p> : null}
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {state.data.map((ds) => (
-          <article key={ds.id} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
-            <header className="flex items-center justify-between">
-              <h2 className="font-semibold">{ds.name}</h2>
-              <span className="rounded bg-surface-soft px-2 py-0.5 text-xs">{ds.scope}</span>
-            </header>
-            <p className="text-xs text-ink-soft">
-              {ds.episode_count} episodes · {ds.hours}h · {ds.format}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href={`/datasets/${ds.id}`}
-                className="inline-flex min-h-touch items-center rounded-xl border border-line px-3 py-1.5 text-xs font-medium"
-              >
-                {t("lab.viewEpisodes")}
-              </Link>
-              <Button disabled={busyId !== null || !orgId} onClick={() => void handleLicense(ds)}>
-                {t("lab.licenseButton")}
-              </Button>
-            </div>
-          </article>
+          <DatasetCard
+            key={ds.id}
+            dataset={ds}
+            busy={busyId === ds.id}
+            disabled={busyId !== null || !orgId}
+            onLicense={() => void handleLicense(ds)}
+          />
         ))}
       </div>
     </section>

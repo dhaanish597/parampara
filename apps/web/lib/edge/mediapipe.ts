@@ -13,6 +13,8 @@ export interface FaceBox {
 }
 
 export interface VisionDetectors {
+  /** False when the models failed to load and every detector is a no-op. */
+  readonly available: boolean;
   detectHands(source: HTMLVideoElement | HTMLCanvasElement, tsMs: number): HandInput[];
   detectFaces(source: HTMLVideoElement | HTMLCanvasElement, tsMs: number): FaceBox[];
   close(): void;
@@ -25,7 +27,7 @@ const FACE_MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
 
 function noopDetectors(): VisionDetectors {
-  return { detectHands: () => [], detectFaces: () => [], close: () => undefined };
+  return { available: false, detectHands: () => [], detectFaces: () => [], close: () => undefined };
 }
 
 function mapHandResults(result: {
@@ -86,6 +88,7 @@ export async function loadVisionDetectors(): Promise<VisionDetectors> {
     const hand = await makeHand("GPU").catch(() => makeHand("CPU"));
     const face = await makeFace("GPU").catch(() => makeFace("CPU"));
     return {
+      available: true,
       detectHands(source, tsMs) {
         return mapHandResults(hand.detectForVideo(source, tsMs));
       },

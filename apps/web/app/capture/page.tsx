@@ -4,15 +4,19 @@
  * Master demonstration capture page `/capture` (BUILD_PLAN 25.2, T-024).
  * Records with on-device face blur, uploads to signed URL, finalizes, and starts compile.
  */
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { createClip, createSkill, finalizeClip, startCompile } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { primaryOrgId } from "@/lib/auth/roles";
-import { drawBlurredFrame } from "@/lib/edge/blur";
+import { startBlurLoop, type BlurLoopHandle } from "@/lib/edge/blurLoop";
 import { openCamera } from "@/lib/edge/camera";
+import { loadVisionDetectors, type VisionDetectors } from "@/lib/edge/mediapipe";
 import { createCanvasRecorder, type CanvasRecorderHandle } from "@/lib/edge/recorder";
 import { useT } from "@/lib/i18n/I18nProvider";
 
@@ -24,7 +28,8 @@ export default function CapturePage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const recorderRef = useRef<CanvasRecorderHandle | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const rafRef = useRef<number | null>(null);
+  const loopRef = useRef<BlurLoopHandle | null>(null);
+  const detRef = useRef<VisionDetectors | null>(null);
 
   const [slug, setSlug] = useState("terminal-wiring");
   const [recording, setRecording] = useState(false);
@@ -42,7 +47,8 @@ export default function CapturePage() {
 
   useEffect(
     () => () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      loopRef.current?.stop();
+      detRef.current?.close();
       streamRef.current?.getTracks().forEach((tr) => tr.stop());
     },
     [],
@@ -54,16 +60,18 @@ export default function CapturePage() {
       const video = videoRef.current;
       const canvas = canvasRef.current;
       if (!video || !canvas) return;
+      // Never record without a working face detector: unblurred video must not exist.
+      const detectors = await loadVisionDetectors();
+      if (!detectors.available) {
+        setError(t("capture.blurUnavailable"));
+        return;
+      }
+      detRef.current = detectors;
       const handle = await openCamera(video);
       streamRef.current = handle.stream;
       canvas.width = 640;
       canvas.height = 360;
-      const ctx = canvas.getContext("2d");
-      const loop = () => {
-        if (ctx) drawBlurredFrame(ctx, video, [], canvas.width, canvas.height);
-        rafRef.current = requestAnimationFrame(loop);
-      };
-      loop();
+      loopRef.current = startBlurLoop(video, canvas, detectors);
       const rec = createCanvasRecorder(canvas, handle.stream);
       recorderRef.current = rec;
       setSeconds(0);
@@ -76,7 +84,7 @@ export default function CapturePage() {
 
   async function handleStop(): Promise<void> {
     setRecording(false);
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    loopRef.current?.stop();
     const rec = recorderRef.current;
     if (!rec || !orgId) return;
     setBusy("uploading");
@@ -123,56 +131,58 @@ export default function CapturePage() {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <header className="flex items-center justify-between">
-        <h1 className="text-h1 font-semibold">{t("capture.title")}</h1>
-        <span className="rounded bg-ok-soft px-2 py-0.5 text-xs font-semibold text-ok">
-          {t("capture.blurBadge")}
-        </span>
-      </header>
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-black">
-        <video ref={videoRef} playsInline muted className="hidden" />
-        <canvas ref={canvasRef} className="aspect-video w-full" />
-        {recording ? (
-          <span className="absolute right-3 top-3 rounded bg-danger px-2 py-0.5 font-mono text-xs text-white">
-            REC {seconds}s
-          </span>
-        ) : null}
+    <section className="flex flex-col gap-5">
+      <PageHeader
+        icon="capture"
+        title={t("capture.title")}
+        subtitle={t("capture.subtitle")}
+        chips={<Badge tone="ok" icon="eye" size="md">{t("capture.blurBadge")}</Badge>}
+      />
+      <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div className="bg-lattice-light relative overflow-hidden rounded-[1.5rem] bg-black shadow-lift">
+          <video ref={videoRef} playsInline muted className="hidden" />
+          <canvas ref={canvasRef} className="aspect-video w-full" />
+          {recording ? (
+            <span className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-danger px-3 py-1 font-mono text-sm font-semibold text-white">
+              <span className="animate-beacon size-2.5 rounded-full bg-white" />
+              REC {seconds}s
+            </span>
+          ) : null}
+        </div>
+        <Card className="flex flex-col gap-4">
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-ink-soft">{t("capture.slugLabel")}</span>
+            <input
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              className="min-h-touch rounded-xl border border-line bg-bg px-4"
+            />
+          </label>
+          {!recording ? (
+            <Button size="lg" disabled={busy !== null} onClick={() => void handleStart()}>
+              <Icon name="capture" size={20} />
+              {t("capture.startRecord")}
+            </Button>
+          ) : (
+            <Button size="lg" variant="danger" onClick={() => void handleStop()}>
+              {t("capture.stopRecord")}
+            </Button>
+          )}
+          {clipId ? (
+            <Button size="lg" loading={busy === "compiling"} disabled={busy !== null} onClick={() => void handleCompile()}>
+              {busy === "compiling" ? t("capture.compiling") : t("capture.compileButton")}
+            </Button>
+          ) : null}
+          {busy === "uploading" ? <p role="status" className="text-ink-soft">{t("capture.uploading")}</p> : null}
+          {error ? <p role="alert" className="font-medium text-danger">{error}</p> : null}
+          {runId ? (
+            <LinkButton href={`/skills/${runId}/review`} variant="secondary" size="lg">
+              <Icon name="arrow" size={20} />
+              {t("capture.openReview")}
+            </LinkButton>
+          ) : null}
+        </Card>
       </div>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-ink-soft">{t("capture.slugLabel")}</span>
-        <input
-          value={slug}
-          onChange={(e) => setSlug(e.target.value)}
-          className="rounded-xl border border-line bg-surface px-3 py-2 text-sm"
-        />
-      </label>
-      <div className="flex flex-wrap gap-2">
-        {!recording ? (
-          <Button disabled={busy !== null} onClick={() => void handleStart()}>
-            {t("capture.startRecord")}
-          </Button>
-        ) : (
-          <Button variant="secondary" onClick={() => void handleStop()}>
-            {t("capture.stopRecord")}
-          </Button>
-        )}
-        {clipId ? (
-          <Button disabled={busy !== null} onClick={() => void handleCompile()}>
-            {busy === "compiling" ? t("capture.compiling") : t("capture.compileButton")}
-          </Button>
-        ) : null}
-      </div>
-      {busy === "uploading" ? <p className="text-sm text-ink-soft">{t("capture.uploading")}</p> : null}
-      {error ? <p className="text-sm text-danger">{error}</p> : null}
-      {runId ? (
-        <Link
-          href={`/skills/${runId}/review`}
-          className="inline-flex min-h-touch items-center justify-center rounded-xl bg-accent px-4 py-2 font-medium text-white"
-        >
-          {t("capture.openReview")}
-        </Link>
-      ) : null}
     </section>
   );
 }

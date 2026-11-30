@@ -7,6 +7,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
+import { EpisodeViewer } from "@/components/datasets/EpisodeViewer";
+import { Badge } from "@/components/ui/Badge";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
 import {
   getDatasetDetail,
@@ -52,49 +56,39 @@ export default function DatasetDetailPage() {
 
   return (
     <section className="flex flex-col gap-5">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-h1 font-semibold">{dataset.name}</h1>
-        <p className="text-sm text-ink-soft">
-          {dataset.format} · {dataset.scope} · {dataset.episode_count} episodes · {dataset.hours}h
-        </p>
-      </header>
-      <div className="flex flex-wrap gap-2">
+      <PageHeader
+        icon="database"
+        title={dataset.name}
+        subtitle={`${dataset.format} · ${dataset.episode_count} episodes · ${dataset.hours}h`}
+        chips={<Badge tone="ok" icon="check" size="md">{t(`wallet.scope.${dataset.scope}`)}</Badge>}
+      />
+      <div role="group" className="flex flex-wrap gap-2">
         {episodes.map((ep) => (
           <button
             key={ep.episode_index}
             type="button"
+            aria-pressed={selectedIdx === ep.episode_index}
             onClick={() => setSelectedIdx(ep.episode_index)}
-            className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${selectedIdx === ep.episode_index ? "border-accent bg-accent text-white" : "border-line bg-surface"}`}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors ${selectedIdx === ep.episode_index ? "border-accent bg-accent text-white shadow-crisp" : "border-line bg-surface hover:bg-accent-soft/60"}`}
           >
             #{ep.episode_index} · {ep.contributor_pseudonym} ({Math.round(ep.quality * 100)}%)
           </button>
         ))}
       </div>
       {activeEp ? (
-        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 text-sm">
-          <h2 className="font-semibold">{t("dataset.viewerHeading")}</h2>
-          <p className="text-xs text-ink-soft">{activeEp.language_instruction}</p>
-          <div className="flex h-40 items-center justify-center rounded-xl bg-black/90 text-xs text-white">
-            {t("dataset.skeletonPlaceholder")} ({activeEp.steps} steps · {activeEp.errors} err · {activeEp.corrections} corr)
-          </div>
-          {preview && preview.segments.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5 text-xs">
-              {preview.segments.map((seg, idx) => (
-                <span
-                  key={`${seg.t_ms}-${idx}`}
-                  className={`rounded px-2 py-0.5 ${seg.type === "risk" ? "bg-danger-soft text-danger" : "bg-surface-soft text-ink-soft"}`}
-                >
-                  {(seg.t_ms / 1000).toFixed(1)}s {seg.step_id ?? ""} {seg.type}
-                </span>
-              ))}
-            </div>
-          ) : null}
-        </div>
+        <Card className="flex flex-col gap-3">
+          <CardTitle icon="eye">{t("dataset.viewerHeading")}</CardTitle>
+          <p className="text-ink-soft">{activeEp.language_instruction}</p>
+          <EpisodeViewer key={activeEp.episode_index} preview={preview} fallbackDurationMs={activeEp.duration_ms} />
+          <p className="text-sm font-medium text-ink-soft">
+            {activeEp.steps} steps · {activeEp.errors} err · {activeEp.corrections} corr
+          </p>
+        </Card>
       ) : null}
-      <article className="whitespace-pre-wrap rounded-2xl border border-line bg-surface p-4 text-xs">
-        <h2 className="mb-2 text-sm font-semibold">{t("dataset.cardHeading")}</h2>
-        {data_card_md}
-      </article>
+      <Card as="article">
+        <CardTitle icon="database">{t("dataset.cardHeading")}</CardTitle>
+        <div className="whitespace-pre-wrap text-sm text-ink-soft">{data_card_md}</div>
+      </Card>
     </section>
   );
 }

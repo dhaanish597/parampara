@@ -1201,9 +1201,13 @@ export interface components {
         /** EpisodePreviewResponse */
         EpisodePreviewResponse: {
             /** Video Url */
-            video_url: string;
+            video_url?: string | null;
             /** Keypoints Url */
-            keypoints_url: string;
+            keypoints_url?: string | null;
+            /** Duration Ms */
+            duration_ms?: number | null;
+            /** Is Demo */
+            is_demo?: boolean;
             /** Segments */
             segments: {
                 [key: string]: unknown;

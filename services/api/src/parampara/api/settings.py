@@ -8,6 +8,7 @@ from __future__ import annotations
 import base64
 import os
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import field_validator, model_validator
@@ -24,9 +25,13 @@ DEFAULT_DEMO_ORG_ID = "10000000-0000-4000-8000-000000000002"
 _EPHEMERAL_LOCAL_SEED_B64 = base64.b64encode(os.urandom(32)).decode("ascii")
 
 
+# services/api/.env, found from this file so scripts run from any directory load it.
+_API_ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_API_ENV_FILE,
         env_file_encoding="utf-8",
         extra="ignore",
     )

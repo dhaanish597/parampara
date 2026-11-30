@@ -19,6 +19,7 @@ import { pickText, type Locale } from "@/lib/i18n/translate";
 import { createLiveClient, type LiveClientHandle } from "@/lib/live/client";
 import { EVENT_BATCH_INTERVAL_MS, LIVE_FRAME_INTERVAL_MS } from "@/lib/live/config";
 import { captureLetterboxedJpegBase64, captureVerifyFrameBase64 } from "@/lib/live/frames";
+import { startMic, type MicHandle } from "@/lib/live/mic";
 import { createLiveSpeaker, type LiveSpeaker } from "@/lib/live/speaker";
 import { handleCoachToolCall } from "@/lib/live/tools";
 
@@ -27,6 +28,8 @@ interface CoachRefs {
   machine: React.RefObject<CoachMachine>;
   engine: React.RefObject<EdgeEngineHandle | null>;
   live: React.RefObject<LiveClientHandle | null>;
+  mic: React.RefObject<MicHandle | null>;
+  micMuted: React.RefObject<boolean>;
   cam: React.RefObject<CameraHandle | null>;
   det: React.RefObject<VisionDetectors | null>;
   startMs: React.RefObject<number>;
@@ -124,6 +127,8 @@ function useCoachRefs(session: SessionStartResponse): CoachRefs {
     machine: useRef(createCoachMachine(session.session_id, session.skill_graph, session.mode)),
     engine: useRef<EdgeEngineHandle | null>(null),
     live: useRef<LiveClientHandle | null>(null),
+    mic: useRef<MicHandle | null>(null),
+    micMuted: useRef(false),
     cam: useRef<CameraHandle | null>(null),
     det: useRef<VisionDetectors | null>(null),
     startMs: useRef<number>(Date.now()),
@@ -150,6 +155,8 @@ function useCoachLifecycle(api: ApiClient, sessionId: string, refs: CoachRefs, s
       active = false;
       clearInterval(batchId);
       refs.engine.current?.stop();
+      refs.mic.current?.stop();
+      refs.mic.current = null;
       refs.live.current?.close();
       refs.cam.current?.stop();
       refs.det.current?.close();
@@ -185,6 +192,8 @@ async function finishCoachingRun(
   setSummary: (s: SessionSummary) => void, sync: () => void,
 ): Promise<void> {
   refs.engine.current?.stop();
+  refs.mic.current?.stop();
+  refs.mic.current = null;
   refs.live.current?.close();
   await appendSessionEvents(api, sessionId, refs.machine.current.drainEvents()).catch(() => undefined);
   const res = await completeSession(api, sessionId, {
@@ -193,6 +202,15 @@ async function finishCoachingRun(
   if (res) setSummary(res);
   refs.machine.current.setPhase(status === "completed" ? "SUMMARY" : "ABORTED");
   sync();
+}
+
+function attachMic(refs: CoachRefs): void {
+  void startMic((b64) => refs.live.current?.sendPcm16k(b64)).then((mic) => {
+    if (!mic) return;
+    mic.setMuted(refs.micMuted.current);
+    if (refs.machine.current.getSnapshot().phase === "COACHING") refs.mic.current = mic;
+    else mic.stop();
+  });
 }
 
 async function beginCoachingRun(
@@ -210,11 +228,19 @@ async function beginCoachingRun(
   refs.engine.current.start();
   refs.live.current = buildLiveRuntime(api, session, refs, locale, setCaption, triggerVerify, sync);
   void refs.live.current.connect();
+  attachMic(refs);
   const timer = setInterval(() => {
     if (refs.machine.current.getSnapshot().phase !== "COACHING") { clearInterval(timer); return; }
     const jpg = refs.video.current ? captureLetterboxedJpegBase64(refs.video.current) : null;
     if (jpg) refs.live.current?.sendJpegFrame(jpg);
   }, LIVE_FRAME_INTERVAL_MS);
+}
+
+function applyMute(refs: CoachRefs, muted: boolean): boolean {
+  refs.speaker.current.setMuted(muted);
+  refs.micMuted.current = muted;
+  refs.mic.current?.setMuted(muted);
+  return muted;
 }
 
 export function useCoachSession(api: ApiClient, session: SessionStartResponse, locale: Locale) {
@@ -250,7 +276,7 @@ export function useCoachSession(api: ApiClient, session: SessionStartResponse, l
     sync();
     if (act.completedAll) void finishSession("completed");
   }, [finishSession, refs, sync]);
-  const toggleMute = useCallback(() => setMuted((m) => { refs.speaker.current.setMuted(!m); return !m; }), [refs.speaker]);
+  const toggleMute = useCallback(() => setMuted((m) => applyMute(refs, !m)), [refs]);
 
   return { videoRef: refs.video, snap, calibration, stats, caption, rukoText, muted, summary, startCoaching, triggerVerify, finishSession, confirmManual, toggleMute };
 }

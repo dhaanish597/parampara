@@ -5,54 +5,58 @@
  * Pins lint and critic issues at top; disables Approve while lint issues exist.
  */
 import { useCallback, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { useParams } from "next/navigation";
 import type { CompileRun, SkillGraph } from "@parampara/contracts";
 
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
 import { approveCompileRun, getCompileRun, patchCompileDraft } from "@/lib/api/endpoints";
 import { useApiQuery } from "@/lib/api/useApiQuery";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useT } from "@/lib/i18n/I18nProvider";
 
+function IssueList({ title, danger, rows }: { title: string; danger?: boolean; rows: { key: string; node: ReactNode }[] }) {
+  return (
+    <div>
+      <h2 className={`flex items-center gap-2 text-h3 ${danger ? "text-danger" : ""}`}>
+        {danger ? <Icon name="alert" size={18} /> : null}
+        {title}
+      </h2>
+      <ul className="mt-2 list-disc pl-5">
+        {rows.map((r) => <li key={r.key}>{r.node}</li>)}
+      </ul>
+    </div>
+  );
+}
+
 function IssuesPanel({ run }: { run: CompileRun }) {
   const { t } = useT();
-  const hasLint = run.lint_issues.length > 0;
-  const hasCritic = run.critic_issues.length > 0;
-  if (!hasLint && !hasCritic) {
+  if (run.lint_issues.length === 0 && run.critic_issues.length === 0) {
     return (
-      <p className="rounded-xl border border-ok bg-ok-soft px-3 py-2 text-sm text-ok">
+      <Card tone="ok" className="flex items-center gap-3 !py-4 font-semibold text-ok">
+        <Icon name="check" />
         {t("review.noIssues")}
-      </p>
+      </Card>
     );
   }
+  const lint = run.lint_issues.map((li, i) => ({
+    key: `${li.path}-${i}`,
+    node: <><span className="font-mono">{li.path}</span>: {li.message} ({li.code})</>,
+  }));
+  const critic = run.critic_issues.map((ci, i) => ({
+    key: `${ci.path}-${i}`,
+    node: <><span className="font-mono">{ci.path}</span> [{ci.severity}]: {ci.fix}</>,
+  }));
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-warn bg-warn-soft p-3 text-xs">
-      {hasLint ? (
-        <div>
-          <h2 className="font-semibold text-danger">{t("review.lintHeading")}</h2>
-          <ul className="mt-1 list-disc pl-4">
-            {run.lint_issues.map((li, i) => (
-              <li key={`${li.path}-${i}`}>
-                <span className="font-mono">{li.path}</span>: {li.message} ({li.code})
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      {hasCritic ? (
-        <div>
-          <h2 className="font-semibold">{t("review.criticHeading")}</h2>
-          <ul className="mt-1 list-disc pl-4">
-            {run.critic_issues.map((ci, i) => (
-              <li key={`${ci.path}-${i}`}>
-                <span className="font-mono">{ci.path}</span> [{ci.severity}]: {ci.fix}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </div>
+    <Card tone="saffron" className="flex flex-col gap-4 text-sm">
+      {lint.length > 0 ? <IssueList danger title={t("review.lintHeading")} rows={lint} /> : null}
+      {critic.length > 0 ? <IssueList title={t("review.criticHeading")} rows={critic} /> : null}
+    </Card>
   );
 }
 
@@ -113,45 +117,55 @@ export default function SkillReviewPage() {
   const approveDisabled = busy || !graph || run.lint_issues.length > 0;
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-h1 font-semibold">{t("review.title")}</h1>
+    <section className="flex flex-col gap-5">
+      <PageHeader
+        icon="skills"
+        title={t("review.title")}
+        subtitle={t("review.subtitle")}
+        chips={graph ? <Badge tone="accent" icon="skills" size="md">{t("skills.steps", { count: graph.steps.length })}</Badge> : null}
+      />
       {approvedVer !== null ? (
-        <p className="rounded-xl border border-ok bg-ok-soft px-3 py-2 text-sm font-medium text-ok">
+        <Card tone="ok" role="status" className="flex items-center gap-3 !py-4 font-semibold text-ok">
+          <Icon name="check" />
           {t("review.approvedBanner", { version: approvedVer })}
-        </p>
+        </Card>
       ) : null}
       <IssuesPanel run={run} />
       {graph ? (
-        <div className="flex flex-col gap-3">
+        <div className="grid gap-4 lg:grid-cols-2">
           {graph.steps.map((st, idx) => (
-            <article key={st.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3">
-              <header className="flex items-center justify-between text-sm font-semibold">
-                <span>{st.id}: {st.title.hi}</span>
-                <span className="text-xs text-ink-soft">{st.title.en}</span>
+            <Card as="article" key={st.id} className="flex flex-col gap-3">
+              <header className="flex items-start justify-between gap-3">
+                <span className="flex items-center gap-2 font-semibold">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-accent-soft font-mono text-sm text-accent-strong">{st.id}</span>
+                  {st.title.hi}
+                </span>
+                <span className="text-sm text-ink-soft">{st.title.en}</span>
               </header>
               <textarea
                 aria-label={`${st.id} hi`}
                 value={st.instruction.hi}
                 onChange={(e) => updateStep(idx, "hi", e.target.value)}
                 rows={2}
-                className="rounded-lg border border-line bg-bg p-2 text-sm"
+                className="rounded-xl border border-line bg-bg p-3"
               />
               <textarea
                 aria-label={`${st.id} en`}
                 value={st.instruction.en}
                 onChange={(e) => updateStep(idx, "en", e.target.value)}
                 rows={2}
-                className="rounded-lg border border-line bg-bg p-2 text-xs text-ink-soft"
+                className="rounded-xl border border-line bg-bg p-3 text-sm text-ink-soft"
               />
-            </article>
+            </Card>
           ))}
         </div>
       ) : null}
-      <div className="flex gap-2">
-        <Button variant="secondary" disabled={busy || !graph} onClick={() => void handleSave()}>
+      <div className="sticky bottom-20 flex flex-wrap gap-3 rounded-2xl border border-line bg-surface/95 p-3 shadow-lift backdrop-blur lg:bottom-4">
+        <Button variant="secondary" loading={busy} disabled={!graph} onClick={() => void handleSave()}>
           {t("review.saveDraft")}
         </Button>
         <Button disabled={approveDisabled} onClick={() => void handleApprove()}>
+          <Icon name="check" size={18} />
           {t("review.approveButton")}
         </Button>
       </div>

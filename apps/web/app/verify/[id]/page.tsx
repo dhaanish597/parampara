@@ -9,10 +9,13 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import type { ProofOfSkillCredential } from "@parampara/contracts";
 
+import { CredentialCertificate } from "@/components/credential/CredentialCertificate";
+import { Seal } from "@/components/credential/Seal";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
 import { EmptyState, LoadingState } from "@/components/ui/States";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { pickText } from "@/lib/i18n/translate";
 import { tamperCleanRuns, verifyCredential } from "@/lib/vc/verify";
 
 interface VerifyState {
@@ -40,22 +43,6 @@ async function fetchAndVerify(id: string): Promise<VerifyState> {
   return { kind: "ready", vc: cred.vc, status: cred.status, verified, tampered: false, pubKey };
 }
 
-function CredentialDetails({ vc, status }: { vc: ProofOfSkillCredential; status: string }) {
-  const { t, locale } = useT();
-  const sub = vc.credentialSubject;
-  return (
-    <dl className="grid grid-cols-1 gap-2 rounded-2xl border border-line bg-surface p-4 text-sm">
-      <div><dt className="text-ink-soft">{t("verify.subject")}</dt><dd className="font-medium">{sub.name} ({sub.id})</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.skill")}</dt><dd className="font-medium">{pickText(sub.skill.title, locale)} · v{sub.skill.version}</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.master")}</dt><dd className="font-medium">{sub.master.name}</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.org")}</dt><dd className="font-medium">{sub.org.name}, {sub.org.city}</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.performance")}</dt><dd className="font-medium">{t("verify.perfSummary", { runs: sub.performance.clean_runs, mastery: Math.round(sub.performance.mastery_min * 100) })}</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.issuer")}</dt><dd className="font-mono text-xs">{vc.issuer.id}</dd></div>
-      <div><dt className="text-ink-soft">{t("verify.statusLabel")}</dt><dd className="font-semibold">{status === "revoked" ? t("verify.status.revoked") : t("verify.status.active")}</dd></div>
-    </dl>
-  );
-}
-
 export default function VerifyCredentialPage() {
   const params = useParams<{ id: string }>();
   const id = typeof params?.id === "string" ? params.id : "";
@@ -81,15 +68,32 @@ export default function VerifyCredentialPage() {
   if (st.kind === "loading") return <LoadingState label="verify.loading" />;
   if (st.kind === "error" || !st.vc) return <EmptyState label="error.notFound" />;
   const ok = Boolean(st.verified) && st.status === "active";
+  const verifyUrl = typeof window !== "undefined" ? window.location.href : "";
+  const headline = ok ? t("verify.verified") : st.tampered ? t("verify.sealTampered") : t("verify.notVerified");
 
   return (
-    <section className="flex flex-col gap-4">
-      <div role="status" className={`rounded-2xl border p-4 text-center ${ok ? "border-ok bg-ok-soft text-ok" : "border-danger bg-danger-soft text-danger"}`}>
-        <h1 className="text-h1 font-bold">{ok ? t("verify.verified") : t("verify.notVerified")}</h1>
-        {st.tampered ? <p className="mt-1 text-sm font-medium">{t("verify.tamperFailed")}</p> : null}
+    <section className="mx-auto flex max-w-4xl flex-col gap-5">
+      <div
+        role="status"
+        className={`flex animate-rise items-center gap-5 rounded-[1.75rem] border p-6 sm:p-8 ${ok ? "border-ok/40 bg-ok-soft" : "border-danger/40 bg-danger-soft"}`}
+      >
+        <Seal ok={ok} size={88} />
+        <div className="min-w-0">
+          <h1 className={`text-h1 ${ok ? "text-ok" : "text-danger"}`}>{headline}</h1>
+          <p className="mt-1 font-medium">
+            {st.tampered ? t("verify.tamperFailed") : ok ? t("verify.sigValid") : t("verify.sigInvalid")}
+          </p>
+          <p className="mt-1 text-sm text-ink-soft">{t("verify.subtitle")}</p>
+        </div>
       </div>
-      <CredentialDetails vc={st.vc} status={st.status ?? "active"} />
-      <Button variant="secondary" onClick={() => void runTamper()}>{t("verify.tamperButton")}</Button>
+      <CredentialCertificate vc={st.vc} status={st.status ?? "active"} verifyUrl={verifyUrl} />
+      <Card tone="soft" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-ink-soft">{t("verify.tamperHint")}</p>
+        <Button variant="secondary" onClick={() => void runTamper()}>
+          <Icon name="alert" size={18} />
+          {t("verify.tamperButton")}
+        </Button>
+      </Card>
     </section>
   );
 }

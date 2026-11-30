@@ -39,8 +39,10 @@ export interface DatasetDetailData {
 }
 
 export interface EpisodePreviewData {
-  video_url: string;
-  keypoints_url: string;
+  video_url: string | null;
+  keypoints_url: string | null;
+  duration_ms: number | null;
+  is_demo: boolean;
   segments: Array<{ step_id: string | null; type: string; t_ms: number }>;
 }
 

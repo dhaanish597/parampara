@@ -185,6 +185,12 @@ async def revoke_credential(
     existing = await get_credential_db(db_url, credential_id)
     if existing is None:
         raise AppError(status_code=404, code="not_found", message="Credential not found")
+    if user.is_anonymous and existing.subject_user_id != user.user_id:
+        raise AppError(
+            status_code=403,
+            code="forbidden",
+            message="Demo users can only revoke their own credentials",
+        )
     ctx = await load_issuance_context_db(
         db_url, user_id=existing.subject_user_id, skill_version_id=existing.skill_version_id
     )

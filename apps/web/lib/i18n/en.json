@@ -70,6 +70,7 @@
   "coach.mode.hint": "Hint mode",
   "coach.mode.watch": "Watch mode",
   "coach.mode.exam": "Exam mode",
+  "coach.privacyHold": "Face blur is not ready, so no camera frames are being sent. Coaching on this phone continues.",
   "coach.scriptedBadge": "Scripted voice",
   "coach.checkNow": "Check step",
   "coach.checking": "Checking…",

@@ -70,6 +70,7 @@
   "coach.mode.hint": "संकेत मोड",
   "coach.mode.watch": "देखरेख मोड",
   "coach.mode.exam": "परीक्षा मोड",
+  "coach.privacyHold": "चेहरा धुंधला करने वाला मॉडल तैयार नहीं है, इसलिए कैमरे की कोई तस्वीर नहीं भेजी जा रही। इस फ़ोन पर कोचिंग चलती रहेगी।",
   "coach.scriptedBadge": "स्थानीय आवाज़",
   "coach.checkNow": "कदम जाँचें",
   "coach.checking": "जाँच हो रही है…",

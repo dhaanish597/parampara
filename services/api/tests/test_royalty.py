@@ -23,7 +23,7 @@ TRAINEE_A = UUID("20000000-0000-4000-8000-000000000003")
 TRAINEE_B = UUID("20000000-0000-4000-8000-000000000004")
 
 
-def test_build_plan_23_2_exact_case_without_and_with_lineage() -> None:
+def test_royalty_exact_case_without_and_with_lineage() -> None:
     shares = split_royalties(
         price_paise=1_000_000,
         platform_org_id=PLATFORM,

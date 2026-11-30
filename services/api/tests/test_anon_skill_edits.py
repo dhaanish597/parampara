@@ -72,7 +72,7 @@ async def test_anonymous_user_cannot_add_tip_to_approved_version(monkeypatch: An
     saved = _stub_version(monkeypatch, status="approved")
     async with _client(_user(anonymous=True)) as c:
         res = await c.post(f"/v1/skill-versions/{uuid4()}/tips", json=TIP)
-    assert res.status_code == 403 and res.json()["error"]["code"] == "forbidden"
+    assert res.status_code == 403 and res.json()["error"]["code"] == "demo_read_only"
     assert saved == []
 
 
@@ -140,3 +140,38 @@ async def test_anonymous_user_can_approve_own_skill(monkeypatch: Any) -> None:
     async with _client(judge) as c:
         res = await c.post(f"/v1/compile-runs/{uuid4()}/approve")
     assert res.status_code == 200 and calls == ["approve"]
+
+
+def _stub_create_skill(monkeypatch: Any, existing_owner: UUID | None = None) -> list[str]:
+    slugs: list[str] = []
+
+    async def _create(_db: str, *, org_id: UUID, slug: str, created_by: UUID) -> Any:
+        slugs.append(slug)
+        owner = existing_owner or created_by
+        return SimpleNamespace(
+            id=uuid4(), org_id=org_id, slug=slug, current_version=None, created_by=owner
+        )
+
+    monkeypatch.setattr(compiler_routes, "create_skill_db", _create)
+    return slugs
+
+
+async def test_each_anonymous_judge_gets_their_own_skill_for_the_same_slug(
+    monkeypatch: Any,
+) -> None:
+    slugs = _stub_create_skill(monkeypatch)
+    body = {"org_id": str(ORG_ID), "slug": "terminal-wiring"}
+    for judge in (_user(anonymous=True), _user(anonymous=True)):
+        async with _client(judge) as c:
+            res = await c.post("/v1/skills", json=body)
+        assert res.status_code == 200
+    assert len(set(slugs)) == 2 and all(s.startswith("terminal-wiring-") for s in slugs)
+
+
+async def test_anonymous_create_conflicting_with_another_owner_returns_409(
+    monkeypatch: Any,
+) -> None:
+    _stub_create_skill(monkeypatch, existing_owner=uuid4())
+    async with _client(_user(anonymous=True)) as c:
+        res = await c.post("/v1/skills", json={"org_id": str(ORG_ID), "slug": "demo-skill"})
+    assert res.status_code == 409 and res.json()["error"]["code"] == "slug_taken"

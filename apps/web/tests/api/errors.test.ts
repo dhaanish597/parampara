@@ -21,4 +21,14 @@ describe("API errors", () => {
     expect(errorMessageKey(new ApiRequestError(500, "x", "x"))).toBe("error.generic");
     expect(errorMessageKey(new TypeError("Failed to fetch"))).toBe("error.network");
   });
+
+  it("maps specific API codes to their own bilingual messages", () => {
+    expect(errorMessageKey(new ApiRequestError(429, "rate_limited", "x"))).toBe("error.rateLimited");
+    expect(errorMessageKey(new ApiRequestError(409, "consent_changed", "x"))).toBe(
+      "error.consentChanged",
+    );
+    expect(errorMessageKey(new ApiRequestError(403, "demo_read_only", "x"))).toBe(
+      "error.demoReadOnly",
+    );
+  });
 });

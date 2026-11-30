@@ -78,9 +78,13 @@ async def create_skill(
 ) -> SkillResponse:
     ensure_profile_exists(user)
     require_role(user, body.org_id, {"master", "supervisor", "owner"})
+    # Anonymous judges share one demo org, so each gets a skill under their own slug.
+    slug = f"{body.slug}-{user.user_id.hex[:8]}" if user.is_anonymous else body.slug
     rec = await create_skill_db(
-        _require_db(settings), org_id=body.org_id, slug=body.slug, created_by=user.user_id
+        _require_db(settings), org_id=body.org_id, slug=slug, created_by=user.user_id
     )
+    if user.is_anonymous and rec.created_by != user.user_id:
+        raise AppError(status_code=409, code="slug_taken", message="Skill slug already in use")
     return SkillResponse(
         id=rec.id, org_id=rec.org_id, slug=rec.slug, current_version=rec.current_version
     )

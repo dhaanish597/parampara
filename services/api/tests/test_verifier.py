@@ -159,6 +159,7 @@ async def test_verifier_agent_returns_unavailable_when_both_models_fail() -> Non
     assert verdict.status == Status3.unavailable
 
 
+@pytest.mark.usefixtures("offline_db")
 async def test_verify_endpoint_rejects_oversized_frame() -> None:
     app = create_app()
     user = CurrentUser(

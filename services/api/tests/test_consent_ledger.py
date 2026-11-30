@@ -112,6 +112,7 @@ async def test_effective_scopes_owner_check_revoke_and_shorter_regrant() -> None
     )
 
 
+@pytest.mark.usefixtures("offline_db")
 async def test_consent_api_enforces_owner_and_validations(monkeypatch: object) -> None:
     owner_id, other_id, clip_id = uuid4(), uuid4(), uuid4()
 

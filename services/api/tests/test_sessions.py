@@ -82,6 +82,7 @@ def test_coach_builder_and_live_token_config_match_16_3() -> None:
     assert sdk_cfg.realtime_input_config is not None
 
 
+@pytest.mark.usefixtures("offline_db")
 async def test_client_completed_and_vlm_key_rejected_and_complete_idempotent() -> None:
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=_offline_app()), base_url="http://test"
@@ -108,6 +109,7 @@ async def test_client_completed_and_vlm_key_rejected_and_complete_idempotent() -
         )
 
 
+@pytest.mark.usefixtures("offline_db")
 async def test_two_key_within_5s_clean_run_and_aborted_not_a_run() -> None:
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=_offline_app()), base_url="http://test"
@@ -138,6 +140,7 @@ async def test_two_key_within_5s_clean_run_and_aborted_not_a_run() -> None:
         assert ok.clean_run is True and ok.credential_eligible is True
 
 
+@pytest.mark.usefixtures("offline_db")
 async def test_session_start_uses_supabase_signed_upload_url(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

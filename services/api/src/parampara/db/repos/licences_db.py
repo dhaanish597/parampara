@@ -168,6 +168,12 @@ async def _apply_shares(
     return events, payouts
 
 
+async def verify_licence_consent(url: str, dataset_id: UUID, scope: Scope) -> None:
+    """Re-run the licence-time consent check, e.g. before a licensed download."""
+    async with open_db(url) as conn:
+        await _verify_episodes_consent(conn, url, dataset_id, scope)
+
+
 async def persist_licence_tx(
     url: str, body: Any, actor_user_id: UUID, settings: Settings
 ) -> tuple[Licence, list[RoyaltyEvent], list[Payout]]:

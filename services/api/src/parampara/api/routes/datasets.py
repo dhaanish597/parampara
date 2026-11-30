@@ -13,7 +13,9 @@ from parampara.api.errors import AppError
 from parampara.api.settings import Settings, get_settings
 from parampara.db.jobs import enqueue_job
 from parampara.db.pool import open_db, resolve_database_url
+from parampara.db.repos.consents import list_all_consents_db
 from parampara.domain.generated import Dataset, EpisodeMeta, Scope
+from parampara.tools.scopes import effective_scopes
 from parampara.tools.storage import create_signed_download_url
 
 DEMO_EXPORT_PREFIX = "datasets/demo"
@@ -141,7 +143,8 @@ async def _load_episode(
     async with open_db(db_url) as conn:
         row = await (
             await conn.execute(
-                "SELECT e.session_id, e.meta, d.export_path FROM dataset_episodes e "
+                "SELECT e.session_id, e.contributor_user_id, e.meta, d.export_path, d.scope "
+                "FROM dataset_episodes e "
                 "JOIN datasets d ON d.id = e.dataset_id "
                 "WHERE e.dataset_id = %s AND e.episode_index = %s",
                 (dataset_id, episode_index),
@@ -158,7 +161,7 @@ async def _load_episode(
         ).fetchall()
         clip = await (
             await conn.execute(
-                "SELECT c.storage_path, c.finalized_at FROM sessions s "
+                "SELECT c.id, c.storage_path, c.finalized_at FROM sessions s "
                 "JOIN clips c ON c.id = s.clip_id WHERE s.id = %s",
                 (row["session_id"],),
             )
@@ -166,9 +169,25 @@ async def _load_episode(
     return dict(row), list(ev_rows), dict(clip) if clip else None
 
 
-async def _signed_episode_video(settings: Settings, clip: dict[str, Any] | None) -> str | None:
-    """Signed read URL for a finalized session clip; None when no real object exists."""
+async def _consent_covers_dataset(db_url: str, row: dict[str, Any], clip: dict[str, Any]) -> bool:
+    """True while the contributor's effective consent still includes the dataset scope."""
+    records = await list_all_consents_db(db_url)
+    active = effective_scopes(
+        records,
+        clip_id=UUID(str(clip["id"])),
+        session_id=None,
+        owner_user_id=UUID(str(row["contributor_user_id"])),
+    )
+    return Scope(str(row["scope"])) in active
+
+
+async def _signed_episode_video(
+    settings: Settings, db_url: str, row: dict[str, Any], clip: dict[str, Any] | None
+) -> str | None:
+    """Signed read URL for a finalized, still-consented clip; None otherwise."""
     if not clip or clip["finalized_at"] is None:
+        return None
+    if not await _consent_covers_dataset(db_url, row, clip):
         return None
     return await create_signed_download_url(
         supabase_url=settings.supabase_url,
@@ -193,7 +212,7 @@ async def get_episode_preview(
     row, ev_rows, clip = await _load_episode(db_url, dataset_id, episode_index)
     meta = EpisodeMeta.model_validate(row["meta"])
     return EpisodePreviewResponse(
-        video_url=await _signed_episode_video(settings, clip),
+        video_url=await _signed_episode_video(settings, db_url, row, clip),
         keypoints_url=None,  # no export step writes keypoint tracks yet
         duration_ms=meta.duration_ms,
         is_demo=str(row["export_path"]).startswith(DEMO_EXPORT_PREFIX),

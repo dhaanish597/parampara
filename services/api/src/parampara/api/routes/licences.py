@@ -14,8 +14,8 @@ from parampara.api.errors import AppError
 from parampara.api.settings import Settings, get_settings
 from parampara.db.pool import open_db, resolve_database_url
 from parampara.db.repos.idempotency import check_idempotency, hash_request_body, store_idempotency
-from parampara.db.repos.licences_db import persist_licence_tx
-from parampara.domain.generated import Licence, Payout, RoyaltyEvent, Scope3
+from parampara.db.repos.licences_db import persist_licence_tx, verify_licence_consent
+from parampara.domain.generated import Licence, Payout, RoyaltyEvent, Scope, Scope3
 
 router = APIRouter(prefix="/v1")
 
@@ -86,6 +86,18 @@ async def create_licence(
     return res
 
 
+async def _load_licence_row(url: str, licence_id: UUID) -> dict[str, Any]:
+    sql = (
+        "SELECT l.id, l.dataset_id, l.buyer_org_id, l.watermark_id, l.terms, d.export_path "
+        "FROM licences l JOIN datasets d ON d.id = l.dataset_id WHERE l.id = %s"
+    )
+    async with open_db(url) as conn:
+        row = await (await conn.execute(sql, (licence_id,))).fetchone()
+    if row is None:
+        raise AppError(status_code=404, code="not_found", message="Licence not found")
+    return dict(row)
+
+
 @router.get("/licences/{licence_id}/download", response_model=LicenceDownloadResponse)
 async def download_licence(
     licence_id: UUID,
@@ -95,15 +107,11 @@ async def download_licence(
     url = resolve_database_url(settings.database_url)
     if not url:
         raise AppError(status_code=503, code="db_unavailable", message="Database is not configured")
-    sql = (
-        "SELECT l.id, l.dataset_id, l.buyer_org_id, l.watermark_id, l.terms, d.export_path "
-        "FROM licences l JOIN datasets d ON d.id = l.dataset_id WHERE l.id = %s"
-    )
-    async with open_db(url) as conn:
-        row = await (await conn.execute(sql, (licence_id,))).fetchone()
-    if row is None:
-        raise AppError(status_code=404, code="not_found", message="Licence not found")
+    row = await _load_licence_row(url, licence_id)
     require_role(user, UUID(str(row["buyer_org_id"])), {"lab_buyer", "owner", "supervisor"})
+    await verify_licence_consent(
+        url, UUID(str(row["dataset_id"])), Scope(str(row["terms"]["scope"]))
+    )
     return LicenceDownloadResponse(
         licence_id=UUID(str(row["id"])),
         dataset_id=UUID(str(row["dataset_id"])),

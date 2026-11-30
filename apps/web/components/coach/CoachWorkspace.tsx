@@ -142,6 +142,7 @@ export function CoachWorkspace({ api, session }: CoachWorkspaceProps) {
           {activeCoaching ? <CaptionBar snap={snap} caption={rt.caption} /> : null}
         </div>
         <Badge tone="warn" icon="bolt" size="md" className="self-start">{t("safety.neverPowered")}</Badge>
+        {rt.privacyHold ? <p role="status" className="text-sm text-warn">{t("coach.privacyHold")}</p> : null}
       </div>
       <aside className="flex min-w-0 flex-col gap-3">
         <StepRail session={session} snap={snap} />

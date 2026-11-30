@@ -9,6 +9,7 @@ import type { Calibration, LocalizedText, SessionStartResponse, SessionSummary }
 
 import type { ApiClient } from "@/lib/api/client";
 import { appendSessionEvents, completeSession, refreshLiveToken, saveCalibration, verifySessionStep } from "@/lib/api/endpoints";
+import { captureUplinkFrame, type UplinkFrame } from "@/lib/coach/frameUplink";
 import { createCoachMachine, type CoachMachine, type CoachSnapshot } from "@/lib/coach/machine";
 import { createHazardAudioPlayer, type HazardAudioPlayer } from "@/lib/edge/audio";
 import { openCamera, type CameraHandle } from "@/lib/edge/camera";
@@ -18,7 +19,6 @@ import { loadVisionDetectors, type VisionDetectors } from "@/lib/edge/mediapipe"
 import { pickText, type Locale } from "@/lib/i18n/translate";
 import { createLiveClient, type LiveClientHandle } from "@/lib/live/client";
 import { EVENT_BATCH_INTERVAL_MS, LIVE_FRAME_INTERVAL_MS } from "@/lib/live/config";
-import { captureLetterboxedJpegBase64, captureVerifyFrameBase64 } from "@/lib/live/frames";
 import { startMic, type MicHandle } from "@/lib/live/mic";
 import { createLiveSpeaker, type LiveSpeaker } from "@/lib/live/speaker";
 import { handleCoachToolCall } from "@/lib/live/tools";
@@ -35,6 +35,15 @@ interface CoachRefs {
   startMs: React.RefObject<number>;
   speaker: React.RefObject<LiveSpeaker>;
   hazardAudio: React.RefObject<HazardAudioPlayer>;
+  /** Set true while frames are held back because faces cannot be blurred. */
+  onPrivacyHold: React.RefObject<(held: boolean) => void>;
+}
+
+/** Face-blurred frame for upload; reports when the privacy gate holds it back. */
+function uplinkFrame(refs: CoachRefs, kind: "live" | "verify"): string | null {
+  const frame: UplinkFrame = captureUplinkFrame(kind, refs.video.current, refs.det.current);
+  if (frame.status !== "no_frame") refs.onPrivacyHold.current(frame.status === "held");
+  return frame.status === "ok" ? frame.b64 : null;
 }
 
 export function readVideoBuffer(video: HTMLVideoElement | null, width: number, height: number): FrameBuffer | null {
@@ -134,6 +143,7 @@ function useCoachRefs(session: SessionStartResponse): CoachRefs {
     startMs: useRef<number>(Date.now()),
     speaker,
     hazardAudio,
+    onPrivacyHold: useRef<(held: boolean) => void>(() => undefined),
   };
   // One identity for the whole session: the lifecycle effect depends on it.
   const [stableRefs] = useState(refs);
@@ -176,7 +186,7 @@ async function runVerifyCall(
   const tMs = Math.max(0, Date.now() - refs.startMs.current);
   refs.machine.current.markVerifyStarted(stepId, tMs);
   sync();
-  const b64 = refs.video.current ? captureVerifyFrameBase64(refs.video.current) : null;
+  const b64 = uplinkFrame(refs, "verify");
   if (!b64) return;
   const verdict = await verifySessionStep(api, sessionId, {
     step_id: stepId, frame_jpeg_b64: b64, frame_t_ms: tMs,
@@ -234,7 +244,7 @@ async function beginCoachingRun(
   attachMic(refs);
   const timer = setInterval(() => {
     if (refs.machine.current.getSnapshot().phase !== "COACHING") { clearInterval(timer); return; }
-    const jpg = refs.video.current ? captureLetterboxedJpegBase64(refs.video.current) : null;
+    const jpg = uplinkFrame(refs, "live");
     if (jpg) refs.live.current?.sendJpegFrame(jpg);
   }, LIVE_FRAME_INTERVAL_MS);
 }
@@ -255,6 +265,8 @@ export function useCoachSession(api: ApiClient, session: SessionStartResponse, l
   const [rukoText, setRukoText] = useState<LocalizedText | null>(null);
   const [muted, setMuted] = useState(false);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
+  const [privacyHold, setPrivacyHold] = useState(false);
+  refs.onPrivacyHold.current = setPrivacyHold;
   const sync = useCallback(() => setSnap(refs.machine.current.getSnapshot()), [refs.machine]);
   useCoachLifecycle(api, session.session_id, refs, sync);
 
@@ -281,5 +293,5 @@ export function useCoachSession(api: ApiClient, session: SessionStartResponse, l
   }, [finishSession, refs, sync]);
   const toggleMute = useCallback(() => setMuted((m) => applyMute(refs, !m)), [refs]);
 
-  return { videoRef: refs.video, snap, calibration, stats, caption, rukoText, muted, summary, startCoaching, triggerVerify, finishSession, confirmManual, toggleMute };
+  return { videoRef: refs.video, snap, calibration, stats, caption, rukoText, muted, summary, privacyHold, startCoaching, triggerVerify, finishSession, confirmManual, toggleMute };
 }

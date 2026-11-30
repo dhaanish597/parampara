@@ -59,6 +59,9 @@ export default function CapturePage() {
 
   async function handleStart(): Promise<void> {
     setError(null);
+    // A new recording discards the last failed upload, so retry cannot send the old clip.
+    pendingRef.current = null;
+    setCanRetry(false);
     try {
       const video = videoRef.current;
       const canvas = canvasRef.current;

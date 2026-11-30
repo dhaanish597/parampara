@@ -11,7 +11,7 @@ The Parampara PWA: Next.js (App Router), React, TypeScript strict, Tailwind. Set
 | `lib/live` | Gemini Live client, microphone, speaker, tool calls. `config.ts` holds the Live model id |
 | `lib/coach` | State machine and two-key logic |
 | `lib/vc` | Browser credential verification |
-| `lib/i18n` | `hi.json` and `en.json`; Hindi is the default |
+| `lib/i18n` | `hi.json` and `en.json`; English is the default, Hindi is one tap away |
 
 ## Commands
 

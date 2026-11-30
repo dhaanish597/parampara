@@ -7,7 +7,7 @@ export type MessageKey = keyof typeof en;
 export type Messages = Record<MessageKey, string>;
 export type Vars = Record<string, string | number>;
 
-export const DEFAULT_LOCALE: Locale = "hi";
+export const DEFAULT_LOCALE: Locale = "en";
 export const MESSAGES: Record<Locale, Messages> = { hi, en };
 
 /** Look up a key and fill `{name}` placeholders. Missing keys fall back to English, then the key. */

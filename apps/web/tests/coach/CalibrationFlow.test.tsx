@@ -57,6 +57,7 @@ function solidBuf(r: number, g: number, b: number): FrameBuffer {
 
 describe("CalibrationFlow", () => {
   it("completes zone tap and distinct parts, and blocks overlapping colours", () => {
+    window.localStorage.setItem("parampara.locale", "hi");
     const samples = [solidBuf(220, 20, 20), solidBuf(220, 20, 20), solidBuf(220, 20, 20), solidBuf(20, 200, 40)];
     let idx = 0;
     const onComplete = vi.fn();

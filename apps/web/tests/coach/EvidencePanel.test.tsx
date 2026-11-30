@@ -21,6 +21,7 @@ const VERDICT: VerifierVerdict = {
 
 describe("EvidencePanel", () => {
   it("expands predicate results and triggers manual confirm when allowed", () => {
+    window.localStorage.setItem("parampara.locale", "hi");
     const onManual = vi.fn();
     render(
       <I18nProvider>

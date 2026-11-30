@@ -23,7 +23,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="hi" className={`${inter.variable} ${devanagari.variable}`}>
+    <html lang="en" className={`${inter.variable} ${devanagari.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
         <AppShell>{children}</AppShell>
       </body>

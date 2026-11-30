@@ -7,10 +7,14 @@ import { I18nProvider } from "../../lib/i18n/I18nProvider";
 
 const title = { en: "Earth first: green wire into PE", hi: "पहले अर्थ: हरा तार PE में" };
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
 
 describe("StepChip", () => {
-  it("shows the Hindi title by default and marks the current step", () => {
+  it("shows the Hindi title when Hindi is saved and marks the current step", () => {
+    window.localStorage.setItem("parampara.locale", "hi");
     render(
       <I18nProvider>
         <ol>
@@ -27,7 +31,7 @@ describe("StepChip", () => {
     expect(chip.textContent).toContain("ज़रूरी कदम");
   });
 
-  it("is not aria-current when pending", () => {
+  it("shows English by default and is not aria-current when pending", () => {
     render(
       <I18nProvider>
         <ol>
@@ -35,6 +39,8 @@ describe("StepChip", () => {
         </ol>
       </I18nProvider>,
     );
-    expect(screen.getByRole("listitem").getAttribute("aria-current")).toBeNull();
+    const chip = screen.getByRole("listitem");
+    expect(chip.textContent).toContain(title.en);
+    expect(chip.getAttribute("aria-current")).toBeNull();
   });
 });

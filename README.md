@@ -35,7 +35,7 @@ The design rule: agents perceive, reason and talk; deterministic tools measure, 
 
 ## Try it (judges)
 
-Open https://parampara-skill.vercel.app. The free API host sleeps when idle, so the first request can take about 30 to 60 seconds. The UI opens in Hindi; the **English** button in the header switches language.
+Open https://parampara-skill.vercel.app. The free API host sleeps when idle, so the first request can take about 30 to 60 seconds. The UI opens in English; the **हिंदी** button in the header switches to Hindi. The coach speaks Hindi.
 
 1. Before signing in, tap **Verify a sample credential**. It shows **Verified**. Tap **Run tamper test**; it turns red. (This is demo seed data: placeholder names such as "Trainee" and "Master" and a placeholder evidence root, signed with the live issuer key.)
 2. Go back and tap **Try as judge**. Anonymous sign-in joins the demo training centre with every role.

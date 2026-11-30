@@ -1,6 +1,6 @@
 # ARCHITECTURE.md
 
-Source of truth for behaviour is `docs/BUILD_PLAN.md`; this page is the picture. Reasons for each choice are in [DECISIONS.md](DECISIONS.md).
+Source of truth for behaviour is `docs/BUILD_PLAN.md`; this page is the picture. Reasons for each choice are in [DECISIONS.md](DECISIONS.md). Where the build stops short of the design, the page says so; the full list is in the [README](../README.md#status-and-known-limitations).
 
 **The design rule.** Agents perceive, reason and talk. Deterministic tools measure, sign and enforce. A verifier signs off before anything counts. No LLM output is trusted alone for a step completion, a credential, a consent record or a payment.
 
@@ -18,17 +18,16 @@ flowchart TB
   FSM -->|HTTPS JSON| API
   BLUR -->|signed upload| STORE[(Supabase Storage)]
   subgraph Backend["Backend (FastAPI on Render, one container with the worker)"]
-    API[REST API /v1] --> ORCH[Orchestrator and job worker]
+    API[REST API /v1] -->|jobs table| ORCH[Job worker]
     ORCH --> COMPILER[Skill Compiler graph]
-    ORCH --> REFINERY[Data refinery]
+    ORCH --> REFINERY[Dataset build]
     API --> VERIFIER[Verifier agent]
     API --> TRUST[Trust services: VC, Merkle, consent ledger, scopes, royalties]
     COMPILER --> LLM[LLM gateway with routing and telemetry]
     VERIFIER --> LLM
-    REFINERY --> LLM
   end
   LLM -->|HTTPS| GEMINI[Gemini API: Flash, Flash-Lite, TTS]
-  API --> DB[(Supabase Postgres with RLS, pgvector)]
+  API --> DB[(Supabase Postgres)]
   TRUST --> DB
   LLM --> LANGFUSE[Langfuse]
   LLM --> DB
@@ -40,8 +39,8 @@ flowchart TB
 | Live client (browser) | The real-time conversation, coach tool calls, audio playback | Decide step completion |
 | Coach state machine (browser) | Current step, two-key combination, mode, event batching | Sign or store anything permanent |
 | REST API | Auth, persistence, ephemeral token minting, verification calls, credentials, consent, licences | Long-running work inside a request |
-| Job worker | Skill compilation, dataset builds, TTS generation | Anything user-facing and synchronous |
-| LLM gateway | Routing, retries, timeouts, telemetry for every call | Business decisions |
+| Job worker | Clip finalising, skill compilation, dataset builds, TTS generation | Anything user-facing and synchronous |
+| LLM gateway | Routing, retries, timeouts, telemetry for every non-Live call | Business decisions |
 | Trust services | Signing, hashing, chain, scope checks, royalty maths | Any LLM call |
 
 ## 2. Coach session: step completion (two-key rule)
@@ -75,10 +74,12 @@ sequenceDiagram
   participant P as Local audio
   participant L as Live coach
   E->>S: wrong_part_near_zone sustained 400 ms
-  S->>P: play pre-generated Hindi hazard clip ("Ruko!")
+  S->>P: speak the Hindi hazard warning ("Ruko!")
   S->>L: [EDGE] part moved toward the wrong zone, explain in one sentence
   S->>S: log step_event risk
 ```
+
+Today the audio is the browser's `hi-IN` speech synthesis: the TTS job stores clips, but the session returns a storage path (empty for the seeded skill), not a playable URL.
 
 ## 3. Skill compile pipeline (Capture)
 
@@ -94,6 +95,8 @@ flowchart LR
 ```
 
 Worker jobs run these agents through the LLM gateway; every call writes a `model_calls` row and a one-line `trace_events` summary for the trace drawer.
+
+Not yet built: the ingest node sends only the clip ID to the model, not the video, so drafts are not grounded in the footage. The interviewer has API routes, but the web page saves typed tips and opens no voice session.
 
 ## 4. Credential issue and verify
 
@@ -113,7 +116,7 @@ sequenceDiagram
   W-->>W: Verified, or red on any tamper
 ```
 
-The issuer key is a server secret; the public key is published in the did:web document served by the web app ([D-007](DECISIONS.md)).
+The issuer key is a server secret; the public key is published in the did:web document served by the web app (proxied from the API) ([D-007](DECISIONS.md)).
 
 ## 5. Consent, licence and royalty
 
@@ -121,7 +124,7 @@ The issuer key is a server secret; the public key is published in the did:web do
 flowchart LR
   WALLET[Worker grants or revokes scope] --> LEDGER[(Hash-chained consent ledger)]
   LEDGER --> EXPORT{Effective scope at export?}
-  EXPORT -->|yes| REF[Refinery: LeRobot dataset]
+  EXPORT -->|yes| REF[Dataset record and data card]
   EXPORT -->|no| DROP[Clip excluded]
   REF --> LIC{Effective scope at licence time?}
   LIC -->|yes| ROY[Royalty split: platform 25, factory 10, workers 65]
@@ -129,6 +132,8 @@ flowchart LR
   POOL --> PAY[Payout, test mode]
   LIC -->|no| BLOCK[Licence refused]
 ```
+
+The LeRobot v3.0 writer (`agents/refinery/pipeline.py`) is unit-tested but not called by the build job, so no dataset files are exported yet.
 
 Scope is checked twice, at export and at licence time, so a revocation between the two takes effect. The ledger is a hash chain in Postgres, not a blockchain ([D-008](DECISIONS.md)); the split is in [D-009](DECISIONS.md); payouts are test mode with a simulated fallback ([D-010](DECISIONS.md)).
 
@@ -148,4 +153,4 @@ Scope is checked twice, at export and at licence time, so a revocation between t
 
 ## 7. Deployment
 
-Web on Vercel; API and worker in one Docker container on Render (`render.yaml`); Postgres, Storage and anonymous auth on Supabase ap-south-1. Runbook: [DEPLOY.md](DEPLOY.md).
+Web on Vercel (project `parampara-skill`, deployed by CLI); API and worker in one Docker container on Render (`render.yaml`, auto-deploy from `main`); Postgres, Storage and anonymous auth on Supabase. Runbook: [DEPLOY.md](DEPLOY.md).

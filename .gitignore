@@ -31,3 +31,15 @@ evals/runs/*
 !evals/runs/.gitkeep
 spikes/**/node_modules/
 services/api/.gen-check.*/
+
+# deploy and local tooling
+.vercel
+.env*
+!.env.example
+!**/.env.example
+.claude/
+.superpowers/
+
+# local video renders
+video/
+/*.mp4

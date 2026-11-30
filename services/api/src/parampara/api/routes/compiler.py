@@ -8,7 +8,13 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from parampara.agents.compiler.graph import approve_compile_run
-from parampara.api.deps import CurrentUser, ensure_profile_exists, get_current_user, require_role
+from parampara.api.deps import (
+    CurrentUser,
+    ensure_profile_exists,
+    forbid_demo_edit,
+    get_current_user,
+    require_role,
+)
 from parampara.api.errors import AppError
 from parampara.api.settings import Settings, get_settings
 from parampara.db.jobs import enqueue_job
@@ -128,6 +134,11 @@ async def patch_compile_draft(
     if skill is None:
         raise AppError(status_code=404, code="not_found", message="Skill not found")
     require_role(user, skill.org_id, {"supervisor", "owner"})
+    forbid_demo_edit(
+        user,
+        allowed=skill.created_by == user.user_id,
+        message="Demo users can only review their own skills",
+    )
     issues = [
         LintIssue(path=i.path, code=i.code, message=i.message) for i in lint_skill_graph(body.graph)
     ]
@@ -164,6 +175,11 @@ async def approve_compile(
     if skill is None:
         raise AppError(status_code=404, code="not_found", message="Skill not found")
     require_role(user, skill.org_id, {"supervisor", "owner"})
+    forbid_demo_edit(
+        user,
+        allowed=skill.created_by == user.user_id,
+        message="Demo users can only review their own skills",
+    )
     try:
         rec = await approve_compile_run(db_url, run_id=run_id, approver_user_id=user.user_id)
     except ValueError as exc:

@@ -22,6 +22,7 @@ MODEL_PRICES_USD_PER_1M: dict[str, tuple[float, float]] = {
 }
 
 DEFAULT_DEMO_ORG_ID = "10000000-0000-4000-8000-000000000002"
+MAX_TIP_TEXT_CHARS = 500
 _EPHEMERAL_LOCAL_SEED_B64 = base64.b64encode(os.urandom(32)).decode("ascii")
 
 

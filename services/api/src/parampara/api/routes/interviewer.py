@@ -8,19 +8,25 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from parampara.agents.coach.token import mint_live_token
 from parampara.agents.interviewer.builder import (
     build_interviewer_instruction,
     build_interviewer_live_config,
 )
-from parampara.api.deps import CurrentUser, ensure_profile_exists, get_current_user, require_role
+from parampara.api.deps import (
+    CurrentUser,
+    ensure_profile_exists,
+    forbid_demo_edit,
+    get_current_user,
+    require_role,
+)
 from parampara.api.errors import AppError
-from parampara.api.settings import Settings, get_settings
+from parampara.api.settings import MAX_TIP_TEXT_CHARS, Settings, get_settings
 from parampara.db.pool import open_db, resolve_database_url
 from parampara.db.repos.skill_versions import get_skill_version
-from parampara.domain.generated import Kind4, LocalizedText, Scope4, SkillGraph, Tip
+from parampara.domain.generated import Kind4, Scope4, SkillGraph, Tip
 from parampara.telemetry.recorder import get_telemetry_bus
 
 router = APIRouter(prefix="/v1")
@@ -33,9 +39,14 @@ class InterviewStartResponse(BaseModel):
     expires_at: datetime
 
 
+class TipText(BaseModel):
+    en: str = Field(min_length=1, max_length=MAX_TIP_TEXT_CHARS)
+    hi: str = Field(min_length=1, max_length=MAX_TIP_TEXT_CHARS)
+
+
 class SaveTipRequest(BaseModel):
-    step_id: str
-    text: LocalizedText
+    step_id: str = Field(max_length=64)
+    text: TipText
 
 
 class SaveTipResponse(BaseModel):
@@ -103,6 +114,9 @@ async def save_interview_tip(
     if sv is None:
         raise AppError(status_code=404, code="not_found", message="Skill version not found")
     require_role(user, sv.org_id, {"master", "supervisor", "owner"})
+    forbid_demo_edit(
+        user, allowed=sv.status != "approved", message="Approved skill versions are read-only"
+    )
     step = next((s for s in sv.graph.steps if s.id == body.step_id), None)
     if step is None:
         raise AppError(status_code=400, code="unknown_step", message=f"Unknown step {body.step_id}")

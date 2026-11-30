@@ -23,6 +23,7 @@ from parampara.api.deps import (
     require_role,
 )
 from parampara.api.errors import AppError
+from parampara.api.rate_limit import gemini_rate_limit
 from parampara.api.settings import MAX_TIP_TEXT_CHARS, Settings, get_settings
 from parampara.db.pool import open_db, resolve_database_url
 from parampara.db.repos.skill_versions import get_skill_version
@@ -73,7 +74,11 @@ async def _persist_tip_db(database_url: str, *, skill_version_id: UUID, graph: S
             )
 
 
-@router.post("/skill-versions/{skill_version_id}/interview", response_model=InterviewStartResponse)
+@router.post(
+    "/skill-versions/{skill_version_id}/interview",
+    response_model=InterviewStartResponse,
+    dependencies=[Depends(gemini_rate_limit("interview"))],
+)
 async def start_interview(
     skill_version_id: UUID,
     user: CurrentUser = Depends(get_current_user),  # noqa: B008

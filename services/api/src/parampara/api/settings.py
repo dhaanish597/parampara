@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     payout_provider: Literal["razorpayx_test", "simulated"] = "simulated"
     demo_org_id: str = DEFAULT_DEMO_ORG_ID
     max_upload_mb: int = 150
+    # Gemini-spending routes (T-051). Verify fires on coaching events, so it gets more headroom.
+    rate_limit_window_s: float = 60.0
+    rate_limit_verify_per_user: int = 90
+    rate_limit_default_per_user: int = 20
+    rate_limit_global: int = 1200
 
     @field_validator("demo_org_id", mode="before")
     @classmethod

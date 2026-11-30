@@ -16,6 +16,7 @@ from parampara.api.deps import (
     require_role,
 )
 from parampara.api.errors import AppError
+from parampara.api.rate_limit import gemini_rate_limit
 from parampara.api.settings import Settings, get_settings
 from parampara.db.jobs import enqueue_job
 from parampara.db.pool import resolve_database_url
@@ -85,7 +86,11 @@ async def create_skill(
     )
 
 
-@router.post("/skills/{skill_id}/compile", response_model=CompileRun)
+@router.post(
+    "/skills/{skill_id}/compile",
+    response_model=CompileRun,
+    dependencies=[Depends(gemini_rate_limit("compile"))],
+)
 async def start_compile(
     skill_id: UUID,
     body: StartCompileRequest,

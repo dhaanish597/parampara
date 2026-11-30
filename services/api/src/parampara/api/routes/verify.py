@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends
 from parampara.agents.verifier.agent import verify_step
 from parampara.api.deps import CurrentUser, get_current_user
 from parampara.api.errors import AppError
+from parampara.api.rate_limit import gemini_rate_limit
 from parampara.api.settings import Settings, get_settings
 from parampara.db.pool import resolve_database_url
 from parampara.db.repos.sessions import SessionRecord, get_session_record, record_server_vlm_key
@@ -89,6 +90,7 @@ async def _record_vlm_pass(
     "/sessions/{session_id}/verify",
     response_model=VerifierVerdict,
     response_model_by_alias=True,
+    dependencies=[Depends(gemini_rate_limit("verify"))],
 )
 async def verify_session_step(
     session_id: UUID,

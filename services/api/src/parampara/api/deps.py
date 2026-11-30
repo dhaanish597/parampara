@@ -181,3 +181,9 @@ def require_role(user: CurrentUser, org_id: UUID, allowed_roles: set[str]) -> No
             code="forbidden",
             message=f"Requires one of roles: {sorted(allowed_roles)}",
         )
+
+
+def forbid_demo_edit(user: CurrentUser, *, allowed: bool, message: str) -> None:
+    """Keep shared demo data read-only for anonymous judges unless `allowed` says they own it."""
+    if user.is_anonymous and not allowed:
+        raise AppError(status_code=403, code="demo_read_only", message=message)

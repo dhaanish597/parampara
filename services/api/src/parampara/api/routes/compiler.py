@@ -8,8 +8,15 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from parampara.agents.compiler.graph import approve_compile_run
-from parampara.api.deps import CurrentUser, ensure_profile_exists, get_current_user, require_role
+from parampara.api.deps import (
+    CurrentUser,
+    ensure_profile_exists,
+    forbid_demo_edit,
+    get_current_user,
+    require_role,
+)
 from parampara.api.errors import AppError
+from parampara.api.rate_limit import gemini_rate_limit
 from parampara.api.settings import Settings, get_settings
 from parampara.db.jobs import enqueue_job
 from parampara.db.pool import resolve_database_url
@@ -71,15 +78,23 @@ async def create_skill(
 ) -> SkillResponse:
     ensure_profile_exists(user)
     require_role(user, body.org_id, {"master", "supervisor", "owner"})
+    # Anonymous judges share one demo org, so each gets a skill under their own slug.
+    slug = f"{body.slug}-{user.user_id.hex[:8]}" if user.is_anonymous else body.slug
     rec = await create_skill_db(
-        _require_db(settings), org_id=body.org_id, slug=body.slug, created_by=user.user_id
+        _require_db(settings), org_id=body.org_id, slug=slug, created_by=user.user_id
     )
+    if user.is_anonymous and rec.created_by != user.user_id:
+        raise AppError(status_code=409, code="slug_taken", message="Skill slug already in use")
     return SkillResponse(
         id=rec.id, org_id=rec.org_id, slug=rec.slug, current_version=rec.current_version
     )
 
 
-@router.post("/skills/{skill_id}/compile", response_model=CompileRun)
+@router.post(
+    "/skills/{skill_id}/compile",
+    response_model=CompileRun,
+    dependencies=[Depends(gemini_rate_limit("compile"))],
+)
 async def start_compile(
     skill_id: UUID,
     body: StartCompileRequest,
@@ -128,6 +143,11 @@ async def patch_compile_draft(
     if skill is None:
         raise AppError(status_code=404, code="not_found", message="Skill not found")
     require_role(user, skill.org_id, {"supervisor", "owner"})
+    forbid_demo_edit(
+        user,
+        allowed=skill.created_by == user.user_id,
+        message="Demo users can only review their own skills",
+    )
     issues = [
         LintIssue(path=i.path, code=i.code, message=i.message) for i in lint_skill_graph(body.graph)
     ]
@@ -164,6 +184,11 @@ async def approve_compile(
     if skill is None:
         raise AppError(status_code=404, code="not_found", message="Skill not found")
     require_role(user, skill.org_id, {"supervisor", "owner"})
+    forbid_demo_edit(
+        user,
+        allowed=skill.created_by == user.user_id,
+        message="Demo users can only review their own skills",
+    )
     try:
         rec = await approve_compile_run(db_url, run_id=run_id, approver_user_id=user.user_id)
     except ValueError as exc:

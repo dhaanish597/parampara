@@ -13,6 +13,7 @@ from parampara.agents.coach.builder import build_coach_system_instruction, build
 from parampara.agents.coach.token import mint_live_token
 from parampara.api.deps import CurrentUser, ensure_profile_exists, get_current_user, require_role
 from parampara.api.errors import AppError
+from parampara.api.rate_limit import gemini_rate_limit
 from parampara.api.routes.session_helpers import build_session_upload, load_master_name
 from parampara.api.settings import Settings, get_settings
 from parampara.db.pool import resolve_database_url
@@ -127,7 +128,11 @@ async def _build_start_payload(
     )
 
 
-@router.post("/sessions", response_model=SessionStartResponse)
+@router.post(
+    "/sessions",
+    response_model=SessionStartResponse,
+    dependencies=[Depends(gemini_rate_limit("session"))],
+)
 async def start_session(
     body: SessionStartRequest,
     user: CurrentUser = Depends(get_current_user),  # noqa: B008

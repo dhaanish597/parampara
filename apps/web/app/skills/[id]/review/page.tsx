@@ -71,6 +71,7 @@ export default function SkillReviewPage() {
   const [graph, setGraph] = useState<SkillGraph | null>(null);
   const [busy, setBusy] = useState(false);
   const [approvedVer, setApprovedVer] = useState<number | null>(null);
+  const [actionError, setActionError] = useState<unknown>(null);
 
   const loadedData = state.kind === "ready" ? state.data : null;
   useEffect(() => {
@@ -95,10 +96,13 @@ export default function SkillReviewPage() {
   async function handleSave(): Promise<void> {
     if (!graph) return;
     setBusy(true);
+    setActionError(null);
     try {
       const updated = await patchCompileDraft(api, runId, graph);
       setRun(updated);
       setGraph(updated.draft_graph);
+    } catch (err) {
+      setActionError(err);
     } finally {
       setBusy(false);
     }
@@ -106,9 +110,12 @@ export default function SkillReviewPage() {
 
   async function handleApprove(): Promise<void> {
     setBusy(true);
+    setActionError(null);
     try {
       const res = await approveCompileRun(api, runId);
       setApprovedVer(res.version);
+    } catch (err) {
+      setActionError(err);
     } finally {
       setBusy(false);
     }
@@ -124,6 +131,7 @@ export default function SkillReviewPage() {
         subtitle={t("review.subtitle")}
         chips={graph ? <Badge tone="accent" icon="skills" size="md">{t("skills.steps", { count: graph.steps.length })}</Badge> : null}
       />
+      {actionError !== null ? <ErrorState error={actionError} /> : null}
       {approvedVer !== null ? (
         <Card tone="ok" role="status" className="flex items-center gap-3 !py-4 font-semibold text-ok">
           <Icon name="check" />

@@ -28,9 +28,17 @@ export function toApiRequestError(status: number, body: unknown): ApiRequestErro
   return new ApiRequestError(status, "http_error", `HTTP ${status}`);
 }
 
+const CODE_MESSAGES: Readonly<Record<string, MessageKey>> = {
+  rate_limited: "error.rateLimited",
+  consent_changed: "error.consentChanged",
+  demo_read_only: "error.demoReadOnly",
+};
+
 /** The message key a screen should show for an error thrown by the API client. */
 export function errorMessageKey(error: unknown): MessageKey {
   if (!(error instanceof ApiRequestError)) return "error.network";
+  const byCode = CODE_MESSAGES[error.code];
+  if (byCode) return byCode;
   if (error.status === 401) return "error.unauthorized";
   if (error.status === 403) return "error.forbidden";
   if (error.status === 404) return "error.notFound";

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -13,8 +13,9 @@ from parampara.agents.coach.builder import build_coach_system_instruction, build
 from parampara.agents.coach.token import mint_live_token
 from parampara.api.deps import CurrentUser, ensure_profile_exists, get_current_user, require_role
 from parampara.api.errors import AppError
+from parampara.api.routes.session_helpers import build_session_upload, load_master_name
 from parampara.api.settings import Settings, get_settings
-from parampara.db.pool import open_db, resolve_database_url
+from parampara.db.pool import resolve_database_url
 from parampara.db.repos.sessions import (
     SessionRecord,
     compute_session_summary,
@@ -47,7 +48,6 @@ from parampara.domain.generated import (
     Status2,
     StepEvent,
     Type,
-    Upload,
 )
 from parampara.telemetry.recorder import get_telemetry_bus
 from parampara.tools.bkt import select_mode
@@ -89,19 +89,6 @@ async def _load_session(database_url: str, session_id: UUID) -> SessionRecord | 
     return await load_session_db(url, session_id) if url else get_session_record(session_id)
 
 
-async def _load_master_name(database_url: str, sv: SkillVersionRow) -> str:
-    url = resolve_database_url(database_url)
-    if not url:
-        return "Master"
-    sql = (
-        "SELECT p.display_name FROM skill_versions sv "
-        "JOIN profiles p ON p.id = sv.author_user_id WHERE sv.id = %s"
-    )
-    async with open_db(url) as conn:
-        row = await (await conn.execute(sql, (sv.id,))).fetchone()
-    return str(row["display_name"]) if row else "Master"
-
-
 async def _build_start_payload(
     sv: SkillVersionRow,
     user: CurrentUser,
@@ -123,11 +110,7 @@ async def _build_start_payload(
     hazards = [
         HazardAudioItem(hazard_id=h.id, url=h.interrupt_audio_path or "") for h in sv.graph.hazards
     ]
-    upload = Upload(
-        clip_id=clip_id,
-        signed_url=f"{settings.public_web_origin}/api/local-upload/{clip_id}",
-        expires_at=datetime.now(UTC) + timedelta(minutes=10),
-    )
+    upload = await build_session_upload(settings, sv.org_id, clip_id)
     return SessionStartResponse(
         session_id=session_id,
         mode=mode,
@@ -163,7 +146,7 @@ async def start_session(
         else get_user_mastery(user.user_id, sv.id)
     )
     mode, needs_help = select_mode(mastery, step_ids, sv.graph.credential_policy.mastery_threshold)
-    master_name = await _load_master_name(settings.database_url, sv)
+    master_name = await load_master_name(settings.database_url, sv)
     prompt = build_coach_system_instruction(
         graph=sv.graph,
         trainee_name=user.display_name,

@@ -49,22 +49,25 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         await close_pool()
 
 
+_LOCAL_DEV_ORIGINS = (
+    "http://localhost:3000",
+    "https://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002",
+)
+
+
+def _cors_origins(public_web_origin: str, app_env: str) -> list[str]:
+    extra = _LOCAL_DEV_ORIGINS if app_env == "local" else ()
+    return [public_web_origin, *(o for o in extra if o != public_web_origin)]
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="Parampara API", version=settings.app_version, lifespan=_lifespan)
-    origins = [settings.public_web_origin]
-    if settings.app_env == "local":
-        for local_origin in (
-            "http://localhost:3000",
-            "https://localhost:3000",
-            "http://localhost:3001",
-            "http://localhost:3002",
-        ):
-            if local_origin not in origins:
-                origins.append(local_origin)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=origins,
+        allow_origins=_cors_origins(settings.public_web_origin, settings.app_env),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -81,6 +84,11 @@ def create_app() -> FastAPI:
         return response
 
     register_error_handlers(app)
+    _include_routers(app)
+    return app
+
+
+def _include_routers(app: FastAPI) -> None:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(clips.router)
@@ -96,7 +104,6 @@ def create_app() -> FastAPI:
     app.include_router(sessions.router)
     app.include_router(live_token.router)
     app.include_router(verify.router)
-    return app
 
 
 app = create_app()

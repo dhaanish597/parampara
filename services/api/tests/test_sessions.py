@@ -8,6 +8,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 import httpx
+import pytest
 
 from parampara.agents.coach.builder import (
     MAX_STEPS_COMPACT_CHARS,
@@ -135,3 +136,23 @@ async def test_two_key_within_5s_clean_run_and_aborted_not_a_run() -> None:
             (await c.post(f"/v1/sessions/{sid}/complete", json={"status": "completed"})).json()
         )
         assert ok.clean_run is True and ok.credential_eligible is True
+
+
+async def test_session_start_uses_supabase_signed_upload_url(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: dict[str, str] = {}
+
+    async def fake_sign(*, supabase_url: str, service_key: str, bucket: str, path: str) -> str:
+        seen.update(bucket=bucket, path=path)
+        return f"http://storage.test/upload/sign/{bucket}/{path}?token=t"
+
+    monkeypatch.setattr("parampara.api.routes.session_helpers.create_signed_upload_url", fake_sign)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=_offline_app()), base_url="http://test"
+    ) as c:
+        parsed = await _start_session(c)
+    assert seen["bucket"] == "clips"
+    assert seen["path"].endswith(f"/clips/{parsed.upload.clip_id}.webm")
+    assert parsed.upload.signed_url.startswith("http://storage.test/upload/sign/clips/")
+    assert "local-upload" not in parsed.upload.signed_url

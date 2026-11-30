@@ -134,7 +134,9 @@ def _build_signed_demo_vc() -> dict[str, Any]:
     if not s.issuer_ed25519_seed_b64:
         return json.loads(FIXTURE_VC.read_text(encoding="utf-8"))
     raw["issuer"]["id"] = s.issuer_did
-    raw["id"] = f"{s.public_web_origin.rstrip('/')}/credentials/{CREDENTIAL_1_ID}"
+    origin = s.public_web_origin.rstrip("/")
+    raw["@context"] = ["https://www.w3.org/ns/credentials/v2", f"{origin}/contexts/skill/v1.jsonld"]
+    raw["id"] = f"{origin}/credentials/{CREDENTIAL_1_ID}"
     seed = base64.b64decode(s.issuer_ed25519_seed_b64)
     return sign_credential(
         unsigned_vc=raw,

@@ -45,4 +45,6 @@ usage:
 	$(PY) evals/harness/usage_report.py
 
 deploy-api:
-	@echo "deploy-api arrives with T-017"; exit 1
+	docker build -f services/api/Dockerfile -t parampara-api:local .
+	@echo "Image built. Render deploys from render.yaml on push to main (see docs/DEPLOY.md)."
+	@if [ -n "$$RENDER_DEPLOY_HOOK_URL" ]; then curl -fsS -X POST "$$RENDER_DEPLOY_HOOK_URL" && echo " deploy triggered"; fi

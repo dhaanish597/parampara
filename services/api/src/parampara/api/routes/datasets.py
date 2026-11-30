@@ -14,6 +14,9 @@ from parampara.api.settings import Settings, get_settings
 from parampara.db.jobs import enqueue_job
 from parampara.db.pool import open_db, resolve_database_url
 from parampara.domain.generated import Dataset, EpisodeMeta, Scope
+from parampara.tools.storage import create_signed_download_url
+
+DEMO_EXPORT_PREFIX = "datasets/demo"
 
 router = APIRouter(prefix="/v1")
 
@@ -38,8 +41,10 @@ class DatasetDetailResponse(BaseModel):
 
 
 class EpisodePreviewResponse(BaseModel):
-    video_url: str
-    keypoints_url: str
+    video_url: str | None = None
+    keypoints_url: str | None = None
+    duration_ms: int | None = None
+    is_demo: bool = False
     segments: list[dict[str, Any]]
 
 
@@ -130,23 +135,15 @@ async def get_dataset_detail(
     return DatasetDetailResponse(dataset=ds, episodes=episodes, data_card_md=ds.data_card_md)
 
 
-@router.get(
-    "/datasets/{dataset_id}/episodes/{episode_index}/preview", response_model=EpisodePreviewResponse
-)
-async def get_episode_preview(
-    dataset_id: UUID,
-    episode_index: int,
-    user: CurrentUser = Depends(get_current_user),  # noqa: B008
-    settings: Settings = Depends(get_settings),  # noqa: B008
-) -> EpisodePreviewResponse:
-    if not _has_any_role(user, {"lab_buyer", "owner", "supervisor"}):
-        raise AppError(status_code=403, code="forbidden", message="Not allowed to view episodes")
-    db_url = _require_db(settings)
+async def _load_episode(
+    db_url: str, dataset_id: UUID, episode_index: int
+) -> tuple[dict[str, Any], list[Any], dict[str, Any] | None]:
     async with open_db(db_url) as conn:
         row = await (
             await conn.execute(
-                "SELECT session_id, meta FROM dataset_episodes "
-                "WHERE dataset_id = %s AND episode_index = %s",
+                "SELECT e.session_id, e.meta, d.export_path FROM dataset_episodes e "
+                "JOIN datasets d ON d.id = e.dataset_id "
+                "WHERE e.dataset_id = %s AND e.episode_index = %s",
                 (dataset_id, episode_index),
             )
         ).fetchone()
@@ -159,9 +156,46 @@ async def get_episode_preview(
                 (row["session_id"],),
             )
         ).fetchall()
-    base = settings.public_web_origin.rstrip("/")
+        clip = await (
+            await conn.execute(
+                "SELECT c.storage_path, c.finalized_at FROM sessions s "
+                "JOIN clips c ON c.id = s.clip_id WHERE s.id = %s",
+                (row["session_id"],),
+            )
+        ).fetchone()
+    return dict(row), list(ev_rows), dict(clip) if clip else None
+
+
+async def _signed_episode_video(settings: Settings, clip: dict[str, Any] | None) -> str | None:
+    """Signed read URL for a finalized session clip; None when no real object exists."""
+    if not clip or clip["finalized_at"] is None:
+        return None
+    return await create_signed_download_url(
+        supabase_url=settings.supabase_url,
+        service_key=settings.supabase_service_role_key,
+        bucket="clips",
+        path=str(clip["storage_path"]),
+    )
+
+
+@router.get(
+    "/datasets/{dataset_id}/episodes/{episode_index}/preview", response_model=EpisodePreviewResponse
+)
+async def get_episode_preview(
+    dataset_id: UUID,
+    episode_index: int,
+    user: CurrentUser = Depends(get_current_user),  # noqa: B008
+    settings: Settings = Depends(get_settings),  # noqa: B008
+) -> EpisodePreviewResponse:
+    if not _has_any_role(user, {"lab_buyer", "owner", "supervisor"}):
+        raise AppError(status_code=403, code="forbidden", message="Not allowed to view episodes")
+    db_url = _require_db(settings)
+    row, ev_rows, clip = await _load_episode(db_url, dataset_id, episode_index)
+    meta = EpisodeMeta.model_validate(row["meta"])
     return EpisodePreviewResponse(
-        video_url=f"{base}/api/datasets/{dataset_id}/episodes/{episode_index}/video",
-        keypoints_url=f"{base}/api/datasets/{dataset_id}/episodes/{episode_index}/keypoints",
+        video_url=await _signed_episode_video(settings, clip),
+        keypoints_url=None,  # no export step writes keypoint tracks yet
+        duration_ms=meta.duration_ms,
+        is_demo=str(row["export_path"]).startswith(DEMO_EXPORT_PREFIX),
         segments=[dict(r) for r in ev_rows],
     )

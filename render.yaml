@@ -1,0 +1,53 @@
+# Render blueprint for the Parampara API + worker (BUILD_PLAN 30.2, CR-001).
+# Secrets use sync: false, so Render asks for them in the dashboard. No real values here.
+services:
+  - type: web
+    name: parampara-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MODEL_LIVE
+        value: gemini-3.8-live
+      - key: MODEL_FLASH
+        value: gemini-3.5-flash
+      - key: MODEL_LITE
+        value: gemini-3.5-flash-lite
+      - key: PAYOUT_PROVIDER
+        value: simulated
+      - key: ISSUER_KEY_ID
+        value: key-1
+      - key: MAX_UPLOAD_MB
+        value: "150"
+      - key: PUBLIC_WEB_ORIGIN
+        sync: false
+      - key: ISSUER_DID
+        sync: false
+      - key: ISSUER_ED25519_SEED_B64
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_ISSUER
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
+      - key: DEMO_ORG_ID
+        value: 10000000-0000-4000-8000-000000000002

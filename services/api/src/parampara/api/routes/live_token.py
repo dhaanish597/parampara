@@ -12,7 +12,8 @@ from parampara.agents.coach.builder import build_coach_system_instruction, build
 from parampara.agents.coach.token import mint_live_token
 from parampara.api.deps import CurrentUser, get_current_user
 from parampara.api.errors import AppError
-from parampara.api.routes.sessions import _load_master_name, _load_session
+from parampara.api.routes.session_helpers import load_master_name
+from parampara.api.routes.sessions import _load_session
 from parampara.api.settings import Settings, get_settings
 from parampara.db.repos.skill_versions import get_skill_version
 from parampara.domain.generated import Live
@@ -47,7 +48,7 @@ async def refresh_live_token(
         raise AppError(status_code=404, code="not_found", message="Session not found")
     _enforce_rate_limit(session_id)
     sv = await get_skill_version(settings.database_url, ses.skill_version_id)
-    master_name = await _load_master_name(settings.database_url, sv) if sv else "Master"
+    master_name = await load_master_name(settings.database_url, sv) if sv else "Master"
     prompt = build_coach_system_instruction(
         graph=ses.graph,
         trainee_name=user.display_name,

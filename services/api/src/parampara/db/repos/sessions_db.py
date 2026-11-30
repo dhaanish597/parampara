@@ -7,6 +7,7 @@ from typing import Any
 from uuid import UUID
 
 from parampara.db.pool import open_db
+from parampara.db.repos.clips import build_clip_storage_path
 from parampara.db.repos.sessions import SessionRecord
 from parampara.domain.generated import (
     Calibration,
@@ -19,6 +20,8 @@ from parampara.domain.generated import (
 )
 from parampara.tools.bkt import RunRecord
 
+SESSION_CLIP_MIME = "video/webm"
+
 
 async def insert_session_db(database_url: str, record: SessionRecord, live_model: str) -> None:
     """Persist a new session row (and owning placeholder clip row) in PostgreSQL."""
@@ -26,12 +29,13 @@ async def insert_session_db(database_url: str, record: SessionRecord, live_model
         if record.clip_id is not None:
             await conn.execute(
                 "INSERT INTO clips (id, org_id, owner_user_id, kind, storage_path, mime) "
-                "VALUES (%s, %s, %s, 'session', %s, 'video/webm') ON CONFLICT (id) DO NOTHING",
+                "VALUES (%s, %s, %s, 'session', %s, %s) ON CONFLICT (id) DO NOTHING",
                 (
                     record.clip_id,
                     record.org_id,
                     record.trainee_user_id,
-                    f"clips/{record.clip_id}.webm",
+                    build_clip_storage_path(record.org_id, record.clip_id, SESSION_CLIP_MIME),
+                    SESSION_CLIP_MIME,
                 ),
             )
         await conn.execute(

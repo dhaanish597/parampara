@@ -120,12 +120,36 @@ def _seed_skill_and_sessions(cur: Any) -> None:
         )
 
 
+def _build_signed_demo_vc() -> dict[str, Any]:
+    import base64
+
+    from nacl.signing import SigningKey
+
+    from parampara.api.settings import get_settings
+    from parampara.tools.vc import sign_credential
+
+    raw = json.loads(FIXTURE_VC.read_text(encoding="utf-8"))
+    raw.pop("proof", None)
+    s = get_settings()
+    if not s.issuer_ed25519_seed_b64:
+        return json.loads(FIXTURE_VC.read_text(encoding="utf-8"))
+    raw["issuer"]["id"] = s.issuer_did
+    raw["id"] = f"{s.public_web_origin.rstrip('/')}/credentials/{CREDENTIAL_1_ID}"
+    seed = base64.b64decode(s.issuer_ed25519_seed_b64)
+    return sign_credential(
+        unsigned_vc=raw,
+        signing_key=SigningKey(seed),
+        verification_method=f"{s.issuer_did}#{s.issuer_key_id}",
+        created=datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+    )
+
+
 def _seed_credential_and_consents(cur: Any) -> None:
-    vc_data = json.loads(FIXTURE_VC.read_text(encoding="utf-8"))
+    vc_data = _build_signed_demo_vc()
     cur.execute(
         "insert into credentials (id, subject_user_id, skill_version_id, vc, status, "
         "evidence_root, cosigned_by) values (%s, %s, %s, %s::jsonb, 'active', %s, %s) "
-        "on conflict (id) do nothing",
+        "on conflict (id) do update set vc = excluded.vc",
         (CREDENTIAL_1_ID, POOJA_ID, DEMO_SKILL_VERSION_ID, json.dumps(vc_data), "a" * 64, SUNITA_ID),
     )
     scopes = [Scope.robotics_research, Scope.train_own_org]

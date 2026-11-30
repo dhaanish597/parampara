@@ -52,9 +52,19 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="Parampara API", version=settings.app_version, lifespan=_lifespan)
+    origins = [settings.public_web_origin]
+    if settings.app_env == "local":
+        for local_origin in (
+            "http://localhost:3000",
+            "https://localhost:3000",
+            "http://localhost:3001",
+            "http://localhost:3002",
+        ):
+            if local_origin not in origins:
+                origins.append(local_origin)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[settings.public_web_origin],
+        allow_origins=origins,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
